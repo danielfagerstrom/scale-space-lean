@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-30",
-  "commit": "8102a2daaf56e145902d0a032bbd9525c3c8558a",
+  "commit": "1652ccd39729f4b483c30ee076540ddfa0b259fd",
   "repo": "https://github.com/danielfagerstrom/scale-space-lean",
   "source_dir": "ScaleSpaceCore",
   "modules": {
@@ -32,6 +32,20 @@
         "article": "line",
         "labels": [
           "lem:selfdecomposable-exponents"
+        ]
+      }
+    },
+    "AnnulusPhase": {
+      "title": "The octave phase: the converse of its periodicity",
+      "doc": "Home: pyramids:thm:annulus-parametrization-phase\n\nFor every `Ξ` on `ℝ²`, `ℓ`-periodic in its second argument, `ψ(u, v) := Ξ(u + v; u)` has\n`ψ(u + ℓ, v) = ψ(u, v + ℓ)` (`annulus_phase_1_converse`), `ℓ = log q`.\n\nMoved by Q-0919, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`), from\n`Formalization/Pyramids/LineAppendix/AnnulusPhase.lean`. The rest of that file stayed: its\nstatements read Paper VI's `IsQFamily`, `lineExponent`, `octavePsi`, `octaveXi`,\n`IsSymmetricFamily` or `IsCovariantAt`.\n\nSecond demand: Paper II (`causal-classification`) cites `thm:annulus-parametrization-phase` from\nits blueprint chapters 3–5; its `records/TRANSFER-CHECK-paper-VI-line.md`, entry 3, reads the\nconverse as reusable.",
+      "labels": [
+        "thm:annulus-parametrization-phase"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "thm:annulus-parametrization-phase"
         ]
       }
     },
@@ -274,10 +288,11 @@
     },
     "CylinderDefs": {
       "title": "The cylinder, the Haar measure of the circle of phases, and the phase entropy: definitions",
-      "doc": "Home: pyramids:def:phase-entropy, def:q-covariant-line\n\nThe vocabulary of Paper VI's generic measure layer, in Mathlib's types: the dilations `q^ℤ`\n(`qPowers`) and the closed subgroups of `((0,∞), ×)` (`IsClosedPosSubgroup`); the octave index\n`⌊log_q t⌋` (`dgLevel`) and the class `[y] ∈ [1,q)` of `y > 0` modulo `q^ℤ` (`qClass`); the open\nquadrant (`quadrant`), the diagonal dilation (`scaleDiag`), the slab measures `Λ((s,t] × ·)`\n(`slab`) with their integrability (`IsLevyIntegrableSurface`) and the condition on a Gaussian part\n(`IsSurfaceGaussian`); the cylinder `[1,q) × (0,∞)` (`cylinder`, `cylinderChart`), the cylinder\nmeasure of `Λ` (`cylMeasure`), the orbits of the dilation and their mixtures (`knotAtomOrbit`,\n`orbitMixture`), the weight of (A.e3) and its integrability (`cylWeight`, `IsCylIntegrable`), the\nGaussian spread (`gaussSpread`); the Haar probability measure `dθ/(ℓθ)` of the circle `(0,∞)/q^ℤ`\nand `dy/(ℓy)` on `(0,∞)` (`haarPhase`, `logHaar`); the `r`-marginal, the disintegration and the\nphase entropy (`rMarginal`, `IsPhaseDisintegration`, `phaseEntropy`), and the fold, the rotation and\nthe rotated fibres (`foldMeasure`, `qRot`, `foldedStepNorm`, `rotatedFibre`). Definitions only.\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`, package\n`Pyramids`) at `pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is\nidentical at development main `630437f`): `qPowers`, `IsClosedPosSubgroup` and `dgLevel` from\n`Formalization/Pyramids/Defs/Line.lean`, the rest from\n`Formalization/Pyramids/Defs/LineAppendix.lean`. That file's symmetric and family vocabulary\n(`IsQFamily`, `lineExponent`, `HasExpData`, `IsSurfacePair`, `IsFamilyPair`, `IsSurfaceDataOf`, the\n`q`-Cin rays, the modulation orbit, the examples of § A.4–A.5) stayed there: its statements read\nstructures only Paper VI uses.\n\nSecond demand: Paper II (`causal-classification`, its `adr/0003`) cites the measure layer stated in\nthese definitions from its blueprint chapters 3–5.",
+      "doc": "Home: pyramids:def:phase-entropy, def:q-covariant-line\n\nThe vocabulary of Paper VI's generic measure layer, in Mathlib's types: the dilations `q^ℤ`\n(`qPowers`) and the closed subgroups of `((0,∞), ×)` (`IsClosedPosSubgroup`); the octave index\n`⌊log_q t⌋` (`dgLevel`) and the class `[y] ∈ [1,q)` of `y > 0` modulo `q^ℤ` (`qClass`); the open\nquadrant (`quadrant`), the diagonal dilation (`scaleDiag`), the slab measures `Λ((s,t] × ·)`\n(`slab`) with their integrability (`IsLevyIntegrableSurface`) and the condition on a Gaussian part\n(`IsSurfaceGaussian`); the cylinder `[1,q) × (0,∞)` (`cylinder`, `cylinderChart`), the cylinder\nmeasure of `Λ` (`cylMeasure`), the orbits of the dilation and their mixtures (`knotAtomOrbit`,\n`orbitMixture`), the weight of (A.e3) and its integrability (`cylWeight`, `IsCylIntegrable`), the\nGaussian spread (`gaussSpread`); the Haar probability measure `dθ/(ℓθ)` of the circle `(0,∞)/q^ℤ`\nand `dy/(ℓy)` on `(0,∞)` (`haarPhase`, `logHaar`); the step `Ψ_1(q ·) - Ψ_1` of a knot exponent\n(`knotStep`); the `r`-marginal, the disintegration and the\nphase entropy (`rMarginal`, `IsPhaseDisintegration`, `phaseEntropy`), and the fold, the rotation and\nthe rotated fibres (`foldMeasure`, `qRot`, `foldedStepNorm`, `rotatedFibre`). Definitions only.\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`, package\n`Pyramids`) at `pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is\nidentical at development main `630437f`): `qPowers`, `IsClosedPosSubgroup` and `dgLevel` from\n`Formalization/Pyramids/Defs/Line.lean`, the rest from\n`Formalization/Pyramids/Defs/LineAppendix.lean`. That file's symmetric and family vocabulary\n(`IsQFamily`, `lineExponent`, `HasExpData`, `IsSurfacePair`, `IsFamilyPair`, `IsSurfaceDataOf`, the\n`q`-Cin rays, the modulation orbit, the examples of § A.4–A.5) stayed there: its statements read\nstructures only Paper VI uses. `knotStep`, from the same `Defs/LineAppendix.lean`, was moved by\nQ-0919, because Paper II cites `def:modulation-orbit` for it; the rest of that node's vocabulary\n(`IsKnotExponent`, `IsKnotLadder`, `IsStepMeasure`, `HasNoGaussianStep`, `modulationOrbit`)\nstayed.\n\nSecond demand: Paper II (`causal-classification`, its `adr/0003`) cites the measure layer stated in\nthese definitions from its blueprint chapters 3–5.",
       "labels": [
         "def:phase-entropy",
-        "def:q-covariant-line"
+        "def:q-covariant-line",
+        "def:modulation-orbit"
       ],
       "home": {
         "kind": "home",
@@ -432,6 +447,20 @@
         "article": "line",
         "labels": [
           "prop:canonical-gauge"
+        ]
+      }
+    },
+    "GaugeGroup": {
+      "title": "The gauge group `𝒢_q`: its circle lifts and its restriction to one octave",
+      "doc": "Home: pyramids:lem:gauge-group\n\n`g ∈ 𝒢_q` (`IsInGaugeGroup`) is an increasing homeomorphism of `(0,∞)` with `g(qt) = qg(t)`;\n`g̃(u) := log g(e^u)` (`logConj`) and the lifts of circle homeomorphisms (`IsCircleLift`).\n`lem:gauge-group`(2): `g ↦ g̃` is an isomorphism of `𝒢_q` onto the increasing homeomorphisms `G` of\n`ℝ` with `G(u + log q) = G(u) + log q` (`gauge_group_2`). `lem:gauge-group`(3): restriction to\n`[1,q]` is a bijection of `𝒢_q` onto the continuous, strictly increasing `φ : [1,q] → (0,∞)` with\n`φ(q) = qφ(1)` (`gauge_group_3`), through `g(qⁿu) = qⁿg(u)` for `n ∈ ℤ` (`IsInGaugeGroup.zpow`) and\ncontinuity and strict monotonicity read off the closed octaves (`continuousOn_Ioi_of_octaves`,\n`strictMonoOn_Ioi_of_octaves`).\n\nMoved by Q-0919, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`): `IsInGaugeGroup` from\n`Formalization/Pyramids/Defs/Pyramid.lean`, `logConj` and `IsCircleLift` from\n`Formalization/Pyramids/Defs/LineAppendix.lean`, the rest from\n`Formalization/Pyramids/LineAppendix/GaugeGroup.lean`. That file's gauges (`isGauge_pos`,\n`isGauge_eq_zero`, `isGauge_inverse`) and `gauge_group_1`, `gauge_group_4` stayed there: their\nstatements read the affine export's `IsGauge`, and (1) and (4) Paper VI's `IsCovariantAt`.\n\nSecond demand: Paper II (`causal-classification`) cites `lem:gauge-group` from its blueprint\nchapters 3–5; its `records/TRANSFER-CHECK-paper-VI-line.md`, entry 1, reads (2) and (3) as\nreusable as they stand.",
+      "labels": [
+        "lem:gauge-group"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "lem:gauge-group"
         ]
       }
     },
@@ -716,7 +745,7 @@
     },
     "OctaveLevel": {
       "title": "Octave arithmetic and the ladder bracket",
-      "doc": "Home: none (standard analysis in Mathlib's types: the octave `q^{⌊log_q t⌋} ≤ t < q^{⌊log_q t⌋+1}`\nand the bracket `∑ₘ (r/q^{m+1})² ∧ 1` with its two bounds, steps of Paper VI's proofs with no\nblueprint node of their own)\n\n`dgLevel_spec` and `octave_mem` locate `t > 0` in its octave; `ladderBracket q r` `= ∑_{m ≥ 0}\n(r/q^{m+1})² ∧ 1` is summable (`ladderBracket_summable`), nonnegative, at most `log₊ r / log q +\nq²/(q² - 1) · (1 ∧ r²)` (`ladderBracket_le`), and at least `log₊ r / log q - 1` for `r > 1`\n(`posLog_le_ladderBracket`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `dgLevel_spec` and `octave_mem` from\n`Formalization/Pyramids/Pyramid/Synthesis.lean`, the bracket from\n`Formalization/Pyramids/Pyramid/LadderNuStar.lean`. They moved because the proofs of `KnotOrbits`\nread them; the rest of both files stayed.",
+      "doc": "Home: none (standard analysis in Mathlib's types: the octave `q^{⌊log_q t⌋} ≤ t < q^{⌊log_q t⌋+1}`\nand the bracket `∑ₘ (r/q^{m+1})² ∧ 1` with its two bounds, steps of Paper VI's proofs with no\nblueprint node of their own)\n\n`dgLevel_spec` and `octave_mem` locate `t > 0` in its octave, and `dgLevel_eq` reads the octave\nindex off `qⁿ ≤ t < q^{n+1}`; `ladderBracket q r` `= ∑_{m ≥ 0}\n(r/q^{m+1})² ∧ 1` is summable (`ladderBracket_summable`), nonnegative, at most `log₊ r / log q +\nq²/(q² - 1) · (1 ∧ r²)` (`ladderBracket_le`), and at least `log₊ r / log q - 1` for `r > 1`\n(`posLog_le_ladderBracket`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `dgLevel_spec` and `octave_mem` from\n`Formalization/Pyramids/Pyramid/Synthesis.lean`, the bracket from\n`Formalization/Pyramids/Pyramid/LadderNuStar.lean`. They moved because the proofs of `KnotOrbits`\nread them; the rest of both files stayed. `dgLevel_eq`, from the same `Synthesis.lean`, was moved\nby Q-0919, because the proof of `gauge_group_3` (`GaugeGroup`) reads it.",
       "labels": [],
       "home": {
         "kind": "none",
@@ -9191,7 +9220,7 @@
       "kind": "def",
       "signature": "def qPowers (q : ℝ) : Set ℝ",
       "doc": "**The dilations `q^ℤ`**, as a subset of `ℝ`.",
-      "line": 53
+      "line": 57
     },
     {
       "name": "ScaleSpace.IsClosedPosSubgroup",
@@ -9200,7 +9229,7 @@
       "kind": "def",
       "signature": "def IsClosedPosSubgroup (H : Set ℝ) : Prop",
       "doc": "**`H` is a closed subgroup of `((0,∞), ×)`**: `H ⊆ (0,∞)`, `1 ∈ H`, closed under products\nand inverses, and closed in the topology of `(0,∞)`.",
-      "line": 59
+      "line": 63
     },
     {
       "name": "ScaleSpace.dgLevel",
@@ -9209,7 +9238,7 @@
       "kind": "def",
       "signature": "noncomputable def dgLevel (q t : ℝ) : ℤ",
       "doc": "**The octave index** `n` of `t = q^{n+η}`, `n ∈ ℤ`, `η ∈ [0,1)`.",
-      "line": 66
+      "line": 70
     },
     {
       "name": "ScaleSpace.scaleDiag",
@@ -9218,7 +9247,7 @@
       "kind": "def",
       "signature": "def scaleDiag (c : ℝ) (p : ℝ × ℝ) : ℝ × ℝ",
       "doc": "**`J_c(y, v) := (cy, cv)`**; the diagonal dilation `J` of `thm:surface-measure` is `J_q`.",
-      "line": 71
+      "line": 75
     },
     {
       "name": "ScaleSpace.quadrant",
@@ -9227,7 +9256,7 @@
       "kind": "def",
       "signature": "def quadrant : Set (ℝ × ℝ)",
       "doc": "**The open quadrant `(0,∞)²`**.",
-      "line": 74
+      "line": 78
     },
     {
       "name": "ScaleSpace.slab",
@@ -9236,7 +9265,7 @@
       "kind": "def",
       "signature": "noncomputable def slab (Λ : Measure (ℝ × ℝ)) (s t : ℝ) : Measure ℝ",
       "doc": "**`Λ((s,t] × ·)`**, the measure `A ↦ Λ((s,t] × A)` on `ℝ`.",
-      "line": 77
+      "line": 81
     },
     {
       "name": "ScaleSpace.IsLevyIntegrableSurface",
@@ -9245,7 +9274,7 @@
       "kind": "def",
       "signature": "def IsLevyIntegrableSurface (Λ : Measure (ℝ × ℝ)) : Prop",
       "doc": "**The integrability of `thm:surface-measure`(i)**, at every `t > 0`:\n`∫ (1 ∧ v²) Λ((0,t] × dv) < ∞`.",
-      "line": 82
+      "line": 86
     },
     {
       "name": "ScaleSpace.IsSurfaceGaussian",
@@ -9254,7 +9283,7 @@
       "kind": "def",
       "signature": "def IsSurfaceGaussian (q : ℝ) (B : Measure ℝ) : Prop",
       "doc": "**Condition (ii) of `thm:surface-measure`** on a measure `ℬ` on `(0,∞)`: `ℬ((0,t]) < ∞` for\n`t > 0`, and `ℬ(qA) = q² ℬ(A)` for Borel `A ⊆ (0,∞)`.",
-      "line": 87
+      "line": 91
     },
     {
       "name": "ScaleSpace.qClass",
@@ -9263,7 +9292,7 @@
       "kind": "def",
       "signature": "noncomputable def qClass (q y : ℝ) : ℝ",
       "doc": "**`[y] ∈ [1,q)`, the representative of `y > 0` modulo `q^ℤ`**: `q^{-n} y`, `n = ⌊log_q y⌋`.",
-      "line": 95
+      "line": 99
     },
     {
       "name": "ScaleSpace.cylinder",
@@ -9272,7 +9301,7 @@
       "kind": "def",
       "signature": "def cylinder (q : ℝ) : Set (ℝ × ℝ)",
       "doc": "**The cylinder `𝒞 = [1,q)_θ × (0,∞)_r`**.",
-      "line": 98
+      "line": 102
     },
     {
       "name": "ScaleSpace.cylinderChart",
@@ -9281,7 +9310,7 @@
       "kind": "def",
       "signature": "noncomputable def cylinderChart (q : ℝ) (p : ℝ × ℝ) : AddCircle (Real.log q) × ℝ",
       "doc": "**The invariant map `(y, v) ↦ (log y mod ℓ, v/y)`** of `thm:knot-atom-cascades`(1), into\n`(ℝ/ℓℤ) × ℝ`, read on `(0,∞)²`.",
-      "line": 102
+      "line": 106
     },
     {
       "name": "ScaleSpace.cylMeasure",
@@ -9290,7 +9319,7 @@
       "kind": "def",
       "signature": "noncomputable def cylMeasure (q : ℝ) (Λ : Measure (ℝ × ℝ)) : Measure (ℝ × ℝ)",
       "doc": "**`σ`, the cylinder measure of `Λ`**: the image of `Λ` restricted to `[1,q) × (0,∞)` under\n`(y, v) ↦ (y, v/y)`.",
-      "line": 107
+      "line": 111
     },
     {
       "name": "ScaleSpace.knotAtomOrbit",
@@ -9299,7 +9328,7 @@
       "kind": "def",
       "signature": "noncomputable def knotAtomOrbit (q θ r : ℝ) : Measure (ℝ × ℝ)",
       "doc": "**`Λ^{(θ,r)} := ∑_{n ∈ ℤ} δ_{(θq^n, rθq^n)}`**, one orbit of `J`.",
-      "line": 111
+      "line": 115
     },
     {
       "name": "ScaleSpace.orbitMixture",
@@ -9308,7 +9337,7 @@
       "kind": "def",
       "signature": "noncomputable def orbitMixture (q : ℝ) (σ : Measure (ℝ × ℝ)) : Measure (ℝ × ℝ)",
       "doc": "**`Λ_σ := ∫_𝒞 Λ^{(θ,r)} σ(dθ, dr)`**.",
-      "line": 115
+      "line": 119
     },
     {
       "name": "ScaleSpace.cylWeight",
@@ -9317,7 +9346,7 @@
       "kind": "def",
       "signature": "noncomputable def cylWeight (x : ℝ) : ℝ",
       "doc": "**The weight of (A.e3)**, `x² ∧ (1 + log₊ x)`.",
-      "line": 119
+      "line": 123
     },
     {
       "name": "ScaleSpace.IsCylIntegrable",
@@ -9326,7 +9355,7 @@
       "kind": "def",
       "signature": "def IsCylIntegrable (σ : Measure (ℝ × ℝ)) : Prop",
       "doc": "**(A.e3)**: `∫_𝒞 [(rθ)² ∧ (1 + log₊(rθ))] σ(dθ, dr) < ∞`.",
-      "line": 122
+      "line": 126
     },
     {
       "name": "ScaleSpace.gaussSpread",
@@ -9335,7 +9364,7 @@
       "kind": "def",
       "signature": "noncomputable def gaussSpread (q : ℝ) (β : Measure ℝ) : Measure ℝ",
       "doc": "**`ℬ(A) = ∑_n q^{2n} β(q^{-n}A ∩ [1,q))`**, for `β` a measure on `[1,q)`: the sum of the\nimages of `β` under `y ↦ q^n y`, weighted by `q^{2n}`.",
-      "line": 127
+      "line": 131
     },
     {
       "name": "ScaleSpace.haarPhase",
@@ -9344,7 +9373,7 @@
       "kind": "def",
       "signature": "noncomputable def haarPhase (q : ℝ) : Measure ℝ",
       "doc": "**`η(dθ) := dθ/(ℓθ)` on `[1,q)`**, the Haar probability measure of the circle\n`(0,∞)/q^ℤ`.",
-      "line": 132
+      "line": 136
     },
     {
       "name": "ScaleSpace.logHaar",
@@ -9353,7 +9382,7 @@
       "kind": "def",
       "signature": "noncomputable def logHaar (q : ℝ) : Measure ℝ",
       "doc": "**`dy/(ℓy)` on `(0,∞)`**.",
-      "line": 136
+      "line": 140
     },
     {
       "name": "ScaleSpace.rMarginal",
@@ -9362,7 +9391,7 @@
       "kind": "def",
       "signature": "noncomputable def rMarginal (q : ℝ) (σ : Measure (ℝ × ℝ)) : Measure ℝ",
       "doc": "**`ρ̃(A) := σ([1,q) × A)`**, the `r`-marginal of a cylinder measure.",
-      "line": 142
+      "line": 151
     },
     {
       "name": "ScaleSpace.IsPhaseDisintegration",
@@ -9371,7 +9400,7 @@
       "kind": "structure",
       "signature": "structure IsPhaseDisintegration (q : ℝ) (σ : Measure (ℝ × ℝ)) (π : ℝ → Measure ℝ) : Prop where",
       "doc": "**`σ(dθ, dr) = π_r(dθ) ρ̃(dr)`** (`def:phase-entropy`): `π` is a measurable family of\nprobability measures on `[1,q)` with `σ(E) = ∫ π_r({θ : (θ, r) ∈ E}) ρ̃(dr)` for Borel `E`.",
-      "line": 147
+      "line": 156
     },
     {
       "name": "ScaleSpace.phaseEntropy",
@@ -9380,7 +9409,7 @@
       "kind": "def",
       "signature": "noncomputable def phaseEntropy (q : ℝ) (σ : Measure (ℝ × ℝ)) (π : ℝ → Measure ℝ) : EReal",
       "doc": "**The phase entropy** `𝔈 := -∫ KL(π_r ‖ η) ρ̃(dr) ∈ [-∞, 0]` (`def:phase-entropy`), of the\ncylinder measure `σ` with the disintegration `π`.",
-      "line": 156
+      "line": 165
     },
     {
       "name": "ScaleSpace.foldMeasure",
@@ -9389,7 +9418,7 @@
       "kind": "def",
       "signature": "noncomputable def foldMeasure (q : ℝ) (ν : Measure ℝ) : Measure ℝ",
       "doc": "**`ν°`, the fold of `ν` onto the circle of phases**: its image under `v ↦ [v]`.",
-      "line": 160
+      "line": 169
     },
     {
       "name": "ScaleSpace.qRot",
@@ -9398,7 +9427,7 @@
       "kind": "def",
       "signature": "noncomputable def qRot (q r θ : ℝ) : ℝ",
       "doc": "**`rot_r[θ] := [rθ]`**, the rotation of the circle by `r`.",
-      "line": 163
+      "line": 172
     },
     {
       "name": "ScaleSpace.foldedStepNorm",
@@ -9407,7 +9436,7 @@
       "kind": "def",
       "signature": "noncomputable def foldedStepNorm (q : ℝ) (m : Measure ℝ) : Measure ℝ",
       "doc": "**`μ̄° := μ°/|μ|`**, the folded step normalized to a probability measure, `|μ| = μ((0,∞))`.",
-      "line": 166
+      "line": 175
     },
     {
       "name": "ScaleSpace.rotatedFibre",
@@ -9416,7 +9445,25 @@
       "kind": "def",
       "signature": "noncomputable def rotatedFibre (q : ℝ) (π : ℝ → Measure ℝ) (r : ℝ) : Measure ℝ",
       "doc": "**`P_r := (rot_r)_* π_r`**, the rotated fibre (`prop:phase-entropy-ladder-bound`(1)).",
-      "line": 170
+      "line": 179
+    },
+    {
+      "name": "ScaleSpace.knotStep",
+      "short_name": "knotStep",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def knotStep (q : ℝ) (Ψ1 : ℝ → ℝ) (ω : ℝ) : ℝ",
+      "doc": "**The step `φ := Ψ_1(q ·) - Ψ_1`** of a knot exponent.",
+      "line": 146
+    },
+    {
+      "name": "ScaleSpace.dgLevel_eq",
+      "short_name": "dgLevel_eq",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem dgLevel_eq {q : ℝ} (hq : 1 < q) {t : ℝ} {n : ℤ} (h1 : q ^ n ≤ t) (h2 : t < q ^ (n + 1)) :\n    dgLevel q t = n",
+      "doc": null,
+      "line": 44
     },
     {
       "name": "ScaleSpace.dgLevel_spec",
@@ -9425,7 +9472,7 @@
       "kind": "theorem",
       "signature": "theorem dgLevel_spec {q : ℝ} (hq : 1 < q) {t : ℝ} (ht : 0 < t) :\n    q ^ dgLevel q t ≤ t ∧ t < q ^ (dgLevel q t + 1)",
       "doc": null,
-      "line": 42
+      "line": 59
     },
     {
       "name": "ScaleSpace.octave_mem",
@@ -9434,7 +9481,7 @@
       "kind": "theorem",
       "signature": "theorem octave_mem {q : ℝ} (hq : 1 < q) {t : ℝ} (ht : 0 < t) :\n    q ^ (-dgLevel q t) * t ∈ Ico 1 q",
       "doc": "`t = qⁿu` with `n = ⌊log_q t⌋` and `u = q^{-n}t ∈ [1, q)`.",
-      "line": 54
+      "line": 71
     },
     {
       "name": "ScaleSpace.ladderBracket",
@@ -9443,7 +9490,7 @@
       "kind": "def",
       "signature": "noncomputable def ladderBracket (q r : ℝ) : ℝ",
       "doc": "**The bracket** `b(r) := ∑_{m ≥ 0} (1 ∧ (r/q^{m+1})²)`.",
-      "line": 69
+      "line": 86
     },
     {
       "name": "ScaleSpace.ladderBracket_term_le",
@@ -9452,7 +9499,7 @@
       "kind": "theorem",
       "signature": "theorem ladderBracket_term_le (q r : ℝ) (m : ℕ) :\n    min ((r / q ^ (m + 1)) ^ 2) 1 ≤ r ^ 2 * ((q ^ 2)⁻¹) ^ (m + 1)",
       "doc": null,
-      "line": 71
+      "line": 88
     },
     {
       "name": "ScaleSpace.ladderBracket_summable",
@@ -9461,7 +9508,7 @@
       "kind": "theorem",
       "signature": "theorem ladderBracket_summable {q : ℝ} (hq : 1 < q) (r : ℝ) :\n    Summable fun m : ℕ => min ((r / q ^ (m + 1)) ^ 2) 1",
       "doc": null,
-      "line": 77
+      "line": 94
     },
     {
       "name": "ScaleSpace.ladderBracket_nonneg",
@@ -9470,7 +9517,7 @@
       "kind": "theorem",
       "signature": "theorem ladderBracket_nonneg (q r : ℝ) : 0 ≤ ladderBracket q r",
       "doc": null,
-      "line": 86
+      "line": 103
     },
     {
       "name": "ScaleSpace.ladderBracket_le",
@@ -9479,7 +9526,7 @@
       "kind": "theorem",
       "signature": "theorem ladderBracket_le {q : ℝ} (hq : 1 < q) {r : ℝ} (hr : 0 ≤ r) :\n    ladderBracket q r ≤ Real.posLog r / Real.log q + q ^ 2 / (q ^ 2 - 1) * min (r ^ 2) 1",
       "doc": "**The upper bound** `b(r) ≤ log₊ r / log q + q²/(q² - 1) · (1 ∧ r²)`, `r ≥ 0`.",
-      "line": 90
+      "line": 107
     },
     {
       "name": "ScaleSpace.posLog_le_ladderBracket",
@@ -9488,7 +9535,7 @@
       "kind": "theorem",
       "signature": "theorem posLog_le_ladderBracket {q : ℝ} (hq : 1 < q) {r : ℝ} (hr : 1 < r) :\n    Real.posLog r ≤ Real.log q * (ladderBracket q r + 1)",
       "doc": "**The lower bound** `log₊ r ≤ log q · (b(r) + 1)` for `r > 1`.",
-      "line": 146
+      "line": 163
     },
     {
       "name": "ScaleSpace.isClosedPosSubgroup_cases",
@@ -11073,6 +11120,87 @@
       "signature": "theorem lintegral_klDiv_eq_add (ρ : Measure ℝ) [IsProbabilityMeasure ρ] (P : Kernel ℝ ℝ)\n    [IsMarkovKernel P] (η : Measure ℝ) [IsProbabilityMeasure η] :\n    ∫⁻ r, klDiv (P r) η ∂ρ = klDiv (P ∘ₘ ρ) η + ∫⁻ r, klDiv (P r) (P ∘ₘ ρ) ∂ρ",
       "doc": "**The mixture identity**: for a probability `ρ`, a Markov kernel `P` and the mixture\n`M = P ∘ ρ`, `∫ KL(P_r ‖ η) ρ(dr) = KL(M ‖ η) + ∫ KL(P_r ‖ M) ρ(dr)`.",
       "line": 114
+    },
+    {
+      "name": "ScaleSpace.IsInGaugeGroup",
+      "short_name": "IsInGaugeGroup",
+      "module": "GaugeGroup",
+      "kind": "structure",
+      "signature": "structure IsInGaugeGroup (q : ℝ) (g : ℝ → ℝ) : Prop where",
+      "doc": "**`g ∈ 𝒢_q`**: an increasing homeomorphism of `(0,∞)` with `g(qt) = q g(t)` for `t > 0`, read\non `(0,∞)`.",
+      "line": 48
+    },
+    {
+      "name": "ScaleSpace.logConj",
+      "short_name": "logConj",
+      "module": "GaugeGroup",
+      "kind": "def",
+      "signature": "noncomputable def logConj (g : ℝ → ℝ) (u : ℝ) : ℝ",
+      "doc": "**`g̃(u) := log g(e^u)`**, the map of `lem:gauge-group`(2).",
+      "line": 56
+    },
+    {
+      "name": "ScaleSpace.IsCircleLift",
+      "short_name": "IsCircleLift",
+      "module": "GaugeGroup",
+      "kind": "def",
+      "signature": "def IsCircleLift (ℓ : ℝ) (G : ℝ → ℝ) : Prop",
+      "doc": "**An increasing homeomorphism `G` of `ℝ` with `G(u + ℓ) = G(u) + ℓ`**, a lift of an\norientation-preserving homeomorphism of the circle `ℝ/ℓℤ`.",
+      "line": 60
+    },
+    {
+      "name": "ScaleSpace.IsInGaugeGroup.zpow",
+      "short_name": "IsInGaugeGroup.zpow",
+      "module": "GaugeGroup",
+      "kind": "theorem",
+      "signature": "theorem IsInGaugeGroup.zpow {q : ℝ} (hq : 1 < q) {g : ℝ → ℝ} (hg : IsInGaugeGroup q g) :\n    ∀ (n : ℤ) (u : ℝ), 0 < u → g (q ^ n * u) = q ^ n * g u",
+      "doc": null,
+      "line": 65
+    },
+    {
+      "name": "ScaleSpace.continuousOn_Ioi_of_octaves",
+      "short_name": "continuousOn_Ioi_of_octaves",
+      "module": "GaugeGroup",
+      "kind": "theorem",
+      "signature": "theorem continuousOn_Ioi_of_octaves {q : ℝ} (hq : 1 < q) {f : ℝ → ℝ}\n    (h : ∀ n : ℤ, ContinuousOn f (Icc (q ^ n) (q ^ (n + 1)))) : ContinuousOn f (Ioi 0)",
+      "doc": "**Continuity from the closed octaves**: a function continuous on every `[qⁿ, q^{n+1}]` is\ncontinuous on `(0,∞)`.",
+      "line": 91
+    },
+    {
+      "name": "ScaleSpace.strictMonoOn_Ioi_of_octaves",
+      "short_name": "strictMonoOn_Ioi_of_octaves",
+      "module": "GaugeGroup",
+      "kind": "theorem",
+      "signature": "theorem strictMonoOn_Ioi_of_octaves {q : ℝ} (hq : 1 < q) {f : ℝ → ℝ}\n    (h : ∀ n : ℤ, StrictMonoOn f (Icc (q ^ n) (q ^ (n + 1)))) : StrictMonoOn f (Ioi 0)",
+      "doc": "**Strict monotonicity from the closed octaves**: a function strictly increasing on every\n`[qⁿ, q^{n+1}]` is strictly increasing on `(0,∞)`.",
+      "line": 109
+    },
+    {
+      "name": "ScaleSpace.gauge_group_2",
+      "short_name": "gauge_group_2",
+      "module": "GaugeGroup",
+      "kind": "theorem",
+      "signature": "theorem gauge_group_2 {q : ℝ} (hq : 1 < q) :\n    (∀ g : ℝ → ℝ, IsInGaugeGroup q g → IsCircleLift (Real.log q) (logConj g)) ∧\n      (∀ G : ℝ → ℝ, IsCircleLift (Real.log q) G → ∃ g : ℝ → ℝ, IsInGaugeGroup q g ∧ logConj g = G) ∧\n      (∀ g g' : ℝ → ℝ, IsInGaugeGroup q g → IsInGaugeGroup q g' → logConj g = logConj g' →\n        EqOn g g' (Ioi 0)) ∧\n      ∀ g g' : ℝ → ℝ, IsInGaugeGroup q g → IsInGaugeGroup q g' →\n        IsInGaugeGroup q (g ∘ g') ∧ logConj (g ∘ g') = logConj g ∘ logConj g'",
+      "doc": "**`lem:gauge-group`(2).** `g ↦ g̃`, `g̃(u) = log g(e^u)`, is an isomorphism of `𝒢_q` onto the\nincreasing homeomorphisms `g̃` of `ℝ` with `g̃(u + ℓ) = g̃(u) + ℓ`: it lands there, is onto, is\ninjective (elements of `𝒢_q` being read on `(0,∞)`), and turns composition into composition.",
+      "line": 154
+    },
+    {
+      "name": "ScaleSpace.gauge_group_3",
+      "short_name": "gauge_group_3",
+      "module": "GaugeGroup",
+      "kind": "theorem",
+      "signature": "theorem gauge_group_3 {q : ℝ} (hq : 1 < q) :\n    (∀ g : ℝ → ℝ, IsInGaugeGroup q g →\n        ContinuousOn g (Icc 1 q) ∧ StrictMonoOn g (Icc 1 q) ∧ MapsTo g (Icc 1 q) (Ioi 0) ∧\n          g q = q * g 1) ∧\n      (∀ g g' : ℝ → ℝ, IsInGaugeGroup q g → IsInGaugeGroup q g' → EqOn g g' (Icc 1 q) →\n        EqOn g g' (Ioi 0)) ∧\n      ∀ φ : ℝ → ℝ, ContinuousOn φ (Icc 1 q) → StrictMonoOn φ (Icc 1 q) →\n        MapsTo φ (Icc 1 q) (Ioi 0) → φ q = q * φ 1 →\n          ∃ g : ℝ → ℝ, IsInGaugeGroup q g ∧ EqOn g φ (Icc 1 q)",
+      "doc": "**`lem:gauge-group`(3).** Restriction to `[1,q]` is a bijection of `𝒢_q` onto the continuous,\nstrictly increasing `φ : [1,q] → (0,∞)` with `φ(q) = qφ(1)`.",
+      "line": 220
+    },
+    {
+      "name": "ScaleSpace.annulus_phase_1_converse",
+      "short_name": "annulus_phase_1_converse",
+      "module": "AnnulusPhase",
+      "kind": "theorem",
+      "signature": "theorem annulus_phase_1_converse {q : ℝ} (Ξ : ℝ → ℝ → ℝ)\n    (hΞ : ∀ w ξ : ℝ, Ξ w (ξ + Real.log q) = Ξ w ξ) :\n    ∀ u v : ℝ, Ξ (u + Real.log q + v) (u + Real.log q) = Ξ (u + (v + Real.log q)) u",
+      "doc": "**`thm:annulus-parametrization-phase`(1), the converse.** For every `Ξ` on `ℝ²`, `ℓ`-periodic\nin its second argument, `ψ(u, v) := Ξ(u + v; u)` has `ψ(u + ℓ, v) = ψ(u, v + ℓ)`. The skeleton's\n`1 < q` is not used and was dropped on 2026-11-14 (wave 3d), a strengthening.",
+      "line": 34
     }
   ],
   "claims": {

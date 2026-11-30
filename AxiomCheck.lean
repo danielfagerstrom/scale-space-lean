@@ -1038,7 +1038,9 @@ consumer's trust base gains nothing by depending on it. Anything beyond Lean cor
 #print axioms ScaleSpace.qRot
 #print axioms ScaleSpace.foldedStepNorm
 #print axioms ScaleSpace.rotatedFibre
+#print axioms ScaleSpace.knotStep
 -- OctaveLevel
+#print axioms ScaleSpace.dgLevel_eq
 #print axioms ScaleSpace.dgLevel_spec
 #print axioms ScaleSpace.octave_mem
 #print axioms ScaleSpace.ladderBracket
@@ -1234,3 +1236,16 @@ consumer's trust base gains nothing by depending on it. Anything beyond Lean cor
 #print axioms ScaleSpace.rnDeriv_compProd_right
 #print axioms ScaleSpace.klDiv_compProd_right
 #print axioms ScaleSpace.lintegral_klDiv_eq_add
+
+-- Q-0919: the four Paper II-cited declarations left behind by Q-0915 (pyramids-v0.1)
+-- GaugeGroup
+#print axioms ScaleSpace.IsInGaugeGroup
+#print axioms ScaleSpace.logConj
+#print axioms ScaleSpace.IsCircleLift
+#print axioms ScaleSpace.IsInGaugeGroup.zpow
+#print axioms ScaleSpace.continuousOn_Ioi_of_octaves
+#print axioms ScaleSpace.strictMonoOn_Ioi_of_octaves
+#print axioms ScaleSpace.gauge_group_2
+#print axioms ScaleSpace.gauge_group_3
+-- AnnulusPhase
+#print axioms ScaleSpace.annulus_phase_1_converse
