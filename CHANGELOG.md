@@ -46,6 +46,21 @@ All notable changes to this repository are recorded here. The format follows
   `Classical.choice`, `Quot.sound`. `site/library/data.json` carries the new modules and
   declarations. Neither article is edited; re-pointing Paper VI is a later item. **No tag is cut
   here.**
+- **Four Paper II-cited declarations the first pass left behind** (Q-0919), found by checking the
+  move set against Paper II's `pyramids:` citations; from the same tag, verbatim up to the
+  namespace, 11 public declarations (221 with the above):
+  - `GaugeGroup` (new): `gauge_group_2`, `gauge_group_3` (`lem:gauge-group`) and what their proofs
+    read, `IsInGaugeGroup.zpow`, `continuousOn_Ioi_of_octaves`, `strictMonoOn_Ioi_of_octaves`
+    (`LineAppendix/GaugeGroup.lean`), `IsInGaugeGroup` (`Defs/Pyramid.lean`), `logConj`,
+    `IsCircleLift` (`Defs/LineAppendix.lean`);
+  - `AnnulusPhase` (new): `annulus_phase_1_converse` (`thm:annulus-parametrization-phase`,
+    `LineAppendix/AnnulusPhase.lean`);
+  - `CylinderDefs`: `knotStep` (`def:modulation-orbit`, `Defs/LineAppendix.lean`);
+  - `OctaveLevel`: `dgLevel_eq` (`Pyramid/Synthesis.lean`), which `gauge_group_3` reads.
+
+  Not moved: `gauge_group_1`, `gauge_group_4` and the gauge lemmas `isGauge_pos`,
+  `isGauge_eq_zero`, `isGauge_inverse` of the same file (the affine export's `IsGauge`). Each of the
+  11 has its `AxiomCheck.lean` line, on `propext`, `Classical.choice`, `Quot.sound`.
 
 ## [0.5.0] — 2026-10-10
 
