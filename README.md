@@ -86,12 +86,15 @@ where there is one — `line`, `line/cone`, `line/selection`, `affine`, `affine/
 - **home** — a blueprint node states it (or, for shared infrastructure that reads directly on
   one node's proof without its own `\lean` tag, the author has confirmed it belongs there). One
   or more labels, comma-separated, when several nodes of the same article claim the module.
+  A node whose `\lean` tag still names the article's own, not-yet-deleted copy of a declaration
+  that moved here is its home all the same: the node is where the prose lives, and re-pointing
+  the article later changes the tag, not this line (the author, 2026-11-30, for the move of
+  Paper VI's generic layer; the `LaplaceLaw` precedent).
 - **none** — no blueprint node does: standard analysis in Mathlib's types with no programme
   vocabulary, a cited result of the literature (`ref:` names it), or vocabulary a module's own
   prose says outright is "not a blueprint node".
-- **owed** — a home is expected at a named article but nothing tags this declaration yet; what is
-  missing says why (the usual reason: the article's blueprint still tags its own, not-yet-deleted
-  duplicate of the declaration that moved here).
+- **owed** — a home is expected at a named article but no node there states it yet; what is
+  missing says why.
 
 `scripts/gen_library_reference.py` parses the line into each module's `data.json` entry
 (`--check-source` fails on one that is missing or malformed, in every repository that imports
