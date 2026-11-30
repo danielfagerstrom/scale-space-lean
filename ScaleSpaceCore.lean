@@ -80,6 +80,8 @@ import ScaleSpaceCore.PhaseDisintegration
 import ScaleSpaceCore.CirclePhase
 import ScaleSpaceCore.PhaseEntropy
 import ScaleSpaceCore.KLMixture
+import ScaleSpaceCore.GaugeGroup
+import ScaleSpaceCore.AnnulusPhase
 
 /-! # The shared scale-space core
 

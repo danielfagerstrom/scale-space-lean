@@ -23,7 +23,8 @@ quadrant (`quadrant`), the diagonal dilation (`scaleDiag`), the slab measures `�
 measure of `Λ` (`cylMeasure`), the orbits of the dilation and their mixtures (`knotAtomOrbit`,
 `orbitMixture`), the weight of (A.e3) and its integrability (`cylWeight`, `IsCylIntegrable`), the
 Gaussian spread (`gaussSpread`); the Haar probability measure `dθ/(ℓθ)` of the circle `(0,∞)/q^ℤ`
-and `dy/(ℓy)` on `(0,∞)` (`haarPhase`, `logHaar`); the `r`-marginal, the disintegration and the
+and `dy/(ℓy)` on `(0,∞)` (`haarPhase`, `logHaar`); the step `Ψ_1(q ·) - Ψ_1` of a knot exponent
+(`knotStep`); the `r`-marginal, the disintegration and the
 phase entropy (`rMarginal`, `IsPhaseDisintegration`, `phaseEntropy`), and the fold, the rotation and
 the rotated fibres (`foldMeasure`, `qRot`, `foldedStepNorm`, `rotatedFibre`). Definitions only.
 
@@ -34,7 +35,10 @@ identical at development main `630437f`): `qPowers`, `IsClosedPosSubgroup` and `
 `Formalization/Pyramids/Defs/LineAppendix.lean`. That file's symmetric and family vocabulary
 (`IsQFamily`, `lineExponent`, `HasExpData`, `IsSurfacePair`, `IsFamilyPair`, `IsSurfaceDataOf`, the
 `q`-Cin rays, the modulation orbit, the examples of § A.4–A.5) stayed there: its statements read
-structures only Paper VI uses.
+structures only Paper VI uses. `knotStep`, from the same `Defs/LineAppendix.lean`, was moved by
+Q-0919, because Paper II cites `def:modulation-orbit` for it; the rest of that node's vocabulary
+(`IsKnotExponent`, `IsKnotLadder`, `IsStepMeasure`, `HasNoGaussianStep`, `modulationOrbit`)
+stayed.
 
 Second demand: Paper II (`causal-classification`, its `adr/0003`) cites the measure layer stated in
 these definitions from its blueprint chapters 3–5.
@@ -135,6 +139,11 @@ noncomputable def haarPhase (q : ℝ) : Measure ℝ :=
 /-- **`dy/(ℓy)` on `(0,∞)`**. -/
 noncomputable def logHaar (q : ℝ) : Measure ℝ :=
   (volume.restrict (Ioi 0)).withDensity fun y => ENNReal.ofReal (1 / (Real.log q * y))
+
+/-! ## `def:modulation-orbit` -/
+
+/-- **The step `φ := Ψ_1(q ·) - Ψ_1`** of a knot exponent. -/
+noncomputable def knotStep (q : ℝ) (Ψ1 : ℝ → ℝ) (ω : ℝ) : ℝ := Ψ1 (q * ω) - Ψ1 ω
 
 /-! ## § A.3: the phase entropy (`def:phase-entropy`) -/
 

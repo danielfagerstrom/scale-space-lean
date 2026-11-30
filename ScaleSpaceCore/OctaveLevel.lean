@@ -15,7 +15,8 @@ Home: none (standard analysis in Mathlib's types: the octave `q^{⌊log_q t⌋} 
 and the bracket `∑ₘ (r/q^{m+1})² ∧ 1` with its two bounds, steps of Paper VI's proofs with no
 blueprint node of their own)
 
-`dgLevel_spec` and `octave_mem` locate `t > 0` in its octave; `ladderBracket q r` `= ∑_{m ≥ 0}
+`dgLevel_spec` and `octave_mem` locate `t > 0` in its octave, and `dgLevel_eq` reads the octave
+index off `qⁿ ≤ t < q^{n+1}`; `ladderBracket q r` `= ∑_{m ≥ 0}
 (r/q^{m+1})² ∧ 1` is summable (`ladderBracket_summable`), nonnegative, at most `log₊ r / log q +
 q²/(q² - 1) · (1 ∧ r²)` (`ladderBracket_le`), and at least `log₊ r / log q - 1` for `r > 1`
 (`posLog_le_ladderBracket`).
@@ -25,7 +26,8 @@ Moved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup
 development main `630437f`): `dgLevel_spec` and `octave_mem` from
 `Formalization/Pyramids/Pyramid/Synthesis.lean`, the bracket from
 `Formalization/Pyramids/Pyramid/LadderNuStar.lean`. They moved because the proofs of `KnotOrbits`
-read them; the rest of both files stayed.
+read them; the rest of both files stayed. `dgLevel_eq`, from the same `Synthesis.lean`, was moved
+by Q-0919, because the proof of `gauge_group_3` (`GaugeGroup`) reads it.
 -/
 
 set_option autoImplicit false
@@ -38,6 +40,21 @@ open scoped Topology ENNReal ComplexOrder RealInnerProductSpace
 variable {d : ℕ}
 
 /-! ## Octave arithmetic -/
+
+theorem dgLevel_eq {q : ℝ} (hq : 1 < q) {t : ℝ} {n : ℤ} (h1 : q ^ n ≤ t) (h2 : t < q ^ (n + 1)) :
+    dgLevel q t = n := by
+  have hq0 : 0 < q := by linarith
+  have ht : 0 < t := lt_of_lt_of_le (zpow_pos hq0 n) h1
+  unfold dgLevel
+  rw [Int.floor_eq_iff]
+  constructor
+  · rw [Real.le_logb_iff_rpow_le hq ht, Real.rpow_intCast]
+    exact h1
+  · rw [Real.logb_lt_iff_lt_rpow hq ht]
+    have : (q : ℝ) ^ ((n : ℝ) + 1) = q ^ (n + 1) := by
+      rw [← Real.rpow_intCast]; push_cast; rfl
+    rw [this]
+    exact h2
 
 theorem dgLevel_spec {q : ℝ} (hq : 1 < q) {t : ℝ} (ht : 0 < t) :
     q ^ dgLevel q t ≤ t ∧ t < q ^ (dgLevel q t + 1) := by
