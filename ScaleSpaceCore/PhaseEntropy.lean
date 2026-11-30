@@ -20,8 +20,8 @@ Home: pyramids:lem:kl-measurable, thm:phase-entropy-selection
 (`phaseEntropy_eq_zero_iff`), iff the cylinder measure is the product `η ⊗ ρ̃`
 (`phaseEntropy_eq_zero_iff_prod`, with `eq_prod_of_ae_haarPhase`,
 `isPhaseDisintegration_haarPhase_prod`, `rMarginal_haarPhase_prod`); clause (2) of
-`thm:phase-entropy-selection` (`phase_entropy_selection_2`); slab covariance under a dilation
-(`slab_cov_iff`).
+`thm:phase-entropy-selection` (`phase_entropy_selection_2`); the slabs `Λ((0,t] × ·)` are covariant
+under every dilation iff each is the dilate of the slab at `t = 1` (`slab_cov_iff`).
 
 Moved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at
 `pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at

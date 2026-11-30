@@ -16,8 +16,8 @@ Home: pyramids:lem:null-conull-point-mass
 A measure on `ℝ` (`eq_smul_dirac_of_zero_one`) or on `ℝ × ℝ` (`eq_smul_dirac_prod_of_zero_one`) that
 gives every Borel set either the mass `0` or its full mass is a multiple of a point mass; with the
 complement form of each (`eq_smul_dirac_of_compl_null`, `eq_smul_dirac_prod_of_compl_null`,
-`compl_null_of_eq_smul_dirac`) and equality of measures on `(0,∞)` from the masses of the `(x,∞)`
-(`measure_ext_of_Ioi`).
+`compl_null_of_eq_smul_dirac`) and equality of two measures null on `(-∞,0]` from their agreement
+on the Borel subsets of every `(ε,∞)`, `ε > 0` (`measure_ext_of_Ioi`).
 
 Moved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at
 `pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at

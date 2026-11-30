@@ -5,6 +5,48 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Paper VI's generic measure layer** (Q-0915; second demand: Paper II, `causal-classification`,
+  whose `adr/0003` moves it here rather than requiring `Pyramids`). Moved from Paper VI
+  (`spatial-hemigroup-pyramids`, package `Pyramids`) at `pyramids-v0.1`
+  (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every source file is identical at development main
+  `630437f`), statements and proofs verbatim up to the namespace, into thirteen new modules, 210
+  public declarations:
+  - `CylinderDefs`: `qPowers`, `IsClosedPosSubgroup`, `dgLevel` (`Defs/Line.lean`); `scaleDiag`,
+    `quadrant`, `slab`, `IsLevyIntegrableSurface`, `IsSurfaceGaussian`, `qClass`, `cylinder`,
+    `cylinderChart`, `cylMeasure`, `knotAtomOrbit`, `orbitMixture`, `cylWeight`, `IsCylIntegrable`,
+    `gaussSpread`, `haarPhase`, `logHaar`, `rMarginal`, `IsPhaseDisintegration`, `phaseEntropy`,
+    `foldMeasure`, `qRot`, `foldedStepNorm`, `rotatedFibre` (`Defs/LineAppendix.lean`);
+  - `KLMixture`, `HaarSmearing`, `CirclePhase`, `KnotOrbits`: all of the files of those names in
+    `LineAppendix/`;
+  - `PhaseDisintegration`, `PhaseEntropy`: the files of those names, less the declarations listed
+    below;
+  - `ClosedSubgroups`: `closed_subgroups_1`, `qPowers_isClosedPosSubgroup`
+    (`Line/ClosedSubgroups.lean`) and `isClosedPosSubgroup_cases` (`Pyramid/FamilyDilations.lean`);
+  - what the moved proofs read, and nothing else of their files: `OctaveLevel` (`dgLevel_spec`,
+    `octave_mem` from `Pyramid/Synthesis.lean`; `ladderBracket` and its five lemmas from
+    `Pyramid/LadderNuStar.lean`), `SurfaceSlab` (13 from `LineAppendix/SurfaceSlab.lean`;
+    `lintegral_slab_mul_le`, `surface_measure_integrable_iff` from `SurfacePair.lean`),
+    `SurfaceStieltjes` (`exists_slab_of_monotone` and its 24 helpers), `DiracZeroOne`
+    (`eq_smul_dirac_of_zero_one`, `eq_smul_dirac_of_compl_null` from `QCinRays.lean`;
+    `eq_smul_dirac_prod_of_zero_one`, `eq_smul_dirac_prod_of_compl_null`,
+    `compl_null_of_eq_smul_dirac` from `KnotCascades.lean`; `measure_ext_of_Ioi` from
+    `QCinRepr.lean`), `LogHaar` (nine from `StrataCylinder.lean`, two from
+    `StrataCylinderJump.lean`).
+
+  One rename: Paper VI's `lintegral_comp_const_mul` (`c > 0`) is `lintegral_comp_const_mul_of_pos`,
+  since `L1Operators` already declares `ScaleSpace.lintegral_comp_const_mul` (`c ≠ 0`). Not moved,
+  because the statement or the proof reads a structure only Paper VI or the affine export uses:
+  `phase_disintegration_exists` (`IsFamilyPair`; `SymLevyPair` in the proof),
+  `phaseEntropy_eq_zero_iff_slab` (`IsSurfacePair`; `SymLevyPair`), `lineExponent_cov_iff` and
+  `phase_entropy_selection_1` (the affine export's `LevyTriplet`, `IsGauge`), `closed_subgroups_2`
+  (`CascadeCore`, `IsIncreasingBijection`). No moved declaration rests on a cited interface
+  (A39–A43). `AxiomCheck.lean` gains a line for each of the 210; all print only `propext`,
+  `Classical.choice`, `Quot.sound`. `site/library/data.json` carries the new modules and
+  declarations. Neither article is edited; re-pointing Paper VI is a later item. **No tag is cut
+  here.**
+
 ## [0.5.0] — 2026-10-10
 
 The library's record of itself: where each statement's prose lives, and where its mathematics is
