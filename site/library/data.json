@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-30",
-  "commit": "1652ccd39729f4b483c30ee076540ddfa0b259fd",
+  "commit": "9ed3591c776e656299e65e1320702f91a351da26",
   "repo": "https://github.com/danielfagerstrom/scale-space-lean",
   "source_dir": "ScaleSpaceCore",
   "modules": {
@@ -452,7 +452,7 @@
     },
     "GaugeGroup": {
       "title": "The gauge group `𝒢_q`: its circle lifts and its restriction to one octave",
-      "doc": "Home: pyramids:lem:gauge-group\n\n`g ∈ 𝒢_q` (`IsInGaugeGroup`) is an increasing homeomorphism of `(0,∞)` with `g(qt) = qg(t)`;\n`g̃(u) := log g(e^u)` (`logConj`) and the lifts of circle homeomorphisms (`IsCircleLift`).\n`lem:gauge-group`(2): `g ↦ g̃` is an isomorphism of `𝒢_q` onto the increasing homeomorphisms `G` of\n`ℝ` with `G(u + log q) = G(u) + log q` (`gauge_group_2`). `lem:gauge-group`(3): restriction to\n`[1,q]` is a bijection of `𝒢_q` onto the continuous, strictly increasing `φ : [1,q] → (0,∞)` with\n`φ(q) = qφ(1)` (`gauge_group_3`), through `g(qⁿu) = qⁿg(u)` for `n ∈ ℤ` (`IsInGaugeGroup.zpow`) and\ncontinuity and strict monotonicity read off the closed octaves (`continuousOn_Ioi_of_octaves`,\n`strictMonoOn_Ioi_of_octaves`).\n\nMoved by Q-0919, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`): `IsInGaugeGroup` from\n`Formalization/Pyramids/Defs/Pyramid.lean`, `logConj` and `IsCircleLift` from\n`Formalization/Pyramids/Defs/LineAppendix.lean`, the rest from\n`Formalization/Pyramids/LineAppendix/GaugeGroup.lean`. That file's gauges (`isGauge_pos`,\n`isGauge_eq_zero`, `isGauge_inverse`) and `gauge_group_1`, `gauge_group_4` stayed there: their\nstatements read the affine export's `IsGauge`, and (1) and (4) Paper VI's `IsCovariantAt`.\n\nSecond demand: Paper II (`causal-classification`) cites `lem:gauge-group` from its blueprint\nchapters 3–5; its `records/TRANSFER-CHECK-paper-VI-line.md`, entry 1, reads (2) and (3) as\nreusable as they stand.",
+      "doc": "Home: pyramids:lem:gauge-group\n\n`g ∈ 𝒢_q` (`IsInGaugeGroup`) is an increasing homeomorphism of `(0,∞)` with `g(qt) = qg(t)`;\n`g̃(u) := log g(e^u)` (`logConj`) and the lifts of circle homeomorphisms (`IsCircleLift`).\n`lem:gauge-group`(2): `g ↦ g̃` is an isomorphism of `𝒢_q` onto the increasing homeomorphisms `G` of\n`ℝ` with `G(u + log q) = G(u) + log q` (`gauge_group_2`). `lem:gauge-group`(3): restriction to\n`[1,q]` is a bijection of `𝒢_q` onto the continuous, strictly increasing `φ : [1,q] → (0,∞)` with\n`φ(q) = qφ(1)` (`gauge_group_3`), through `g(qⁿu) = qⁿg(u)` for `n ∈ ℤ` (`IsInGaugeGroup.zpow`) and\ncontinuity and strict monotonicity read off the closed octaves (`continuousOn_Ioi_of_octaves`,\n`strictMonoOn_Ioi_of_octaves`).\n\nMoved by Q-0919, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`): `IsInGaugeGroup` from\n`Formalization/Pyramids/Defs/Pyramid.lean`, `logConj` and `IsCircleLift` from\n`Formalization/Pyramids/Defs/LineAppendix.lean`, the rest from\n`Formalization/Pyramids/LineAppendix/GaugeGroup.lean`. That file's gauges (`isGauge_pos`,\n`isGauge_eq_zero`, `isGauge_inverse`) and `gauge_group_1`, `gauge_group_4` stayed there: their\nstatements read the affine export's `IsGauge`, and (1) and (4) Paper VI's `IsCovariantAt`.\n\nSecond demand: Paper II (`causal-classification`) cites `lem:gauge-group` from its blueprint\nchapters 3–5; its `records/TRANSFER-CHECK-paper-VI-line.md`, entry 1, reads (2)–(4) as\nreusable as is. Only (2) and (3) moved: (4) reads the affine export's `IsGauge`.",
       "labels": [
         "lem:gauge-group"
       ],
@@ -11405,10 +11405,16 @@
       "doi": null
     },
     "affine/iso": {
-      "title": null,
-      "released": false,
-      "version": null,
-      "doi": null
+      "title": "Spatial scale space from hemigroup axioms: rotation-invariant self-decomposable kernels in dimension d",
+      "released": true,
+      "version": "v0.1",
+      "doi": "10.5281/zenodo.23357468"
+    },
+    "affine/affine": {
+      "title": "Spatial scale space from hemigroup axioms: affine covariance and shape adaptation",
+      "released": true,
+      "version": "v0.1",
+      "doi": "10.5281/zenodo.23963515"
     },
     "ssf": {
       "title": null,

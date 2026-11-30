@@ -30,8 +30,8 @@ Moved by Q-0919, verbatim up to the namespace, from Paper VI (`spatial-hemigroup
 statements read the affine export's `IsGauge`, and (1) and (4) Paper VI's `IsCovariantAt`.
 
 Second demand: Paper II (`causal-classification`) cites `lem:gauge-group` from its blueprint
-chapters 3–5; its `records/TRANSFER-CHECK-paper-VI-line.md`, entry 1, reads (2) and (3) as
-reusable as they stand.
+chapters 3–5; its `records/TRANSFER-CHECK-paper-VI-line.md`, entry 1, reads (2)–(4) as
+reusable as is. Only (2) and (3) moved: (4) reads the affine export's `IsGauge`.
 -/
 
 set_option autoImplicit false
