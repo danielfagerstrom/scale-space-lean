@@ -1,6 +1,6 @@
 {
-  "generated": "2026-10-10",
-  "commit": "6a487285a63489ae7f3c4d70ce7aa60b6bc91c0e",
+  "generated": "2026-11-30",
+  "commit": "2b7033f421f26b5d730b8825094c1675212a44ea",
   "repo": "https://github.com/danielfagerstrom/scale-space-lean",
   "source_dir": "ScaleSpaceCore",
   "modules": {
@@ -204,6 +204,30 @@
         ]
       }
     },
+    "CirclePhase": {
+      "title": "The phase `log_q θ mod 1` and Fourier uniqueness on the circle",
+      "doc": "Home: none (standard analysis in Mathlib's types: Fourier uniqueness for finite measures on `ℝ/Tℤ`\nand the characters of the circle of phases, a step of Paper VI's proofs with no blueprint node of\nits own)\n\nTwo finite measures on `AddCircle T` with the same Fourier coefficients are equal\n(`addCircle_measure_ext`); the phase map `θ ↦ log_q θ mod 1` (`phaseMap`), its characters\n(`phaseChar`) and the coefficients of a measure on `[1,q)` (`phaseCoeff`), which determine it\n(`eq_of_map_phaseMap`); the rotation `qRot` multiplies them by a character (`phaseChar_qRot`,\n`phaseCoeff_map_qRot`), so a rotation-invariant measure has no coefficient but the zeroth\n(`phaseCoeff_eq_zero_of_invariant`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): all of `Formalization/Pyramids/LineAppendix/CirclePhase.lean`.",
+      "labels": [],
+      "home": {
+        "kind": "none",
+        "reason": "standard analysis in Mathlib's types: Fourier uniqueness for finite measures on `ℝ/Tℤ` and the characters of the circle of phases, a step of Paper VI's proofs with no blueprint node of its own",
+        "reference": null
+      }
+    },
+    "ClosedSubgroups": {
+      "title": "The closed subgroups of `((0,∞), ×)`",
+      "doc": "Home: pyramids:lem:closed-subgroups\n\nA closed subgroup of the multiplicative group `(0,∞)` is `{1}`, a discrete group `q^ℤ` with `q > 1`,\nor all of `(0,∞)` (`isClosedPosSubgroup_cases`); `q^ℤ` is one (`qPowers_isClosedPosSubgroup`);\nclause (1) of `lem:closed-subgroups` (`closed_subgroups_1`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `isClosedPosSubgroup_cases` from\n`Formalization/Pyramids/Pyramid/FamilyDilations.lean`, the other two from\n`Formalization/Pyramids/Line/ClosedSubgroups.lean`. Clause (2), `closed_subgroups_2`, stayed there:\nits statement quantifies over a `CascadeCore` used spatially, and its proof reads the affine\nexport's `IsIncreasingBijection` and `HasTriplet`.",
+      "labels": [
+        "lem:closed-subgroups"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "lem:closed-subgroups"
+        ]
+      }
+    },
     "Construction": {
       "title": "From kernels to a cascade family",
       "doc": "Home: line:thm:main-characterization\n\nMoved by Q-0301 from Paper V's `SpatialLine/Construction.lean` at `v0.1`, statements verbatim up\nto the namespace. Paper V builds its concrete families on `CascadeData`; Paper VII builds the\nmarginal family of an isotropic family on it.\n\n`CascadeData` is the *hypotheses* a family of kernels has to meet for `Φ_{s,t} f = μ_{s,t} * f`\nto satisfy (A1)–(A7): the kernels are symmetric probability measures, the diagonal is `δ₀`, the\ncascade law holds at the level of measures, and the cosine transform is continuous in the pair of\nscales. From those the whole of `PreCascadeCore`, positivity, and — under one further hypothesis\neach — nondegeneracy and covariance follow, with no reference to which family it is.\n\n`CascadeData.continuousOn_mconvL1` is (A7) — the expensive clause, where a hemigroup's two\nendpoints have to be moved separately because there is no `t - s` to move.",
@@ -245,6 +269,22 @@
         "article": "line",
         "labels": [
           "lem:covariance-fourier"
+        ]
+      }
+    },
+    "CylinderDefs": {
+      "title": "The cylinder, the Haar measure of the circle of phases, and the phase entropy: definitions",
+      "doc": "Home: pyramids:def:phase-entropy, def:q-covariant-line\n\nThe vocabulary of Paper VI's generic measure layer, in Mathlib's types: the dilations `q^ℤ`\n(`qPowers`) and the closed subgroups of `((0,∞), ×)` (`IsClosedPosSubgroup`); the octave index\n`⌊log_q t⌋` (`dgLevel`) and the class `[y] ∈ [1,q)` of `y > 0` modulo `q^ℤ` (`qClass`); the open\nquadrant (`quadrant`), the diagonal dilation (`scaleDiag`), the slab measures `Λ((s,t] × ·)`\n(`slab`) with their integrability (`IsLevyIntegrableSurface`) and the condition on a Gaussian part\n(`IsSurfaceGaussian`); the cylinder `[1,q) × (0,∞)` (`cylinder`, `cylinderChart`), the cylinder\nmeasure of `Λ` (`cylMeasure`), the orbits of the dilation and their mixtures (`knotAtomOrbit`,\n`orbitMixture`), the weight of (A.e3) and its integrability (`cylWeight`, `IsCylIntegrable`), the\nGaussian spread (`gaussSpread`); the Haar probability measure `dθ/(ℓθ)` of the circle `(0,∞)/q^ℤ`\nand `dy/(ℓy)` on `(0,∞)` (`haarPhase`, `logHaar`); the `r`-marginal, the disintegration and the\nphase entropy (`rMarginal`, `IsPhaseDisintegration`, `phaseEntropy`), and the fold, the rotation and\nthe rotated fibres (`foldMeasure`, `qRot`, `foldedStepNorm`, `rotatedFibre`). Definitions only.\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`, package\n`Pyramids`) at `pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is\nidentical at development main `630437f`): `qPowers`, `IsClosedPosSubgroup` and `dgLevel` from\n`Formalization/Pyramids/Defs/Line.lean`, the rest from\n`Formalization/Pyramids/Defs/LineAppendix.lean`. That file's symmetric and family vocabulary\n(`IsQFamily`, `lineExponent`, `HasExpData`, `IsSurfacePair`, `IsFamilyPair`, `IsSurfaceDataOf`, the\n`q`-Cin rays, the modulation orbit, the examples of § A.4–A.5) stayed there: its statements read\nstructures only Paper VI uses.\n\nSecond demand: Paper II (`causal-classification`, its `adr/0003`) cites the measure layer stated in\nthese definitions from its blueprint chapters 3–5.",
+      "labels": [
+        "def:phase-entropy",
+        "def:q-covariant-line"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "def:phase-entropy",
+          "def:q-covariant-line"
         ]
       }
     },
@@ -298,6 +338,20 @@
         "article": "line",
         "labels": [
           "lem:dilation-invariance"
+        ]
+      }
+    },
+    "DiracZeroOne": {
+      "title": "Measures that give every set the mass zero or full",
+      "doc": "Home: pyramids:lem:null-conull-point-mass\n\nA measure on `ℝ` (`eq_smul_dirac_of_zero_one`) or on `ℝ × ℝ` (`eq_smul_dirac_prod_of_zero_one`) that\ngives every Borel set either the mass `0` or its full mass is a multiple of a point mass; with the\ncomplement form of each (`eq_smul_dirac_of_compl_null`, `eq_smul_dirac_prod_of_compl_null`,\n`compl_null_of_eq_smul_dirac`) and equality of measures on `(0,∞)` from the masses of the `(x,∞)`\n(`measure_ext_of_Ioi`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `Formalization/Pyramids/LineAppendix/QCinRays.lean` (the line),\n`Formalization/Pyramids/LineAppendix/KnotCascades.lean` (the plane) and\n`Formalization/Pyramids/LineAppendix/QCinRepr.lean` (`measure_ext_of_Ioi`). The rest of those files\nstayed.",
+      "labels": [
+        "lem:null-conull-point-mass"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "lem:null-conull-point-mass"
         ]
       }
     },
@@ -407,6 +461,22 @@
         "reference": null
       }
     },
+    "HaarSmearing": {
+      "title": "The Haar smearing of a measure on `(0,∞)` is injective",
+      "doc": "Home: pyramids:lem:haar-smearing-density, lem:haar-smearing-injective\n\nThe image of `η ⊗ ρ` under `(θ, r) ↦ rθ` has the density `ρ((v/q, v])` against `dv/(ℓv)`\n(`map_haarPhase_prod_mul_apply`, with `measurable_measure_Ioc_div`), and for measures on `(0,∞)`\nfinite on every `[x,∞)` it determines `ρ` (`haar_smearing_injective`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): all of `Formalization/Pyramids/LineAppendix/HaarSmearing.lean`.",
+      "labels": [
+        "lem:haar-smearing-density",
+        "lem:haar-smearing-injective"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "lem:haar-smearing-density",
+          "lem:haar-smearing-injective"
+        ]
+      }
+    },
     "Increments": {
       "title": "`thm:increments-levy`: every increment exponent is a symmetric Lévy exponent",
       "doc": "Home: line:thm:increments-levy\n\nBlueprint: `blueprint/src/parts/05-cascade.tex`, `thm:increments-levy`.\n\n`LevyExtraction` produced a finite measure `ϱ` on `[0,∞)` with\n\n  `∫ k_ω dϱ = g_{s,t}(ω)` for every `ω`,  `k_ω(x) = (1 - cos ωx)/(1 ∧ x²)`, `k_ω(0) = ω²/2`.\n\nWhat is left is the last paragraph of the blueprint's proof: read `ϱ` in two pieces, the atom at\nthe origin and the rest. The atom is the Gaussian coefficient — that is what filling the\nremovable singularity of `k_ω` bought — and the rest, divided back by the weight, is the Lévy\nmeasure:\n\n  `a := ϱ(\\{0\\})/2`,  `ν := (1 ∧ x²)^{-1}\\,ϱ|_{(0,∞)}`,\n\nfor which `∫ (1 ∧ x²)\\,dν = ϱ((0,∞)) < ∞` and `a ω² + ∫ (1 - \\cos ωx)\\,dν(x) = ∫ k_ω\\,dϱ`. There\nis no atom at infinity to exclude, because tightness has already forbidden it, and\ncorrespondingly no killing term — the point at which the spatial argument differs from the\ncausal one, where the killing term is admitted by the compactification and excluded afterwards.\n\n## Infinite divisibility\n\nThe last sentence of the node is stated at the transform, because Mathlib has no convolution\npower of measures. It is the only place in Chapter 5 where the trust boundary is spent: the\n`n`-th root of `\\hat\\mu_{s,t}` is the transform of a probability measure because the pair\n`(a/n, ν/n)` is again a symmetric Lévy pair, and that is `prop:fourier-toolbox`(3)'s converse\ntogether with (1) — ledger **A1** and **A3**.\n\ntwin: `Hemigroup.CascadeCore.exponent_hasLevyRep` (`Hemigroup/LevyTriple.lean`).\n\n## Provenance\n\nMoved by Q-0305 from Paper V's `SpatialLine/Increments.lean` (the public cone export,\n`cone-v0.1`, commit `f28c066e`) for the line classification (`MainAnalysis`,\n`MainConstruction`): only the declarations those theorems reach, with statements and\nproofs unchanged up to the namespace. Blueprint labels are Paper V's.",
@@ -430,6 +500,31 @@
         "kind": "none",
         "reason": "standard analysis in Mathlib's types: an elementary integral identity and the inverse-gamma law it defines, with no programme vocabulary",
         "reference": "@feller2009introduction, Ch. II §2 (2.1), p. 47"
+      }
+    },
+    "KLMixture": {
+      "title": "The relative entropy of a mixture",
+      "doc": "Home: none (standard probability in Mathlib's types: the chain rule for Mathlib's `klDiv` against a\nkernel composition, read in integral form, a step of Paper VI's proofs with no blueprint node of its\nown)\n\nThree facts about Mathlib's `klDiv`: it is invariant under a measurable equivalence\n(`klDiv_map_measurableEquiv`); the conditional relative entropy in integral form, `KL(μ ⊗ κ ‖ μ ⊗ η)\n= ∫ KL(κ_a ‖ η_a) μ(da)` for Markov kernels on countably generated spaces (`klDiv_compProd_right`,\nthrough the kernel derivative `rnDeriv_compProd_right`), where Mathlib's chain rule leaves the\nintegral form as a to-do; and the mixture identity `∫ KL(P_r ‖ η) ρ(dr) = KL(M ‖ η) + ∫ KL(P_r ‖ M)\nρ(dr)` in `[0,∞]` for a probability `ρ`, a Markov kernel `P` and its mixture `M`\n(`lintegral_klDiv_eq_add`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): all of `Formalization/Pyramids/LineAppendix/KLMixture.lean` (Mathlib\nimports only).",
+      "labels": [],
+      "home": {
+        "kind": "none",
+        "reason": "standard probability in Mathlib's types: the chain rule for Mathlib's `klDiv` against a kernel composition, read in integral form, a step of Paper VI's proofs with no blueprint node of its own",
+        "reference": null
+      }
+    },
+    "KnotOrbits": {
+      "title": "The orbits of the diagonal dilation and the cylinder measure",
+      "doc": "Home: pyramids:thm:knot-atom-cascades\n\nThe elementary half of `thm:knot-atom-cascades`: every point of the quadrant has one dilate `J_q^n\np` in the cylinder (`existsUnique_scaleDiag_mem_cylinder`), so a `J_q`-invariant measure on the\nquadrant is the mixture of the orbits of its cylinder measure (`cylMeasure_spec`,\n`orbitMixture_spec`, clauses (1), `knot_atom_cascades_1_action`, `knot_atom_cascades_1_orbits`); the\nmap `Λ ↦ σ` is a bijection, additive and positively homogeneous (clause (2),\n`knot_atom_cascades_2_bij`), it carries the integrability of `thm:surface-measure` to (A.e3)\n(`knot_atom_cascades_2_integrable`, through the comparison of `cylWeight` with `ladderBracket`), and\nthe Gaussian parts are the `gaussSpread` of a measure on `[1,q)` (`knot_atom_cascades_2_gaussian`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): all of `Formalization/Pyramids/LineAppendix/KnotOrbits.lean`. Clauses\n(3) and (4) of the node (`knot_atom_cascades_3`, `_4` and their variants, in `KnotCascades.lean`)\nstayed: they read the `q`-Cin rays and the families.",
+      "labels": [
+        "thm:knot-atom-cascades",
+        "thm:surface-measure"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "thm:knot-atom-cascades"
+        ]
       }
     },
     "L1Continuity": {
@@ -543,6 +638,16 @@
         ]
       }
     },
+    "LogHaar": {
+      "title": "Dilations of `dy/(ℓy)` and the Haar measure of the circle of phases",
+      "doc": "Home: none (standard analysis in Mathlib's types: the change of variables `y ↦ cy` for Lebesgue\nmeasure and for `dy/(ℓy)`, steps of Paper VI's proofs with no blueprint node of their own)\n\n`∫⁻ f(cy) dy = c⁻¹ ∫⁻ f` for `c > 0` (`lintegral_comp_const_mul_of_pos`), the same for `dy/(ℓy)`\nwithout the factor (`lintegral_logHaar_comp_mul`, `map_logHaar_mul`); the density of `logHaar` is\nmeasurable; `haarPhase` is the restriction of `logHaar` to `[1,q)` (`haarPhase_eq_restrict`), a\nprobability measure (`isProbabilityMeasure_haarPhase`), null off `[1,q)` (`haarPhase_compl_Ico`);\nboth are s-finite; a measure null on `(-∞,0]` is carried by `(0,∞)` (`ae_pos_of_Iic_zero`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `Formalization/Pyramids/LineAppendix/StrataCylinder.lean` and\n`Formalization/Pyramids/LineAppendix/StrataCylinderJump.lean`, the declarations the moved proofs\nread. **One rename:** Paper VI's `lintegral_comp_const_mul` is `lintegral_comp_const_mul_of_pos`\nhere, since `L1Operators` already has a `ScaleSpace.lintegral_comp_const_mul` (for `c ≠ 0`, with\n`|c⁻¹|`); statement and proof unchanged. The strata-cylinder results themselves stayed: they are\nstated in `IsSurfacePair` and the `q`-Cin vocabulary.",
+      "labels": [],
+      "home": {
+        "kind": "none",
+        "reason": "standard analysis in Mathlib's types: the change of variables `y ↦ cy` for Lebesgue measure and for `dy/(ℓy)`, steps of Paper VI's proofs with no blueprint node of their own",
+        "reference": null
+      }
+    },
     "MainAnalysis": {
       "title": "`thm:main-characterization`, the analysis and uniqueness directions",
       "doc": "Home: line:thm:main-characterization\n\nBlueprint: `thm:main-characterization` (⇒) and its uniqueness clause,\n`blueprint/src/parts/07-characterization.tex`.\n\ntwin: `Hemigroup.CascadeCore.main_analysis` and\n`Hemigroup.SelfDecomposableExponent.gauge_and_exponent_unique`.\n\n## The interface, as a hypothesis\n\nMoved from Paper V's `SpatialLine/MainAnalysis.lean` (the public cone export, `cone-v0.1`, commit\n`f28c066e`; Q-0305; [V, Thm. 7.3]). Paper V's `main_analysis` and `main_analysis_exists` spend\none axiom, `fourier_toolbox_levy_unique` (its ledger A3: the uniqueness clause of the symmetric\nLévy–Khintchine representation, Sato Thm. 8.1(ii)), through\n`main_analysis` ← `sd_exponents_one_implies_three` ← `dilate_le_of_increments`. This library\ndeclares no axiom (ADR-0026 § 5), so here both take that clause as the hypothesis\n`hA3 : SymLevyUnique` (`LineInterfaces`) and have Paper V's conclusion. Paper V discharges it with\n`fourier_toolbox_levy_unique`; Paper VII (`spatial-hemigroup-affine`) from its own ledger entry\nA3, Sato Thm. 8.1 on `ℝ^d` at `d = 1`. `main_uniqueness` takes no hypothesis: it was Lean core\nthere and is here. Paper V's bundle `main_characterization` did not move.\n\n## What each direction consumes\n\nThe **uniqueness** clause is self-contained and rests on Lean core. Read at `s = 0`, the two\nrepresentations give `e^{-F_i(χ_i(t)ω)}` for the same transform, so `F₁ = F₂` at `t = 1` by the\nnormalisation, and then `F₁(χ₁(t)ω) = F₁(χ₂(t)ω)` for every `ω`; a gauge fixing `0` and\nstrictly increasing is positive on `(0,∞)`, so the two values differ by a dilation ratio, and\n`lem:dilation-invariance` forces `F₁ ≡ 0` unless the ratio is `1`.\n\nThe **analysis** direction is assembly: `prop:canonical-gauge` supplies the gauge and the\nsimilarity form, `thm:increments-levy` supplies condition (1) of\n`lem:selfdecomposable-exponents` at every pair of canonical scales — surjectivity of the gauge\nis what makes \"every pair\" available — and that lemma's (1) ⟹ (3) leg turns the Lévy pair into\nan `SDProfile`. Everything except the last step is proved here, and the last step is taken as a\nhypothesis of `main_analysis_of_profileForm` (Lean core), in exactly the shape\n`sd_exponents_one_implies_three` states it; `main_analysis` is\n`main_analysis_of_profileForm (sd_exponents_one_implies_three hA3)`.\n\n## What writing this round down found\n\nEvery step of the analysis direction other than the profile form is `[T]` and elementary given\nchapters 4–6, so the direction is not \"L inherited from its parts\" in the sense of new\nanalysis: it is one deep leg and a page of bookkeeping. The bookkeeping is the passage from a\npair of canonical scales `0 < c ≤ d` back to a pair of the family's own scales, which is\n`prop:canonical-gauge`'s surjectivity clause and is the only place in the chapter it is used.\n\nProving campaign, chapter 7, wave 3 (2026-09-09).",
@@ -609,6 +714,16 @@
         ]
       }
     },
+    "OctaveLevel": {
+      "title": "Octave arithmetic and the ladder bracket",
+      "doc": "Home: none (standard analysis in Mathlib's types: the octave `q^{⌊log_q t⌋} ≤ t < q^{⌊log_q t⌋+1}`\nand the bracket `∑ₘ (r/q^{m+1})² ∧ 1` with its two bounds, steps of Paper VI's proofs with no\nblueprint node of their own)\n\n`dgLevel_spec` and `octave_mem` locate `t > 0` in its octave; `ladderBracket q r` `= ∑_{m ≥ 0}\n(r/q^{m+1})² ∧ 1` is summable (`ladderBracket_summable`), nonnegative, at most `log₊ r / log q +\nq²/(q² - 1) · (1 ∧ r²)` (`ladderBracket_le`), and at least `log₊ r / log q - 1` for `r > 1`\n(`posLog_le_ladderBracket`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `dgLevel_spec` and `octave_mem` from\n`Formalization/Pyramids/Pyramid/Synthesis.lean`, the bracket from\n`Formalization/Pyramids/Pyramid/LadderNuStar.lean`. They moved because the proofs of `KnotOrbits`\nread them; the rest of both files stayed.",
+      "labels": [],
+      "home": {
+        "kind": "none",
+        "reason": "standard analysis in Mathlib's types: the octave `q^{⌊log_q t⌋} ≤ t < q^{⌊log_q t⌋+1}` and the bracket `∑ₘ (r/q^{m+1})² ∧ 1` with its two bounds, steps of Paper VI's proofs with no blueprint node of their own",
+        "reference": null
+      }
+    },
     "Pairing": {
       "title": "Pairing a test function against `mconv`, and the measure it determines",
       "doc": "Home: none (vocabulary, not a blueprint node, in the module's own words: infrastructure for the\nuniqueness clause of `line:lem:convolution-representation`'s consumers in Chapters 5–6)\n\nVocabulary, not a blueprint node. What is proved here is the block finding **F9** of\n`SKELETON.md` calls the natural second `ScaleSpaceCore` candidate: the transport lemmas that\nturn an identity between convolution *operators* into an identity between *measures*, and the\ntransform identities that turn one between measures into one between real numbers.\n\n## Why this file exists, and what it duplicates\n\n`lem:convolution-representation` asserts existence **and** uniqueness, and Chapters 5 and 6 take\nthe whole conclusion as the hypothesis `IsKernelFamily`. What those chapters then need, over and\nover, is not the representation but its **uniqueness clause** read the other way round: two\nfinite measures that convolve one test function alike are equal. That is a statement about\nmeasures with no axiom in it, and Paper I keeps it in `Nondegeneracy.lean`, apart from the\nexistence proof in `Representation.lean`, for exactly this reason.\n\n`integral_mul_mconv` is Paper I's `Hemigroup.integral_mul_mconv` verbatim — its hypotheses are\nalready in `L1Operators`, `integrable_uncurry_sub` doing the work Fubini needs. What\nis new is the test pair. The causal argument pairs the box `1_{(0,1)}` against a clamped\nexponential and reads off a Laplace transform; on the line the box is the wrong function,\nits cosine transform `2 sin ω / ω` vanishing at every `ω ∈ πℤ`, and a measure is not determined\nby a transform that is allowed to vanish. The **standard Gaussian density** is the test\nfunction instead: even, integrable, and with cosine transform `e^{-ω²/2}`, which is positive at\nevery frequency. Pairing it against `cos(ω ·)` and `sin(ω ·)` returns both halves of the\ncharacteristic function, so `Measure.ext_of_charFun` finishes.\n\nThe evenness of the test function is what makes the two pairings separate cleanly: for even `f`\nthe sine moment `∫ sin(ωu) f(u) du` vanishes, so the cosine pairing sees only `∫ cos(ωr) μ(dr)`\nand the sine pairing only `∫ sin(ωr) μ(dr)`. With a general `f` the two would mix and neither\nwould be recoverable from one test function.\n\n## What the wave-1 merge removed from this file\n\nEight declarations proved here in parallel with chapters 2, 3 and 4 were deleted at the merge of\n2026-09-09 and their consumers rewired to the surviving copy: the transform bridge\n(`fourierCos_eq_charFun_re`, `charFun_eq_fourierCos_of_symmetric`) and `integrable_cos_mul` to\nchapter 2's `TransformBridge`; the transport lemmas `mconv_conv` and\n`mconv_dirac_zero` to chapter 4's `L1Operators`; `gaussL1` and its\ncoercion lemma to Paper V's `SpatialLine/BochnerConvolution.lean`; and `eq_of_mconv_ae`, which had no\nconsumer, to `eq_mconvL1_of_ae` and `mconvL1_injective` in `Representation`.\n`fourierSin`, `charFun_eq` and the Gaussian test pair are this file's own and stay.\n\nThe import of `ScaleSpace.Nonvanishing` that pays for the transport lemmas is not incidental:\nchapters 5 and 6 consume `lem:nonvanishing` and the uniqueness clause of\n`lem:convolution-representation` throughout, so the dependence belongs in the import graph. It\ncorrects the independence `SKELETON.md` F4 claimed for these chapters.\n\n## Provenance\n\nMoved by Q-0305 from Paper V's `SpatialLine/Pairing.lean` (the public cone export,\n`cone-v0.1`, commit `f28c066e`) for the line classification (`MainAnalysis`,\n`MainConstruction`): only the declarations those theorems reach, with statements and\nproofs unchanged up to the namespace. Blueprint labels are Paper V's.",
@@ -620,6 +735,36 @@
         "kind": "none",
         "reason": "vocabulary, not a blueprint node, in the module's own words: infrastructure for the uniqueness clause of `line:lem:convolution-representation`'s consumers in Chapters 5–6",
         "reference": null
+      }
+    },
+    "PhaseDisintegration": {
+      "title": "The disintegration of a cylinder measure along the phase",
+      "doc": "Home: pyramids:lem:phase-disintegration-exists\n\nFor a measure `σ` on the cylinder with (A.e3), the `r`-marginal `ρ̃` is finite on every `[r₀,∞)`,\n`r₀ > 0` (`rMarginal_Ici_ne_top`), and `σ` has a phase disintegration\n(`exists_phaseDisintegration`), unique `ρ̃`-almost everywhere (`phaseDisintegration_ae_eq`); with\nthe weight `rWeight` and the product and density lemmas the proof reads.\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `Formalization/Pyramids/LineAppendix/PhaseDisintegration.lean`, all but\nthe node's statement for a family, `phase_disintegration_exists`, which stayed there: it is stated\nin `IsFamilyPair`, and its proof reads `SymLevyPair` and the slab bounds of `SurfacePair`.",
+      "labels": [
+        "lem:phase-disintegration-exists"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "lem:phase-disintegration-exists"
+        ]
+      }
+    },
+    "PhaseEntropy": {
+      "title": "The phase entropy: measurability, sign, and when it vanishes",
+      "doc": "Home: pyramids:lem:kl-measurable, thm:phase-entropy-selection\n\n`r ↦ KL(π_r ‖ η)` is measurable for a measurable family of probability measures\n(`measurable_klDiv_kernel`, `lem:kl-measurable`); the phase entropy is at most `0`\n(`phaseEntropy_nonpos`) and vanishes iff `π_r = η` for `ρ̃`-almost every `r`\n(`phaseEntropy_eq_zero_iff`), iff the cylinder measure is the product `η ⊗ ρ̃`\n(`phaseEntropy_eq_zero_iff_prod`, with `eq_prod_of_ae_haarPhase`,\n`isPhaseDisintegration_haarPhase_prod`, `rMarginal_haarPhase_prod`); clause (2) of\n`thm:phase-entropy-selection` (`phase_entropy_selection_2`); slab covariance under a dilation\n(`slab_cov_iff`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `Formalization/Pyramids/LineAppendix/PhaseEntropy.lean`, all but three\ndeclarations, which stayed there: `lineExponent_cov_iff` and `phase_entropy_selection_1` (their\nproofs read the affine export's `LevyTriplet` and `IsGauge`, and the second is stated for a family),\nand `phaseEntropy_eq_zero_iff_slab` (stated in `IsSurfacePair`; its proof reads `SymLevyPair`).",
+      "labels": [
+        "lem:kl-measurable",
+        "thm:phase-entropy-selection"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "lem:kl-measurable",
+          "thm:phase-entropy-selection"
+        ]
       }
     },
     "PolyaFrequencyClass": {
@@ -775,6 +920,32 @@
         "kind": "none",
         "reason": "the classical normal variance-mixture representation of the Student-t law; second- demand consumers — Paper V's corner and Student modules, Paper VII's `IsotropicBridge` `prop:isotropic-bridge-student` — do not yet tag this shared declaration with `\\lean`",
         "reference": "@steutel2004infinite, Ch. IV, Example 11.6, p. 226"
+      }
+    },
+    "SurfaceSlab": {
+      "title": "Slabs of a measure on the quadrant",
+      "doc": "Home: pyramids:thm:surface-measure\n\nMeasures on `(0,∞)` (σ-finiteness from the tails, `sigmaFinite_of_Ioi`; equality from the masses of\n`(0,t]`, `measure_ext_of_Ioc_zero`), the slab measures `Λ((s,t] × ·)` (`slab_apply`, `slab_mono`,\n`slab_restrict`, `slab_map_scaleDiag`, `lintegral_slab`), uniqueness on the quadrant\n(`quadrant_measure_ext`), and the integrability clause of `thm:surface-measure` for a\n`J_q`-invariant measure: finite at one `t > 0` iff finite at every `t > 0`\n(`surface_measure_integrable_iff`, with `lintegral_slab_mul_le`).\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `Formalization/Pyramids/LineAppendix/SurfaceSlab.lean` (the\ndeclarations the moved proofs read) and `lintegral_slab_mul_le`, `surface_measure_integrable_iff`\nfrom `Formalization/Pyramids/LineAppendix/SurfacePair.lean`. The rest of `thm:surface-measure`\nstayed: it is stated in `IsSurfacePair`, `IsFamilyPair` and `SymLevyPair`.",
+      "labels": [
+        "thm:surface-measure"
+      ],
+      "home": {
+        "kind": "home",
+        "article": "pyramids",
+        "labels": [
+          "thm:surface-measure"
+        ]
+      }
+    },
+    "SurfaceStieltjes": {
+      "title": "A monotone family of measures is the slab family of one measure on the quadrant",
+      "doc": "Home: none (a measure-theoretic step of Paper VI's proof of `thm:surface-measure`, stated in\nMathlib's types, with no blueprint node of its own: a disintegration by the measurable Stieltjes\nconstruction)\n\nFor a monotone family `ϖ` of measures on `ℝ` (with the hypotheses of `exists_slab_of_monotone`)\nthere is one measure `Λ` on `ℝ × ℝ` whose slabs `Λ((0,t] × ·)` are the `ϖ_t`: on each `(0,T]` by the\nkernel of the distribution functions `slabCDF` (Mathlib's `IsMeasurableRatCDF`,\n`exists_slab_bounded`), then glued over `T`.\n\nMoved by Q-0915, verbatim up to the namespace, from Paper VI (`spatial-hemigroup-pyramids`) at\n`pyramids-v0.1` (`137e1c9393a11ac3052378e57546b4d6cd5e346e`; every file below is identical at\ndevelopment main `630437f`): `Formalization/Pyramids/LineAppendix/SurfaceStieltjes.lean`, the\ndeclarations `exists_slab_of_monotone` reads (all of the file's).",
+      "labels": [
+        "thm:surface-measure"
+      ],
+      "home": {
+        "kind": "none",
+        "reason": "a measure-theoretic step of Paper VI's proof of `thm:surface-measure`, stated in Mathlib's types, with no blueprint node of its own: a disintegration by the measurable Stieltjes construction",
+        "reference": null
       }
     },
     "TailInverse": {
@@ -9012,6 +9183,1896 @@
       "signature": "theorem student_transform {a : ℝ} (ha : 0 < a) :\n    ∀ ω : ℝ, ω ≠ 0 → fourierCos (studentLaw a 1) ω\n      = 2 ^ (1 - a) / Real.Gamma a * |ω| ^ a * besselK a |ω|",
       "doc": "**The transform of the Student-t law at canonical scale.** `\\hat\\phi_1(\\omega) =\n\\frac{2^{1-a}}{\\Gamma(a)}|\\omega|^aK_a(|\\omega|)` for `\\omega \\ne 0`.\n\nAt the origin the identity is false, `|0|^a` being `0` while the transform of a probability law\nis `1`; hence the quantifier `ω ≠ 0`. The proof conditions on the delay\n(`bridge_families_bessel`, `fourierCos_bind_brownianLaw`) and evaluates the Laplace transform of\nthe inverse-gamma law (`lintegral_exp_neg_inverseGammaLaw`); no Bessel asymptotic is used,\nbecause `besselK` is *defined* by the integral that the substitution produces.",
       "line": 516
+    },
+    {
+      "name": "ScaleSpace.qPowers",
+      "short_name": "qPowers",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def qPowers (q : ℝ) : Set ℝ",
+      "doc": "**The dilations `q^ℤ`**, as a subset of `ℝ`.",
+      "line": 53
+    },
+    {
+      "name": "ScaleSpace.IsClosedPosSubgroup",
+      "short_name": "IsClosedPosSubgroup",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def IsClosedPosSubgroup (H : Set ℝ) : Prop",
+      "doc": "**`H` is a closed subgroup of `((0,∞), ×)`**: `H ⊆ (0,∞)`, `1 ∈ H`, closed under products\nand inverses, and closed in the topology of `(0,∞)`.",
+      "line": 59
+    },
+    {
+      "name": "ScaleSpace.dgLevel",
+      "short_name": "dgLevel",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def dgLevel (q t : ℝ) : ℤ",
+      "doc": "**The octave index** `n` of `t = q^{n+η}`, `n ∈ ℤ`, `η ∈ [0,1)`.",
+      "line": 66
+    },
+    {
+      "name": "ScaleSpace.scaleDiag",
+      "short_name": "scaleDiag",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def scaleDiag (c : ℝ) (p : ℝ × ℝ) : ℝ × ℝ",
+      "doc": "**`J_c(y, v) := (cy, cv)`**; the diagonal dilation `J` of `thm:surface-measure` is `J_q`.",
+      "line": 71
+    },
+    {
+      "name": "ScaleSpace.quadrant",
+      "short_name": "quadrant",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def quadrant : Set (ℝ × ℝ)",
+      "doc": "**The open quadrant `(0,∞)²`**.",
+      "line": 74
+    },
+    {
+      "name": "ScaleSpace.slab",
+      "short_name": "slab",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def slab (Λ : Measure (ℝ × ℝ)) (s t : ℝ) : Measure ℝ",
+      "doc": "**`Λ((s,t] × ·)`**, the measure `A ↦ Λ((s,t] × A)` on `ℝ`.",
+      "line": 77
+    },
+    {
+      "name": "ScaleSpace.IsLevyIntegrableSurface",
+      "short_name": "IsLevyIntegrableSurface",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def IsLevyIntegrableSurface (Λ : Measure (ℝ × ℝ)) : Prop",
+      "doc": "**The integrability of `thm:surface-measure`(i)**, at every `t > 0`:\n`∫ (1 ∧ v²) Λ((0,t] × dv) < ∞`.",
+      "line": 82
+    },
+    {
+      "name": "ScaleSpace.IsSurfaceGaussian",
+      "short_name": "IsSurfaceGaussian",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def IsSurfaceGaussian (q : ℝ) (B : Measure ℝ) : Prop",
+      "doc": "**Condition (ii) of `thm:surface-measure`** on a measure `ℬ` on `(0,∞)`: `ℬ((0,t]) < ∞` for\n`t > 0`, and `ℬ(qA) = q² ℬ(A)` for Borel `A ⊆ (0,∞)`.",
+      "line": 87
+    },
+    {
+      "name": "ScaleSpace.qClass",
+      "short_name": "qClass",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def qClass (q y : ℝ) : ℝ",
+      "doc": "**`[y] ∈ [1,q)`, the representative of `y > 0` modulo `q^ℤ`**: `q^{-n} y`, `n = ⌊log_q y⌋`.",
+      "line": 95
+    },
+    {
+      "name": "ScaleSpace.cylinder",
+      "short_name": "cylinder",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def cylinder (q : ℝ) : Set (ℝ × ℝ)",
+      "doc": "**The cylinder `𝒞 = [1,q)_θ × (0,∞)_r`**.",
+      "line": 98
+    },
+    {
+      "name": "ScaleSpace.cylinderChart",
+      "short_name": "cylinderChart",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def cylinderChart (q : ℝ) (p : ℝ × ℝ) : AddCircle (Real.log q) × ℝ",
+      "doc": "**The invariant map `(y, v) ↦ (log y mod ℓ, v/y)`** of `thm:knot-atom-cascades`(1), into\n`(ℝ/ℓℤ) × ℝ`, read on `(0,∞)²`.",
+      "line": 102
+    },
+    {
+      "name": "ScaleSpace.cylMeasure",
+      "short_name": "cylMeasure",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def cylMeasure (q : ℝ) (Λ : Measure (ℝ × ℝ)) : Measure (ℝ × ℝ)",
+      "doc": "**`σ`, the cylinder measure of `Λ`**: the image of `Λ` restricted to `[1,q) × (0,∞)` under\n`(y, v) ↦ (y, v/y)`.",
+      "line": 107
+    },
+    {
+      "name": "ScaleSpace.knotAtomOrbit",
+      "short_name": "knotAtomOrbit",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def knotAtomOrbit (q θ r : ℝ) : Measure (ℝ × ℝ)",
+      "doc": "**`Λ^{(θ,r)} := ∑_{n ∈ ℤ} δ_{(θq^n, rθq^n)}`**, one orbit of `J`.",
+      "line": 111
+    },
+    {
+      "name": "ScaleSpace.orbitMixture",
+      "short_name": "orbitMixture",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def orbitMixture (q : ℝ) (σ : Measure (ℝ × ℝ)) : Measure (ℝ × ℝ)",
+      "doc": "**`Λ_σ := ∫_𝒞 Λ^{(θ,r)} σ(dθ, dr)`**.",
+      "line": 115
+    },
+    {
+      "name": "ScaleSpace.cylWeight",
+      "short_name": "cylWeight",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def cylWeight (x : ℝ) : ℝ",
+      "doc": "**The weight of (A.e3)**, `x² ∧ (1 + log₊ x)`.",
+      "line": 119
+    },
+    {
+      "name": "ScaleSpace.IsCylIntegrable",
+      "short_name": "IsCylIntegrable",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "def IsCylIntegrable (σ : Measure (ℝ × ℝ)) : Prop",
+      "doc": "**(A.e3)**: `∫_𝒞 [(rθ)² ∧ (1 + log₊(rθ))] σ(dθ, dr) < ∞`.",
+      "line": 122
+    },
+    {
+      "name": "ScaleSpace.gaussSpread",
+      "short_name": "gaussSpread",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def gaussSpread (q : ℝ) (β : Measure ℝ) : Measure ℝ",
+      "doc": "**`ℬ(A) = ∑_n q^{2n} β(q^{-n}A ∩ [1,q))`**, for `β` a measure on `[1,q)`: the sum of the\nimages of `β` under `y ↦ q^n y`, weighted by `q^{2n}`.",
+      "line": 127
+    },
+    {
+      "name": "ScaleSpace.haarPhase",
+      "short_name": "haarPhase",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def haarPhase (q : ℝ) : Measure ℝ",
+      "doc": "**`η(dθ) := dθ/(ℓθ)` on `[1,q)`**, the Haar probability measure of the circle\n`(0,∞)/q^ℤ`.",
+      "line": 132
+    },
+    {
+      "name": "ScaleSpace.logHaar",
+      "short_name": "logHaar",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def logHaar (q : ℝ) : Measure ℝ",
+      "doc": "**`dy/(ℓy)` on `(0,∞)`**.",
+      "line": 136
+    },
+    {
+      "name": "ScaleSpace.rMarginal",
+      "short_name": "rMarginal",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def rMarginal (q : ℝ) (σ : Measure (ℝ × ℝ)) : Measure ℝ",
+      "doc": "**`ρ̃(A) := σ([1,q) × A)`**, the `r`-marginal of a cylinder measure.",
+      "line": 142
+    },
+    {
+      "name": "ScaleSpace.IsPhaseDisintegration",
+      "short_name": "IsPhaseDisintegration",
+      "module": "CylinderDefs",
+      "kind": "structure",
+      "signature": "structure IsPhaseDisintegration (q : ℝ) (σ : Measure (ℝ × ℝ)) (π : ℝ → Measure ℝ) : Prop where",
+      "doc": "**`σ(dθ, dr) = π_r(dθ) ρ̃(dr)`** (`def:phase-entropy`): `π` is a measurable family of\nprobability measures on `[1,q)` with `σ(E) = ∫ π_r({θ : (θ, r) ∈ E}) ρ̃(dr)` for Borel `E`.",
+      "line": 147
+    },
+    {
+      "name": "ScaleSpace.phaseEntropy",
+      "short_name": "phaseEntropy",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def phaseEntropy (q : ℝ) (σ : Measure (ℝ × ℝ)) (π : ℝ → Measure ℝ) : EReal",
+      "doc": "**The phase entropy** `𝔈 := -∫ KL(π_r ‖ η) ρ̃(dr) ∈ [-∞, 0]` (`def:phase-entropy`), of the\ncylinder measure `σ` with the disintegration `π`.",
+      "line": 156
+    },
+    {
+      "name": "ScaleSpace.foldMeasure",
+      "short_name": "foldMeasure",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def foldMeasure (q : ℝ) (ν : Measure ℝ) : Measure ℝ",
+      "doc": "**`ν°`, the fold of `ν` onto the circle of phases**: its image under `v ↦ [v]`.",
+      "line": 160
+    },
+    {
+      "name": "ScaleSpace.qRot",
+      "short_name": "qRot",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def qRot (q r θ : ℝ) : ℝ",
+      "doc": "**`rot_r[θ] := [rθ]`**, the rotation of the circle by `r`.",
+      "line": 163
+    },
+    {
+      "name": "ScaleSpace.foldedStepNorm",
+      "short_name": "foldedStepNorm",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def foldedStepNorm (q : ℝ) (m : Measure ℝ) : Measure ℝ",
+      "doc": "**`μ̄° := μ°/|μ|`**, the folded step normalized to a probability measure, `|μ| = μ((0,∞))`.",
+      "line": 166
+    },
+    {
+      "name": "ScaleSpace.rotatedFibre",
+      "short_name": "rotatedFibre",
+      "module": "CylinderDefs",
+      "kind": "def",
+      "signature": "noncomputable def rotatedFibre (q : ℝ) (π : ℝ → Measure ℝ) (r : ℝ) : Measure ℝ",
+      "doc": "**`P_r := (rot_r)_* π_r`**, the rotated fibre (`prop:phase-entropy-ladder-bound`(1)).",
+      "line": 170
+    },
+    {
+      "name": "ScaleSpace.dgLevel_spec",
+      "short_name": "dgLevel_spec",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem dgLevel_spec {q : ℝ} (hq : 1 < q) {t : ℝ} (ht : 0 < t) :\n    q ^ dgLevel q t ≤ t ∧ t < q ^ (dgLevel q t + 1)",
+      "doc": null,
+      "line": 42
+    },
+    {
+      "name": "ScaleSpace.octave_mem",
+      "short_name": "octave_mem",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem octave_mem {q : ℝ} (hq : 1 < q) {t : ℝ} (ht : 0 < t) :\n    q ^ (-dgLevel q t) * t ∈ Ico 1 q",
+      "doc": "`t = qⁿu` with `n = ⌊log_q t⌋` and `u = q^{-n}t ∈ [1, q)`.",
+      "line": 54
+    },
+    {
+      "name": "ScaleSpace.ladderBracket",
+      "short_name": "ladderBracket",
+      "module": "OctaveLevel",
+      "kind": "def",
+      "signature": "noncomputable def ladderBracket (q r : ℝ) : ℝ",
+      "doc": "**The bracket** `b(r) := ∑_{m ≥ 0} (1 ∧ (r/q^{m+1})²)`.",
+      "line": 69
+    },
+    {
+      "name": "ScaleSpace.ladderBracket_term_le",
+      "short_name": "ladderBracket_term_le",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem ladderBracket_term_le (q r : ℝ) (m : ℕ) :\n    min ((r / q ^ (m + 1)) ^ 2) 1 ≤ r ^ 2 * ((q ^ 2)⁻¹) ^ (m + 1)",
+      "doc": null,
+      "line": 71
+    },
+    {
+      "name": "ScaleSpace.ladderBracket_summable",
+      "short_name": "ladderBracket_summable",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem ladderBracket_summable {q : ℝ} (hq : 1 < q) (r : ℝ) :\n    Summable fun m : ℕ => min ((r / q ^ (m + 1)) ^ 2) 1",
+      "doc": null,
+      "line": 77
+    },
+    {
+      "name": "ScaleSpace.ladderBracket_nonneg",
+      "short_name": "ladderBracket_nonneg",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem ladderBracket_nonneg (q r : ℝ) : 0 ≤ ladderBracket q r",
+      "doc": null,
+      "line": 86
+    },
+    {
+      "name": "ScaleSpace.ladderBracket_le",
+      "short_name": "ladderBracket_le",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem ladderBracket_le {q : ℝ} (hq : 1 < q) {r : ℝ} (hr : 0 ≤ r) :\n    ladderBracket q r ≤ Real.posLog r / Real.log q + q ^ 2 / (q ^ 2 - 1) * min (r ^ 2) 1",
+      "doc": "**The upper bound** `b(r) ≤ log₊ r / log q + q²/(q² - 1) · (1 ∧ r²)`, `r ≥ 0`.",
+      "line": 90
+    },
+    {
+      "name": "ScaleSpace.posLog_le_ladderBracket",
+      "short_name": "posLog_le_ladderBracket",
+      "module": "OctaveLevel",
+      "kind": "theorem",
+      "signature": "theorem posLog_le_ladderBracket {q : ℝ} (hq : 1 < q) {r : ℝ} (hr : 1 < r) :\n    Real.posLog r ≤ Real.log q * (ladderBracket q r + 1)",
+      "doc": "**The lower bound** `log₊ r ≤ log q · (b(r) + 1)` for `r > 1`.",
+      "line": 146
+    },
+    {
+      "name": "ScaleSpace.isClosedPosSubgroup_cases",
+      "short_name": "isClosedPosSubgroup_cases",
+      "module": "ClosedSubgroups",
+      "kind": "theorem",
+      "signature": "theorem isClosedPosSubgroup_cases {G : Set ℝ} (hG : IsClosedPosSubgroup G) :\n    G = {1} ∨ (∃ q : ℝ, 1 < q ∧ G = qPowers q) ∨ G = Ioi 0",
+      "doc": "**A closed subgroup of `(0,∞)` is `{1}`, some `q^ℤ` with `q > 1`, or `(0,∞)`**: its logarithms\nform a closed subgroup of `ℝ`, dense or cyclic (`AddSubgroup.dense_or_cyclic`).",
+      "line": 42
+    },
+    {
+      "name": "ScaleSpace.qPowers_isClosedPosSubgroup",
+      "short_name": "qPowers_isClosedPosSubgroup",
+      "module": "ClosedSubgroups",
+      "kind": "theorem",
+      "signature": "theorem qPowers_isClosedPosSubgroup {q : ℝ} (hq : 1 < q) : IsClosedPosSubgroup (qPowers q)",
+      "doc": "**`q^ℤ` is a closed subgroup of `(0,∞)`** for `q > 1`.",
+      "line": 117
+    },
+    {
+      "name": "ScaleSpace.closed_subgroups_1",
+      "short_name": "closed_subgroups_1",
+      "module": "ClosedSubgroups",
+      "kind": "theorem",
+      "signature": "theorem closed_subgroups_1 (H : Set ℝ) :\n    IsClosedPosSubgroup H ↔ H = {1} ∨ (∃ q : ℝ, 1 < q ∧ H = qPowers q) ∨ H = Ioi 0",
+      "doc": "**`lem:closed-subgroups`, the classification.** The closed subgroups of `((0,∞), ×)` are\n`{1}`, the `q^ℤ` with `q > 1`, and `(0,∞)`.",
+      "line": 149
+    },
+    {
+      "name": "ScaleSpace.sigmaFinite_of_Ioi",
+      "short_name": "sigmaFinite_of_Ioi",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem sigmaFinite_of_Ioi {m : Measure ℝ} (h0 : m (Iic 0) = 0)\n    (hfin : ∀ ε : ℝ, 0 < ε → m (Ioi ε) ≠ ⊤) : SigmaFinite m",
+      "doc": "A measure null on `(-∞,0]` and finite on every `(ε,∞)` is σ-finite.",
+      "line": 45
+    },
+    {
+      "name": "ScaleSpace.measure_Ioc_eq_max",
+      "short_name": "measure_Ioc_eq_max",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem measure_Ioc_eq_max {m : Measure ℝ} (h0 : m (Iic 0) = 0) (a b : ℝ) :\n    m (Ioc a b) = m (Ioc (max a 0) (max b 0))",
+      "doc": "For a measure null on `(-∞,0]`, `m(a,b] = m(max a 0, max b 0]`.",
+      "line": 58
+    },
+    {
+      "name": "ScaleSpace.measure_ext_of_Ioc_zero",
+      "short_name": "measure_ext_of_Ioc_zero",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem measure_ext_of_Ioc_zero {m m' : Measure ℝ} (h0 : m (Iic 0) = 0) (h0' : m' (Iic 0) = 0)\n    (hfin : ∀ t : ℝ, 0 < t → m (Ioc 0 t) ≠ ⊤)\n    (h : ∀ t : ℝ, 0 < t → m (Ioc 0 t) = m' (Ioc 0 t)) : m = m'",
+      "doc": "**Two measures on `(0,∞)` that agree, finitely, on every `(0,t]` are equal.**",
+      "line": 71
+    },
+    {
+      "name": "ScaleSpace.measurable_scaleDiag",
+      "short_name": "measurable_scaleDiag",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem measurable_scaleDiag (c : ℝ) : Measurable (scaleDiag c)",
+      "doc": null,
+      "line": 102
+    },
+    {
+      "name": "ScaleSpace.slab_apply",
+      "short_name": "slab_apply",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem slab_apply (Λ : Measure (ℝ × ℝ)) (s t : ℝ) {A : Set ℝ} (hA : MeasurableSet A) :\n    slab Λ s t A = Λ (Ioc s t ×ˢ A)",
+      "doc": "`Λ((s,t] × A)`.",
+      "line": 106
+    },
+    {
+      "name": "ScaleSpace.lintegral_slab",
+      "short_name": "lintegral_slab",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem lintegral_slab (Λ : Measure (ℝ × ℝ)) (s t : ℝ) {f : ℝ → ℝ≥0∞} (hf : Measurable f) :\n    ∫⁻ v, f v ∂(slab Λ s t) = ∫⁻ p in Ioc s t ×ˢ univ, f p.2 ∂Λ",
+      "doc": null,
+      "line": 113
+    },
+    {
+      "name": "ScaleSpace.slab_mono",
+      "short_name": "slab_mono",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem slab_mono (Λ : Measure (ℝ × ℝ)) {s t t' : ℝ} (h : t ≤ t') : slab Λ s t ≤ slab Λ s t'",
+      "doc": "The slabs grow with `t`.",
+      "line": 118
+    },
+    {
+      "name": "ScaleSpace.slab_restrict",
+      "short_name": "slab_restrict",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem slab_restrict (Λ : Measure (ℝ × ℝ)) (t T : ℝ) :\n    slab (Λ.restrict (Ioc 0 T ×ˢ univ)) 0 t = slab Λ 0 (min t T)",
+      "doc": "A slab of a measure restricted to `(0,T] × ℝ`.",
+      "line": 123
+    },
+    {
+      "name": "ScaleSpace.scaleDiag_preimage_prod",
+      "short_name": "scaleDiag_preimage_prod",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem scaleDiag_preimage_prod {c : ℝ} (hc : 0 < c) (s t : ℝ) (A : Set ℝ) :\n    scaleDiag c ⁻¹' (Ioc s t ×ˢ A) = Ioc (s / c) (t / c) ×ˢ ((fun v => c * v) ⁻¹' A)",
+      "doc": "`J_c^{-1}((s,t] × A) = (s/c, t/c] × c^{-1}A`.",
+      "line": 129
+    },
+    {
+      "name": "ScaleSpace.slab_map_scaleDiag",
+      "short_name": "slab_map_scaleDiag",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem slab_map_scaleDiag {c : ℝ} (hc : 0 < c) (Λ : Measure (ℝ × ℝ)) (s t : ℝ) :\n    slab (Λ.map (scaleDiag c)) s t = (slab Λ (s / c) (t / c)).map (fun v => c * v)",
+      "doc": "**The slabs of `J_c Λ`**: `(J_c Λ)((s,t] × ·) = T_c Λ((s/c,t/c] × ·)`.",
+      "line": 136
+    },
+    {
+      "name": "ScaleSpace.slab_Iic_zero",
+      "short_name": "slab_Iic_zero",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem slab_Iic_zero {Λ : Measure (ℝ × ℝ)} (hc : Λ quadrantᶜ = 0) (s t : ℝ) :\n    slab Λ s t (Iic 0) = 0",
+      "doc": "The slab of a measure on the quadrant is null on `(-∞,0]`.",
+      "line": 144
+    },
+    {
+      "name": "ScaleSpace.measure_prod_inter_Ioi",
+      "short_name": "measure_prod_inter_Ioi",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem measure_prod_inter_Ioi {Λ : Measure (ℝ × ℝ)} (hc : Λ quadrantᶜ = 0) (S : Set ℝ)\n    {A : Set ℝ} {ε : ℝ} (hε : 0 < ε) (hA : A ⊆ Iic 0 ∪ Ioi ε) :\n    Λ (S ×ˢ A) = Λ (S ×ˢ (A ∩ Ioi ε))",
+      "doc": "On the quadrant, `Λ(S × A) = Λ(S × (A ∩ (ε,∞)))` when `A ⊆ (-∞,0] ∪ (ε,∞)`.",
+      "line": 154
+    },
+    {
+      "name": "ScaleSpace.quadrant_measure_ext",
+      "short_name": "quadrant_measure_ext",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem quadrant_measure_ext {Λ Λ' : Measure (ℝ × ℝ)} (hc : Λ quadrantᶜ = 0)\n    (hc' : Λ' quadrantᶜ = 0) (hfin : ∀ t : ℝ, 0 < t → ∀ ε : ℝ, 0 < ε → slab Λ 0 t (Ioi ε) ≠ ⊤)\n    (h : ∀ t : ℝ, 0 < t → slab Λ 0 t = slab Λ' 0 t) : Λ = Λ'",
+      "doc": "**A measure on the quadrant is determined by its slabs** `Λ((0,t] × ·)`, when these are finite\non every `(ε,∞)`.",
+      "line": 173
+    },
+    {
+      "name": "ScaleSpace.lintegral_slab_mul_le",
+      "short_name": "lintegral_slab_mul_le",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem lintegral_slab_mul_le {q : ℝ} (hq0 : 0 < q) {Λ : Measure (ℝ × ℝ)}\n    (hinv : Λ.map (scaleDiag q) = Λ) (t : ℝ) :\n    ∫⁻ v, ENNReal.ofReal (min 1 (v ^ 2)) ∂(slab Λ 0 (q * t)) ≤\n      ENNReal.ofReal (max 1 (q ^ 2)) * ∫⁻ v, ENNReal.ofReal (min 1 (v ^ 2)) ∂(slab Λ 0 t)",
+      "doc": "`∫ (1 ∧ v²) dΛ((0,qt] × ·) ≤ max(1,q²) ∫ (1 ∧ v²) dΛ((0,t] × ·)` for an invariant `Λ`.",
+      "line": 277
+    },
+    {
+      "name": "ScaleSpace.surface_measure_integrable_iff",
+      "short_name": "surface_measure_integrable_iff",
+      "module": "SurfaceSlab",
+      "kind": "theorem",
+      "signature": "theorem surface_measure_integrable_iff {q : ℝ} (hq : 1 < q) (Λ : Measure (ℝ × ℝ))\n    (hinv : Λ.map (scaleDiag q) = Λ) :\n    (∃ t : ℝ, 0 < t ∧ ∫⁻ v, ENNReal.ofReal (min 1 (v ^ 2)) ∂(slab Λ 0 t) ≠ ⊤) ↔\n      IsLevyIntegrableSurface Λ",
+      "doc": "**`thm:surface-measure`(i), \"for some, equivalently every, `t > 0`\".** The hypothesis\n`Λ quadrantᶜ = 0` of the skeleton is not used.",
+      "line": 292
+    },
+    {
+      "name": "ScaleSpace.eq_smul_dirac_of_compl_null",
+      "short_name": "eq_smul_dirac_of_compl_null",
+      "module": "DiracZeroOne",
+      "kind": "theorem",
+      "signature": "theorem eq_smul_dirac_of_compl_null {κ : Measure ℝ} {τ : ℝ} (hτ : κ {τ}ᶜ = 0) :\n    κ = κ {τ} • Measure.dirac τ",
+      "doc": "A measure null off `{τ}` is `κ{τ} δ_τ`.",
+      "line": 40
+    },
+    {
+      "name": "ScaleSpace.eq_smul_dirac_of_zero_one",
+      "short_name": "eq_smul_dirac_of_zero_one",
+      "module": "DiracZeroOne",
+      "kind": "theorem",
+      "signature": "theorem eq_smul_dirac_of_zero_one {κ : Measure ℝ}\n    (h : ∀ B : Set ℝ, MeasurableSet B → κ B = 0 ∨ κ Bᶜ = 0) :\n    ∃ τ : ℝ, κ = κ {τ} • Measure.dirac τ",
+      "doc": "**A measure on `ℝ` for which every Borel set is null or conull is a multiple of a point\nmass**, at `τ = inf {x : κ(x,∞) = 0}`.",
+      "line": 54
+    },
+    {
+      "name": "ScaleSpace.measure_ext_of_Ioi",
+      "short_name": "measure_ext_of_Ioi",
+      "module": "DiracZeroOne",
+      "kind": "theorem",
+      "signature": "theorem measure_ext_of_Ioi {m m' : Measure ℝ} (h0 : m (Iic 0) = 0) (h0' : m' (Iic 0) = 0)\n    (h : ∀ ε : ℝ, 0 < ε → ∀ A : Set ℝ, MeasurableSet A → A ⊆ Ioi ε → m A = m' A) : m = m'",
+      "doc": "Two measures null on `(-∞,0]` that agree on the measurable sets bounded away from `0` are\nequal.",
+      "line": 116
+    },
+    {
+      "name": "ScaleSpace.eq_smul_dirac_prod_of_compl_null",
+      "short_name": "eq_smul_dirac_prod_of_compl_null",
+      "module": "DiracZeroOne",
+      "kind": "theorem",
+      "signature": "theorem eq_smul_dirac_prod_of_compl_null {σ : Measure (ℝ × ℝ)} {p : ℝ × ℝ} (hp : σ {p}ᶜ = 0) :\n    σ = σ {p} • Measure.dirac p",
+      "doc": "A measure null off `{p}` is `σ{p} δ_p`.",
+      "line": 146
+    },
+    {
+      "name": "ScaleSpace.compl_null_of_eq_smul_dirac",
+      "short_name": "compl_null_of_eq_smul_dirac",
+      "module": "DiracZeroOne",
+      "kind": "theorem",
+      "signature": "theorem compl_null_of_eq_smul_dirac {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]\n    {κ : Measure α} {τ : α} (h : κ = κ {τ} • Measure.dirac τ) : κ {τ}ᶜ = 0",
+      "doc": null,
+      "line": 158
+    },
+    {
+      "name": "ScaleSpace.eq_smul_dirac_prod_of_zero_one",
+      "short_name": "eq_smul_dirac_prod_of_zero_one",
+      "module": "DiracZeroOne",
+      "kind": "theorem",
+      "signature": "theorem eq_smul_dirac_prod_of_zero_one {σ : Measure (ℝ × ℝ)}\n    (h : ∀ B : Set (ℝ × ℝ), MeasurableSet B → σ B = 0 ∨ σ Bᶜ = 0) :\n    ∃ p : ℝ × ℝ, σ = σ {p} • Measure.dirac p",
+      "doc": "**A measure on `ℝ²` for which every Borel set is null or conull is a multiple of a point\nmass**: its marginals are, by `eq_smul_dirac_of_zero_one`.",
+      "line": 165
+    },
+    {
+      "name": "ScaleSpace.iInf_rat_gt_iInf_Ioi",
+      "short_name": "iInf_rat_gt_iInf_Ioi",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem iInf_rat_gt_iInf_Ioi (g : ℚ → ℝ≥0∞) (x : ℝ) :\n    ⨅ r : {r : ℚ // x < r}, ⨅ r' : Ioi (r : ℚ), g r' = ⨅ r' : {r' : ℚ // x < r'}, g r'",
+      "doc": "`inf_{r > x} inf_{r' > r} g(r') = inf_{r' > x} g(r')`, over rationals, for real `x`.",
+      "line": 40
+    },
+    {
+      "name": "ScaleSpace.iInf_Ioi_iInf_Ioi",
+      "short_name": "iInf_Ioi_iInf_Ioi",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem iInf_Ioi_iInf_Ioi (g : ℚ → ℝ≥0∞) (t : ℚ) :\n    ⨅ r : Ioi t, ⨅ r' : Ioi (r : ℚ), g r' = ⨅ r' : Ioi t, g r'",
+      "doc": "`inf_{r > t} inf_{r' > r} g(r') = inf_{r' > t} g(r')`, over rationals.",
+      "line": 50
+    },
+    {
+      "name": "ScaleSpace.slabDensity",
+      "short_name": "slabDensity",
+      "module": "SurfaceStieltjes",
+      "kind": "def",
+      "signature": "noncomputable def slabDensity (v : ℝ) (r : ℚ) : ℝ≥0∞",
+      "doc": "`h(v, r)`: `0` for `r ≤ 0`, `1` for `r ≥ T`, and `min(1, dϖ_r/dW(v))` between.",
+      "line": 62
+    },
+    {
+      "name": "ScaleSpace.slabCDFAux",
+      "short_name": "slabCDFAux",
+      "module": "SurfaceStieltjes",
+      "kind": "def",
+      "signature": "noncomputable def slabCDFAux (v : ℝ) (r : ℚ) : ℝ≥0∞",
+      "doc": "`f(v, r) := sup_{r' ≤ r} h(v, r')`, monotone in `r`.",
+      "line": 66
+    },
+    {
+      "name": "ScaleSpace.slabCDF",
+      "short_name": "slabCDF",
+      "module": "SurfaceStieltjes",
+      "kind": "def",
+      "signature": "noncomputable def slabCDF (v : ℝ) (r : ℚ) : ℝ≥0∞",
+      "doc": "`F(v, r) := inf_{r' > r} f(v, r')`, monotone and right-continuous in `r`.",
+      "line": 69
+    },
+    {
+      "name": "ScaleSpace.slabDensity_le_one",
+      "short_name": "slabDensity_le_one",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabDensity_le_one (v : ℝ) (r : ℚ) : slabDensity W ϖ T v r ≤ 1",
+      "doc": null,
+      "line": 73
+    },
+    {
+      "name": "ScaleSpace.slabCDFAux_le_one",
+      "short_name": "slabCDFAux_le_one",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDFAux_le_one (v : ℝ) (r : ℚ) : slabCDFAux W ϖ T v r ≤ 1",
+      "doc": null,
+      "line": 80
+    },
+    {
+      "name": "ScaleSpace.slabCDF_le_one",
+      "short_name": "slabCDF_le_one",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDF_le_one (v : ℝ) (r : ℚ) : slabCDF W ϖ T v r ≤ 1",
+      "doc": null,
+      "line": 83
+    },
+    {
+      "name": "ScaleSpace.slabCDF_ne_top",
+      "short_name": "slabCDF_ne_top",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDF_ne_top (v : ℝ) (r : ℚ) : slabCDF W ϖ T v r ≠ ⊤",
+      "doc": null,
+      "line": 86
+    },
+    {
+      "name": "ScaleSpace.measurable_slabDensity",
+      "short_name": "measurable_slabDensity",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem measurable_slabDensity (r : ℚ) : Measurable fun v => slabDensity W ϖ T v r",
+      "doc": null,
+      "line": 89
+    },
+    {
+      "name": "ScaleSpace.measurable_slabCDFAux",
+      "short_name": "measurable_slabCDFAux",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem measurable_slabCDFAux (r : ℚ) : Measurable fun v => slabCDFAux W ϖ T v r",
+      "doc": null,
+      "line": 96
+    },
+    {
+      "name": "ScaleSpace.measurable_slabCDF",
+      "short_name": "measurable_slabCDF",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem measurable_slabCDF (r : ℚ) : Measurable fun v => slabCDF W ϖ T v r",
+      "doc": null,
+      "line": 99
+    },
+    {
+      "name": "ScaleSpace.slabCDFAux_mono",
+      "short_name": "slabCDFAux_mono",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDFAux_mono (v : ℝ) {r s : ℚ} (h : r ≤ s) :\n    slabCDFAux W ϖ T v r ≤ slabCDFAux W ϖ T v s",
+      "doc": null,
+      "line": 102
+    },
+    {
+      "name": "ScaleSpace.slabCDF_mono",
+      "short_name": "slabCDF_mono",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDF_mono (v : ℝ) {r s : ℚ} (h : r ≤ s) : slabCDF W ϖ T v r ≤ slabCDF W ϖ T v s",
+      "doc": null,
+      "line": 106
+    },
+    {
+      "name": "ScaleSpace.slabCDFAux_eq_zero",
+      "short_name": "slabCDFAux_eq_zero",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDFAux_eq_zero (v : ℝ) {r : ℚ} (hr : (r : ℝ) ≤ 0) : slabCDFAux W ϖ T v r = 0",
+      "doc": null,
+      "line": 109
+    },
+    {
+      "name": "ScaleSpace.slabCDF_eq_zero",
+      "short_name": "slabCDF_eq_zero",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDF_eq_zero (v : ℝ) {r : ℚ} (hr : r < 0) : slabCDF W ϖ T v r = 0",
+      "doc": null,
+      "line": 114
+    },
+    {
+      "name": "ScaleSpace.slabCDF_eq_one",
+      "short_name": "slabCDF_eq_one",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDF_eq_one (hT : 0 < T) (v : ℝ) {r : ℚ} (hr : T ≤ r) : slabCDF W ϖ T v r = 1",
+      "doc": null,
+      "line": 122
+    },
+    {
+      "name": "ScaleSpace.slabCDF_isMeasurableRatCDF",
+      "short_name": "slabCDF_isMeasurableRatCDF",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabCDF_isMeasurableRatCDF (hT : 0 < T) :\n    IsMeasurableRatCDF fun v r => (slabCDF W ϖ T v r).toReal",
+      "doc": "**`F` is a rational distribution function at every `v`**, measurable in `v`.",
+      "line": 129
+    },
+    {
+      "name": "ScaleSpace.slabKernel",
+      "short_name": "slabKernel",
+      "module": "SurfaceStieltjes",
+      "kind": "def",
+      "signature": "noncomputable def slabKernel (hT : 0 < T) : Kernel ℝ ℝ where",
+      "doc": "**The kernel** `v ↦ dF(v, ·)`.",
+      "line": 145
+    },
+    {
+      "name": "ScaleSpace.slabKernel_Iic",
+      "short_name": "slabKernel_Iic",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem slabKernel_Iic (hT : 0 < T) (v t : ℝ) :\n    slabKernel (W := W) (ϖ := ϖ) hT v (Iic t) = ⨅ r : {r : ℚ // t < r}, slabCDFAux W ϖ T v r",
+      "doc": "`κ(v)(-∞, t] = inf_{r > t} f(v, r)`.",
+      "line": 153
+    },
+    {
+      "name": "ScaleSpace.ae_slabCDFAux_eq",
+      "short_name": "ae_slabCDFAux_eq",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem ae_slabCDFAux_eq [SigmaFinite W] (hmono : Monotone ϖ) (hle : ∀ t : ℝ, ϖ t ≤ W) :\n    ∀ᵐ v ∂W, ∀ r : ℚ, slabCDFAux W ϖ T v r = slabDensity W ϖ T v r",
+      "doc": "`h(v, ·)` is monotone for `W`-a.e. `v`, so `f(v, r) = h(v, r)` a.e.",
+      "line": 172
+    },
+    {
+      "name": "ScaleSpace.setLIntegral_slabDensity",
+      "short_name": "setLIntegral_slabDensity",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem setLIntegral_slabDensity [SigmaFinite W] (hzero : ∀ t : ℝ, t ≤ 0 → ϖ t = 0)\n    (htop : ∀ t : ℝ, T ≤ t → ϖ t = W) (hle : ∀ t : ℝ, ϖ t ≤ W) (r : ℚ) (A : Set ℝ) :\n    ∫⁻ v in A, slabDensity W ϖ T v r ∂W = ϖ r A",
+      "doc": "`∫_A h(·, r) dW = ϖ_r(A)`.",
+      "line": 202
+    },
+    {
+      "name": "ScaleSpace.setLIntegral_iInf_slabCDFAux",
+      "short_name": "setLIntegral_iInf_slabCDFAux",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem setLIntegral_iInf_slabCDFAux [SigmaFinite W] (hmono : Monotone ϖ)\n    (hzero : ∀ t : ℝ, t ≤ 0 → ϖ t = 0) (htop : ∀ t : ℝ, T ≤ t → ϖ t = W)\n    (hright : ∀ t ε : ℝ, 0 < ε → ∀ A : Set ℝ, MeasurableSet A → A ⊆ Ioi ε →\n      Tendsto (fun r => ϖ r A) (𝓝[>] t) (𝓝 (ϖ t A)))\n    (hWfin : ∀ ε : ℝ, 0 < ε → W (Ioi ε) ≠ ⊤) {ε : ℝ} (hε : 0 < ε) {A : Set ℝ}\n    (hA : MeasurableSet A) (hAε : A ⊆ Ioi ε) (t : ℝ) :\n    ∫⁻ v in A, ⨅ r : {r : ℚ // t < r}, slabCDFAux W ϖ T v r ∂W = ϖ t A",
+      "doc": "**The main identity**: `∫_A inf_{r > t} f(v, r) W(dv) = ϖ_t(A)` for `A ⊆ (ε,∞)`, by monotone\nconvergence and the right-continuity of `t ↦ ϖ_t(A)`.",
+      "line": 217
+    },
+    {
+      "name": "ScaleSpace.exists_slab_bounded",
+      "short_name": "exists_slab_bounded",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem exists_slab_bounded (hT : 0 < T) (hW0 : W (Iic 0) = 0)\n    (hWfin : ∀ ε : ℝ, 0 < ε → W (Ioi ε) ≠ ⊤) (hmono : Monotone ϖ)\n    (hzero : ∀ t : ℝ, t ≤ 0 → ϖ t = 0) (htop : ∀ t : ℝ, T ≤ t → ϖ t = W)\n    (hright : ∀ t ε : ℝ, 0 < ε → ∀ A : Set ℝ, MeasurableSet A → A ⊆ Ioi ε →\n      Tendsto (fun r => ϖ r A) (𝓝[>] t) (𝓝 (ϖ t A))) :\n    ∃ Λ : Measure (ℝ × ℝ), Λ quadrantᶜ = 0 ∧ ∀ t : ℝ, 0 < t → slab Λ 0 t = ϖ t",
+      "doc": "**On `(0,T]`**: a monotone family `ϖ` vanishing for `t ≤ 0`, equal to `W` for `t ≥ T` and\nright-continuous on the sets bounded away from `0` is the family of slabs of some `Λ` on the\nquadrant.",
+      "line": 256
+    },
+    {
+      "name": "ScaleSpace.exists_slab_of_monotone",
+      "short_name": "exists_slab_of_monotone",
+      "module": "SurfaceStieltjes",
+      "kind": "theorem",
+      "signature": "theorem exists_slab_of_monotone {ϖ : ℝ → Measure ℝ} (hmono : Monotone ϖ)\n    (hzero : ∀ t : ℝ, t ≤ 0 → ϖ t = 0) (hpos : ∀ t : ℝ, ϖ t (Iic 0) = 0)\n    (hfin : ∀ t ε : ℝ, 0 < ε → ϖ t (Ioi ε) ≠ ⊤)\n    (hright : ∀ t ε : ℝ, 0 < ε → ∀ A : Set ℝ, MeasurableSet A → A ⊆ Ioi ε →\n      Tendsto (fun r => ϖ r A) (𝓝[>] t) (𝓝 (ϖ t A))) :\n    ∃ Λ : Measure (ℝ × ℝ), Λ quadrantᶜ = 0 ∧ ∀ t : ℝ, 0 < t → slab Λ 0 t = ϖ t",
+      "doc": "**A monotone family of measures on `(0,∞)` is the family of slabs of a measure on the\nquadrant**: if `ϖ_t = 0` for `t ≤ 0`, each `ϖ_t` is null on `(-∞,0]` and finite on every `(ε,∞)`,\nand `t ↦ ϖ_t(A)` is right-continuous for every Borel `A` bounded away from `0`, then some `Λ` on the\nquadrant has `Λ((0,t] × ·) = ϖ_t` for every `t > 0`.",
+      "line": 307
+    },
+    {
+      "name": "ScaleSpace.lintegral_comp_const_mul_of_pos",
+      "short_name": "lintegral_comp_const_mul_of_pos",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem lintegral_comp_const_mul_of_pos {c : ℝ} (hc : 0 < c) (f : ℝ → ℝ≥0∞) :\n    ∫⁻ y, f (c * y) = ENNReal.ofReal c⁻¹ * ∫⁻ u, f u",
+      "doc": "`∫⁻ f(cy) dy = c⁻¹ ∫⁻ f` for `c > 0`.",
+      "line": 41
+    },
+    {
+      "name": "ScaleSpace.lintegral_logHaar",
+      "short_name": "lintegral_logHaar",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem lintegral_logHaar (q : ℝ) {G : ℝ → ℝ≥0∞} (hG : Measurable G) :\n    ∫⁻ y, G y ∂(logHaar q) = ∫⁻ y in Ioi 0, ENNReal.ofReal (1 / (Real.log q * y)) * G y",
+      "doc": "`∫⁻ G d(dy/(ℓy)) = ∫⁻_{(0,∞)} G(y)/(ℓy) dy`.",
+      "line": 51
+    },
+    {
+      "name": "ScaleSpace.lintegral_logHaar_comp_mul",
+      "short_name": "lintegral_logHaar_comp_mul",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem lintegral_logHaar_comp_mul (q : ℝ) {c : ℝ} (hc : 0 < c) {G : ℝ → ℝ≥0∞}\n    (hG : Measurable G) : ∫⁻ y, G (c * y) ∂(logHaar q) = ∫⁻ y, G y ∂(logHaar q)",
+      "doc": "**`dy/(ℓy)` is invariant under every dilation**: `∫ G(cy) dy/(ℓy) = ∫ G(y) dy/(ℓy)`.",
+      "line": 57
+    },
+    {
+      "name": "ScaleSpace.measurable_logHaar_density",
+      "short_name": "measurable_logHaar_density",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem measurable_logHaar_density (q : ℝ) :\n    Measurable fun y : ℝ => ENNReal.ofReal (1 / (Real.log q * y))",
+      "doc": null,
+      "line": 86
+    },
+    {
+      "name": "ScaleSpace.haarPhase_eq_restrict",
+      "short_name": "haarPhase_eq_restrict",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem haarPhase_eq_restrict {q : ℝ} : haarPhase q = (logHaar q).restrict (Ico 1 q)",
+      "doc": "`η` is `dy/(ℓy)` restricted to `[1,q)`.",
+      "line": 90
+    },
+    {
+      "name": "ScaleSpace.isProbabilityMeasure_haarPhase",
+      "short_name": "isProbabilityMeasure_haarPhase",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem isProbabilityMeasure_haarPhase {q : ℝ} (hq : 1 < q) :\n    IsProbabilityMeasure (haarPhase q)",
+      "doc": "**`η` is a probability measure**: `∫₁^q dθ/(ℓθ) = 1`.",
+      "line": 96
+    },
+    {
+      "name": "ScaleSpace.ae_pos_of_Iic_zero",
+      "short_name": "ae_pos_of_Iic_zero",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem ae_pos_of_Iic_zero {ρ : Measure ℝ} (h : ρ (Iic 0) = 0) : ∀ᵐ r ∂ρ, 0 < r",
+      "doc": "A measure null on `(-∞,0]` is carried by `(0,∞)`.",
+      "line": 121
+    },
+    {
+      "name": "ScaleSpace.map_logHaar_mul",
+      "short_name": "map_logHaar_mul",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem map_logHaar_mul (q : ℝ) {c : ℝ} (hc : 0 < c) :\n    (logHaar q).map (fun y => c * y) = logHaar q",
+      "doc": "`dy/(ℓy)` is invariant under `y ↦ cy`.",
+      "line": 130
+    },
+    {
+      "name": "ScaleSpace.haarPhase_compl_Ico",
+      "short_name": "haarPhase_compl_Ico",
+      "module": "LogHaar",
+      "kind": "theorem",
+      "signature": "theorem haarPhase_compl_Ico (q : ℝ) : haarPhase q (Ico 1 q)ᶜ = 0",
+      "doc": null,
+      "line": 139
+    },
+    {
+      "name": "ScaleSpace.mul_zpow_mem_Ico_iff",
+      "short_name": "mul_zpow_mem_Ico_iff",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem mul_zpow_mem_Ico_iff {q : ℝ} (hq : 1 < q) {θ : ℝ} (hθ : θ ∈ Ico 1 q) (n : ℤ) :\n    θ * q ^ n ∈ Ico 1 q ↔ n = 0",
+      "doc": "`θqⁿ ∈ [1,q)` for `θ ∈ [1,q)` only at `n = 0`.",
+      "line": 46
+    },
+    {
+      "name": "ScaleSpace.existsUnique_zpow_mul_mem_Ico",
+      "short_name": "existsUnique_zpow_mul_mem_Ico",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem existsUnique_zpow_mul_mem_Ico {q : ℝ} (hq : 1 < q) {y : ℝ} (hy : 0 < y) :\n    ∃! n : ℤ, q ^ n * y ∈ Ico 1 q",
+      "doc": "`y > 0` has exactly one `n` with `qⁿy ∈ [1,q)`.",
+      "line": 73
+    },
+    {
+      "name": "ScaleSpace.zpow_two_mul'",
+      "short_name": "zpow_two_mul'",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem zpow_two_mul' (q : ℝ) (n : ℤ) : q ^ (2 * n) = (q ^ n) ^ 2",
+      "doc": "`q^{2n} = (qⁿ)²`.",
+      "line": 86
+    },
+    {
+      "name": "ScaleSpace.scaleDiag_mul",
+      "short_name": "scaleDiag_mul",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem scaleDiag_mul (a b : ℝ) : scaleDiag (a * b) = scaleDiag a ∘ scaleDiag b",
+      "doc": null,
+      "line": 91
+    },
+    {
+      "name": "ScaleSpace.scaleDiag_one",
+      "short_name": "scaleDiag_one",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem scaleDiag_one : scaleDiag 1 = id",
+      "doc": null,
+      "line": 95
+    },
+    {
+      "name": "ScaleSpace.map_scaleDiag_zpow",
+      "short_name": "map_scaleDiag_zpow",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem map_scaleDiag_zpow {q : ℝ} (hq0 : 0 < q) {Λ : Measure (ℝ × ℝ)}\n    (hinv : Λ.map (scaleDiag q) = Λ) (n : ℤ) : Λ.map (scaleDiag (q ^ n)) = Λ",
+      "doc": "An invariant `Λ` is invariant under every `J^n`, `n ∈ ℤ`.",
+      "line": 100
+    },
+    {
+      "name": "ScaleSpace.measure_preimage_scaleDiag_zpow",
+      "short_name": "measure_preimage_scaleDiag_zpow",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measure_preimage_scaleDiag_zpow {q : ℝ} (hq0 : 0 < q) {Λ : Measure (ℝ × ℝ)}\n    (hinv : Λ.map (scaleDiag q) = Λ) (n : ℤ) {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) :\n    Λ (scaleDiag (q ^ n) ⁻¹' s) = Λ s",
+      "doc": null,
+      "line": 115
+    },
+    {
+      "name": "ScaleSpace.measurableSet_cylinder",
+      "short_name": "measurableSet_cylinder",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measurableSet_cylinder (q : ℝ) : MeasurableSet (cylinder q)",
+      "doc": null,
+      "line": 120
+    },
+    {
+      "name": "ScaleSpace.measurableSet_quadrant",
+      "short_name": "measurableSet_quadrant",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measurableSet_quadrant : MeasurableSet quadrant",
+      "doc": null,
+      "line": 123
+    },
+    {
+      "name": "ScaleSpace.existsUnique_scaleDiag_mem_cylinder",
+      "short_name": "existsUnique_scaleDiag_mem_cylinder",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem existsUnique_scaleDiag_mem_cylinder {q : ℝ} (hq : 1 < q) {p : ℝ × ℝ}\n    (hp : p ∈ quadrant) : ∃! n : ℤ, scaleDiag (q ^ n) p ∈ cylinder q",
+      "doc": "`p ∈ (0,∞)²` has exactly one `n` with `Jⁿp ∈ [1,q) × (0,∞)`.",
+      "line": 127
+    },
+    {
+      "name": "ScaleSpace.mem_quadrant_of_scaleDiag_mem",
+      "short_name": "mem_quadrant_of_scaleDiag_mem",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem mem_quadrant_of_scaleDiag_mem {q : ℝ} (hq0 : 0 < q) {p : ℝ × ℝ} {n : ℤ}\n    (h : scaleDiag (q ^ n) p ∈ cylinder q) : p ∈ quadrant",
+      "doc": "A point some `Jⁿ` maps into the domain lies in the quadrant.",
+      "line": 134
+    },
+    {
+      "name": "ScaleSpace.measure_eq_tsum_cyl",
+      "short_name": "measure_eq_tsum_cyl",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measure_eq_tsum_cyl {q : ℝ} (hq : 1 < q) {Λ : Measure (ℝ × ℝ)}\n    (hc : Λ quadrantᶜ = 0) {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) :\n    Λ s = ∑' n : ℤ, Λ (s ∩ scaleDiag (q ^ n) ⁻¹' cylinder q)",
+      "doc": "**The domains `J^{-n}([1,q) × (0,∞))` partition the quadrant**: for `Λ` on the quadrant,\n`Λ(s) = ∑ₙ Λ(s ∩ J^{-n}…)`.",
+      "line": 143
+    },
+    {
+      "name": "ScaleSpace.orbitPt",
+      "short_name": "orbitPt",
+      "module": "KnotOrbits",
+      "kind": "def",
+      "signature": "noncomputable def orbitPt (q : ℝ) (n : ℤ) (p : ℝ × ℝ) : ℝ × ℝ",
+      "doc": "**The `n`-th point `(θqⁿ, rθqⁿ)` of the orbit `Λ^{(θ,r)}`**.",
+      "line": 167
+    },
+    {
+      "name": "ScaleSpace.measurable_orbitPt",
+      "short_name": "measurable_orbitPt",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measurable_orbitPt (q : ℝ) (n : ℤ) : Measurable (orbitPt q n)",
+      "doc": null,
+      "line": 170
+    },
+    {
+      "name": "ScaleSpace.knotAtomOrbit_apply",
+      "short_name": "knotAtomOrbit_apply",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem knotAtomOrbit_apply (q θ r : ℝ) {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) :\n    knotAtomOrbit q θ r s = ∑' n : ℤ, s.indicator 1 (orbitPt q n (θ, r))",
+      "doc": null,
+      "line": 174
+    },
+    {
+      "name": "ScaleSpace.measurable_knotAtomOrbit",
+      "short_name": "measurable_knotAtomOrbit",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measurable_knotAtomOrbit (q : ℝ) :\n    Measurable fun p : ℝ × ℝ => knotAtomOrbit q p.1 p.2",
+      "doc": "The kernel `(θ, r) ↦ Λ^{(θ,r)}` is measurable.",
+      "line": 180
+    },
+    {
+      "name": "ScaleSpace.orbitMixture_apply",
+      "short_name": "orbitMixture_apply",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitMixture_apply (q : ℝ) (σ : Measure (ℝ × ℝ)) {s : Set (ℝ × ℝ)}\n    (hs : MeasurableSet s) : orbitMixture q σ s = ∑' n : ℤ, σ (orbitPt q n ⁻¹' s)",
+      "doc": "**`Λ_σ(s) = ∑ₙ σ(T_n^{-1}s)`**.",
+      "line": 188
+    },
+    {
+      "name": "ScaleSpace.orbitMixture_eq_sum",
+      "short_name": "orbitMixture_eq_sum",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitMixture_eq_sum (q : ℝ) (σ : Measure (ℝ × ℝ)) :\n    orbitMixture q σ = Measure.sum fun n : ℤ => σ.map (orbitPt q n)",
+      "doc": "**`Λ_σ = ∑ₙ (T_n)_* σ`**.",
+      "line": 200
+    },
+    {
+      "name": "ScaleSpace.orbitMixture_add",
+      "short_name": "orbitMixture_add",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitMixture_add (q : ℝ) (σ σ' : Measure (ℝ × ℝ)) :\n    orbitMixture q (σ + σ') = orbitMixture q σ + orbitMixture q σ'",
+      "doc": null,
+      "line": 206
+    },
+    {
+      "name": "ScaleSpace.orbitMixture_smul",
+      "short_name": "orbitMixture_smul",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitMixture_smul (q : ℝ) (c : ℝ≥0∞) (σ : Measure (ℝ × ℝ)) :\n    orbitMixture q (c • σ) = c • orbitMixture q σ",
+      "doc": null,
+      "line": 212
+    },
+    {
+      "name": "ScaleSpace.orbitMixture_zero",
+      "short_name": "orbitMixture_zero",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitMixture_zero (q : ℝ) : orbitMixture q 0 = 0",
+      "doc": null,
+      "line": 218
+    },
+    {
+      "name": "ScaleSpace.orbitMixture_dirac",
+      "short_name": "orbitMixture_dirac",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitMixture_dirac (q : ℝ) (p : ℝ × ℝ) :\n    orbitMixture q (Measure.dirac p) = knotAtomOrbit q p.1 p.2",
+      "doc": null,
+      "line": 222
+    },
+    {
+      "name": "ScaleSpace.cylMap",
+      "short_name": "cylMap",
+      "module": "KnotOrbits",
+      "kind": "def",
+      "signature": "noncomputable def cylMap (p : ℝ × ℝ) : ℝ × ℝ",
+      "doc": "`(y, v) ↦ (y, v/y)`.",
+      "line": 229
+    },
+    {
+      "name": "ScaleSpace.measurable_cylMap",
+      "short_name": "measurable_cylMap",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measurable_cylMap : Measurable cylMap",
+      "doc": null,
+      "line": 231
+    },
+    {
+      "name": "ScaleSpace.cylMeasure_eq",
+      "short_name": "cylMeasure_eq",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylMeasure_eq (q : ℝ) (Λ : Measure (ℝ × ℝ)) :\n    cylMeasure q Λ = (Λ.restrict (cylinder q)).map cylMap",
+      "doc": null,
+      "line": 235
+    },
+    {
+      "name": "ScaleSpace.cylMeasure_apply",
+      "short_name": "cylMeasure_apply",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylMeasure_apply (q : ℝ) (Λ : Measure (ℝ × ℝ)) {s : Set (ℝ × ℝ)}\n    (hs : MeasurableSet s) : cylMeasure q Λ s = Λ (cylMap ⁻¹' s ∩ cylinder q)",
+      "doc": null,
+      "line": 238
+    },
+    {
+      "name": "ScaleSpace.cylMeasure_add",
+      "short_name": "cylMeasure_add",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylMeasure_add (q : ℝ) (Λ Λ' : Measure (ℝ × ℝ)) :\n    cylMeasure q (Λ + Λ') = cylMeasure q Λ + cylMeasure q Λ'",
+      "doc": null,
+      "line": 243
+    },
+    {
+      "name": "ScaleSpace.cylMeasure_smul",
+      "short_name": "cylMeasure_smul",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylMeasure_smul (q : ℝ) (c : ℝ≥0∞) (Λ : Measure (ℝ × ℝ)) :\n    cylMeasure q (c • Λ) = c • cylMeasure q Λ",
+      "doc": null,
+      "line": 248
+    },
+    {
+      "name": "ScaleSpace.cylMeasure_zero",
+      "short_name": "cylMeasure_zero",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylMeasure_zero (q : ℝ) : cylMeasure q 0 = 0",
+      "doc": null,
+      "line": 253
+    },
+    {
+      "name": "ScaleSpace.measure_eq_of_inter_cyl",
+      "short_name": "measure_eq_of_inter_cyl",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measure_eq_of_inter_cyl {q : ℝ} {σ : Measure (ℝ × ℝ)} (hσ : σ (cylinder q)ᶜ = 0)\n    {A B : Set (ℝ × ℝ)} (h : A ∩ cylinder q = B ∩ cylinder q) : σ A = σ B",
+      "doc": "A measure on the cylinder only sees sets through their trace on it.",
+      "line": 258
+    },
+    {
+      "name": "ScaleSpace.knot_atom_cascades_1_action",
+      "short_name": "knot_atom_cascades_1_action",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem knot_atom_cascades_1_action {q : ℝ} (hq : 1 < q) :\n    (∀ n : ℤ, ∀ p ∈ quadrant, scaleDiag (q ^ n) p = p → n = 0) ∧\n      ∀ K : Set (ℝ × ℝ), IsCompact K → K ⊆ quadrant →\n        {n : ℤ | (scaleDiag (q ^ n) '' K ∩ K).Nonempty}.Finite",
+      "doc": "**`thm:knot-atom-cascades`(1), the action.** `{Jⁿ}` acts freely and properly discontinuously\non `(0,∞)²`.",
+      "line": 266
+    },
+    {
+      "name": "ScaleSpace.knot_atom_cascades_1_orbits",
+      "short_name": "knot_atom_cascades_1_orbits",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem knot_atom_cascades_1_orbits {q : ℝ} (hq : 1 < q) :\n    ContinuousOn (cylinderChart q) quadrant ∧\n      (∀ U : Set (ℝ × ℝ), IsOpen U → U ⊆ quadrant → IsOpen (cylinderChart q '' U)) ∧\n      cylinderChart q '' quadrant = univ ×ˢ Ioi 0 ∧\n      (∀ p ∈ quadrant, ∀ p' ∈ quadrant,\n        cylinderChart q p = cylinderChart q p' ↔ ∃ n : ℤ, p' = scaleDiag (q ^ n) p) ∧\n      ∀ p ∈ quadrant, ∃! n : ℤ, scaleDiag (q ^ n) p ∈ cylinder q",
+      "doc": "**`thm:knot-atom-cascades`(1), the orbit space.** The invariant map\n`(y, v) ↦ (log y mod ℓ, v/y)` is continuous and open on `(0,∞)²`, maps it onto\n`(ℝ/ℓℤ) × (0,∞)`, and its fibres are the orbits, so it induces a homeomorphism of the orbit space\nonto `(ℝ/ℓℤ) × (0,∞)`; and `[1,q) × (0,∞)` meets every orbit exactly once.",
+      "line": 319
+    },
+    {
+      "name": "ScaleSpace.orbitPt_mem_quadrant",
+      "short_name": "orbitPt_mem_quadrant",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitPt_mem_quadrant {q : ℝ} (hq0 : 0 < q) {p : ℝ × ℝ} (hp : p ∈ cylinder q) (n : ℤ) :\n    orbitPt q n p ∈ quadrant",
+      "doc": "`T_n` maps the cylinder into the quadrant.",
+      "line": 401
+    },
+    {
+      "name": "ScaleSpace.orbitPt_mem_cylinder_iff",
+      "short_name": "orbitPt_mem_cylinder_iff",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitPt_mem_cylinder_iff {q : ℝ} (hq : 1 < q) {p : ℝ × ℝ} (hp : p ∈ cylinder q)\n    (n : ℤ) : orbitPt q n p ∈ cylinder q ↔ n = 0",
+      "doc": "`T_n p ∈ 𝒞` for `p ∈ 𝒞` only at `n = 0`.",
+      "line": 407
+    },
+    {
+      "name": "ScaleSpace.scaleDiag_orbitPt",
+      "short_name": "scaleDiag_orbitPt",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem scaleDiag_orbitPt (q : ℝ) (hq0 : 0 < q) (n : ℤ) (p : ℝ × ℝ) :\n    scaleDiag q (orbitPt q n p) = orbitPt q (n + 1) p",
+      "doc": null,
+      "line": 418
+    },
+    {
+      "name": "ScaleSpace.orbitMixture_spec",
+      "short_name": "orbitMixture_spec",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem orbitMixture_spec {q : ℝ} (hq : 1 < q) {σ : Measure (ℝ × ℝ)}\n    (hσ : σ (cylinder q)ᶜ = 0) :\n    orbitMixture q σ quadrantᶜ = 0 ∧ (orbitMixture q σ).map (scaleDiag q) = orbitMixture q σ ∧\n      cylMeasure q (orbitMixture q σ) = σ",
+      "doc": "**`thm:knot-atom-cascades`(2), the bijection, one direction**: a measure on the cylinder gives\nan invariant measure on the quadrant whose cylinder measure is the given one.",
+      "line": 425
+    },
+    {
+      "name": "ScaleSpace.cylMeasure_spec",
+      "short_name": "cylMeasure_spec",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylMeasure_spec {q : ℝ} (hq : 1 < q) {Λ : Measure (ℝ × ℝ)} (hc : Λ quadrantᶜ = 0)\n    (hinv : Λ.map (scaleDiag q) = Λ) :\n    cylMeasure q Λ (cylinder q)ᶜ = 0 ∧ orbitMixture q (cylMeasure q Λ) = Λ",
+      "doc": "**`thm:knot-atom-cascades`(2), the other direction**: an invariant measure on the quadrant is\nthe mixture of its cylinder measure.",
+      "line": 467
+    },
+    {
+      "name": "ScaleSpace.knot_atom_cascades_2_bij",
+      "short_name": "knot_atom_cascades_2_bij",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem knot_atom_cascades_2_bij {q : ℝ} (hq : 1 < q) :\n    (∀ Λ : Measure (ℝ × ℝ), Λ quadrantᶜ = 0 → Λ.map (scaleDiag q) = Λ →\n        cylMeasure q Λ (cylinder q)ᶜ = 0 ∧ orbitMixture q (cylMeasure q Λ) = Λ) ∧\n      ∀ σ : Measure (ℝ × ℝ), σ (cylinder q)ᶜ = 0 →\n        orbitMixture q σ quadrantᶜ = 0 ∧ (orbitMixture q σ).map (scaleDiag q) = orbitMixture q σ ∧\n          cylMeasure q (orbitMixture q σ) = σ",
+      "doc": "**`thm:knot-atom-cascades`(2), the bijection.** `Λ ↦ σ` maps the `J`-invariant measures on\n`(0,∞)²` to measures on `𝒞`, with inverse `σ ↦ Λ_σ`.",
+      "line": 504
+    },
+    {
+      "name": "ScaleSpace.summable_of_le_zpow",
+      "short_name": "summable_of_le_zpow",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem summable_of_le_zpow {q : ℝ} (hq : 1 < q) {f : ℤ → ℝ} (N : ℕ) (C : ℝ)\n    (h0 : ∀ n, 0 ≤ f n) (hzero : ∀ n : ℤ, (N : ℤ) < n → f n = 0)\n    (hle : ∀ n, f n ≤ C * q ^ (2 * n)) : Summable f",
+      "doc": "**Summability on `ℤ`**: a nonnegative `f` vanishing beyond `N` and at most `Cq^{2n}`.",
+      "line": 515
+    },
+    {
+      "name": "ScaleSpace.cylSlabSum",
+      "short_name": "cylSlabSum",
+      "module": "KnotOrbits",
+      "kind": "def",
+      "signature": "noncomputable def cylSlabSum (q : ℝ) (p : ℝ × ℝ) : ℝ≥0∞",
+      "doc": "The integrand of the slab integral at `t = 1`, pulled back to the cylinder:\n`S(θ, r) = ∑ₙ 𝟙_{0 < θqⁿ ≤ 1} (1 ∧ (rθqⁿ)²)`.",
+      "line": 531
+    },
+    {
+      "name": "ScaleSpace.measurableSet_Ioc_univ",
+      "short_name": "measurableSet_Ioc_univ",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measurableSet_Ioc_univ (s t : ℝ) : MeasurableSet (Ioc s t ×ˢ (univ : Set ℝ))",
+      "doc": null,
+      "line": 535
+    },
+    {
+      "name": "ScaleSpace.lintegral_slab_orbitMixture",
+      "short_name": "lintegral_slab_orbitMixture",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem lintegral_slab_orbitMixture (q : ℝ) (σ : Measure (ℝ × ℝ)) :\n    ∫⁻ v, ENNReal.ofReal (min 1 (v ^ 2)) ∂(slab (orbitMixture q σ) 0 1) =\n      ∫⁻ p, cylSlabSum q p ∂σ",
+      "doc": "**The slab integral of `Λ_σ` at `t = 1` is `∫ S dσ`**.",
+      "line": 539
+    },
+    {
+      "name": "ScaleSpace.cylSlabSum_eq",
+      "short_name": "cylSlabSum_eq",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylSlabSum_eq {q : ℝ} (hq : 1 < q) {p : ℝ × ℝ} (hp : p ∈ cylinder q) :\n    cylSlabSum q p = (Ioc 0 1 ×ˢ univ).indicator\n        (fun x : ℝ × ℝ => ENNReal.ofReal (min 1 (x.2 ^ 2))) (orbitPt q 0 p) +\n      ENNReal.ofReal (ladderBracket q (p.2 * p.1))",
+      "doc": "**`S(θ, r) = (1 ∧ (rθ)²)𝟙_{θ = 1} + b(rθ)`** on the cylinder, `b` the bracket.",
+      "line": 552
+    },
+    {
+      "name": "ScaleSpace.posLog_le_cylWeight",
+      "short_name": "posLog_le_cylWeight",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem posLog_le_cylWeight {x : ℝ} : Real.posLog x ≤ cylWeight x",
+      "doc": null,
+      "line": 589
+    },
+    {
+      "name": "ScaleSpace.min_sq_one_le_cylWeight",
+      "short_name": "min_sq_one_le_cylWeight",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem min_sq_one_le_cylWeight (x : ℝ) : min (x ^ 2) 1 ≤ cylWeight x",
+      "doc": null,
+      "line": 606
+    },
+    {
+      "name": "ScaleSpace.cylWeight_nonneg",
+      "short_name": "cylWeight_nonneg",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylWeight_nonneg (x : ℝ) : 0 ≤ cylWeight x",
+      "doc": null,
+      "line": 609
+    },
+    {
+      "name": "ScaleSpace.ladderBracket_le_cylWeight",
+      "short_name": "ladderBracket_le_cylWeight",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem ladderBracket_le_cylWeight {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) :\n    ladderBracket q x ≤ (1 / Real.log q + q ^ 2 / (q ^ 2 - 1)) * cylWeight x",
+      "doc": "**`b ≤ C₁ w`**: `b(x) ≤ (1/ℓ + q²/(q² - 1)) (x² ∧ (1 + log₊x))`.",
+      "line": 613
+    },
+    {
+      "name": "ScaleSpace.cylWeight_le_ladderBracket",
+      "short_name": "cylWeight_le_ladderBracket",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylWeight_le_ladderBracket {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) :\n    cylWeight x ≤ (q ^ 2 + 1 + 2 * Real.log q) * ladderBracket q x",
+      "doc": "**`w ≤ C₃ b`**: `x² ∧ (1 + log₊x) ≤ (q² + 1 + 2ℓ) b(x)`.",
+      "line": 623
+    },
+    {
+      "name": "ScaleSpace.cylWeight_pos",
+      "short_name": "cylWeight_pos",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem cylWeight_pos {x : ℝ} (hx : 0 < x) : 0 < cylWeight x",
+      "doc": "`w(x) > 0` for `x > 0`.",
+      "line": 652
+    },
+    {
+      "name": "ScaleSpace.knot_atom_cascades_2_integrable",
+      "short_name": "knot_atom_cascades_2_integrable",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem knot_atom_cascades_2_integrable {q : ℝ} (hq : 1 < q) (σ : Measure (ℝ × ℝ))\n    (hσ : σ (cylinder q)ᶜ = 0) :\n    (IsLevyIntegrableSurface (orbitMixture q σ) ↔ IsCylIntegrable σ) ∧\n      ((∀ y : ℝ, 0 < y → orbitMixture q σ ({y} ×ˢ Ioi 0) = 0) ↔\n        ∀ θ : ℝ, σ ({θ} ×ˢ Ioi 0) = 0)",
+      "doc": "**`thm:knot-atom-cascades`(2), integrability and lines.** `Λ_σ` satisfies the integrability of\n`thm:surface-measure`(i) iff (A.e3), and has no mass on a line `{y} × (0,∞)` iff\n`σ({θ} × (0,∞)) = 0` for every `θ`.",
+      "line": 658
+    },
+    {
+      "name": "ScaleSpace.gaussSpread_apply",
+      "short_name": "gaussSpread_apply",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem gaussSpread_apply (q : ℝ) (β : Measure ℝ) {A : Set ℝ} (hA : MeasurableSet A) :\n    gaussSpread q β A =\n      ∑' n : ℤ, ENNReal.ofReal (q ^ (2 * n)) * β ((fun y => q ^ n * y) ⁻¹' A)",
+      "doc": null,
+      "line": 748
+    },
+    {
+      "name": "ScaleSpace.gaussSpread_add",
+      "short_name": "gaussSpread_add",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem gaussSpread_add (q : ℝ) (β β' : Measure ℝ) :\n    gaussSpread q (β + β') = gaussSpread q β + gaussSpread q β'",
+      "doc": null,
+      "line": 754
+    },
+    {
+      "name": "ScaleSpace.gaussSpread_smul",
+      "short_name": "gaussSpread_smul",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem gaussSpread_smul (q : ℝ) (c : ℝ≥0∞) (β : Measure ℝ) :\n    gaussSpread q (c • β) = c • gaussSpread q β",
+      "doc": null,
+      "line": 760
+    },
+    {
+      "name": "ScaleSpace.gaussSpread_zero",
+      "short_name": "gaussSpread_zero",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem gaussSpread_zero (q : ℝ) : gaussSpread q 0 = 0",
+      "doc": null,
+      "line": 769
+    },
+    {
+      "name": "ScaleSpace.gaussian_one",
+      "short_name": "gaussian_one",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem gaussian_one {q : ℝ} (hq0 : 0 < q) {B : Measure ℝ} (hB : IsSurfaceGaussian q B)\n    {A : Set ℝ} (hA : MeasurableSet A) :\n    ENNReal.ofReal (q ^ 2) * B ((fun y => q * y) ⁻¹' A) = B A",
+      "doc": "(ii) for `n = 1`, on every Borel set: `q² ℬ(q^{-1}A) = ℬ(A)`.",
+      "line": 774
+    },
+    {
+      "name": "ScaleSpace.gaussian_zpow",
+      "short_name": "gaussian_zpow",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem gaussian_zpow {q : ℝ} (hq0 : 0 < q) {B : Measure ℝ} (hB : IsSurfaceGaussian q B)\n    (n : ℤ) {A : Set ℝ} (hA : MeasurableSet A) :\n    ENNReal.ofReal (q ^ (2 * n)) * B ((fun y => q ^ n * y) ⁻¹' A) = B A",
+      "doc": "**(ii) iterated**: `q^{2n} ℬ(q^{-n}A) = ℬ(A)` for every `n ∈ ℤ`.",
+      "line": 795
+    },
+    {
+      "name": "ScaleSpace.measure_eq_tsum_Ico",
+      "short_name": "measure_eq_tsum_Ico",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem measure_eq_tsum_Ico {q : ℝ} (hq : 1 < q) {B : Measure ℝ} (h0 : B (Iic 0) = 0)\n    {A : Set ℝ} (hA : MeasurableSet A) :\n    B A = ∑' n : ℤ, B (A ∩ (fun y => q ^ n * y) ⁻¹' Ico 1 q)",
+      "doc": "**The intervals `q^{-n}[1,q)` partition `(0,∞)`**.",
+      "line": 832
+    },
+    {
+      "name": "ScaleSpace.knot_atom_cascades_2_gaussian",
+      "short_name": "knot_atom_cascades_2_gaussian",
+      "module": "KnotOrbits",
+      "kind": "theorem",
+      "signature": "theorem knot_atom_cascades_2_gaussian {q : ℝ} (hq : 1 < q) :\n    (∀ B : Measure ℝ, IsSurfaceGaussian q B → gaussSpread q (B.restrict (Ico 1 q)) = B) ∧\n      ∀ β : Measure ℝ, IsFiniteMeasure β → β (Ico 1 q)ᶜ = 0 →\n        IsSurfaceGaussian q (gaussSpread q β) ∧ (gaussSpread q β).restrict (Ico 1 q) = β",
+      "doc": "**`thm:knot-atom-cascades`(2), the Gaussian part.** `ℬ` with (ii) corresponds to its restriction\n`β` to `[1,q)` by `ℬ(A) = ∑ₙ q^{2n} β(q^{-n}A ∩ [1,q))`.",
+      "line": 856
+    },
+    {
+      "name": "ScaleSpace.measurableSet_Ioc_div_pair",
+      "short_name": "measurableSet_Ioc_div_pair",
+      "module": "HaarSmearing",
+      "kind": "theorem",
+      "signature": "theorem measurableSet_Ioc_div_pair (q : ℝ) :\n    MeasurableSet {p : ℝ × ℝ | p.2 / q < p.1 ∧ p.1 ≤ p.2}",
+      "doc": "The set `{(r, v) : v/q < r ≤ v}`.",
+      "line": 36
+    },
+    {
+      "name": "ScaleSpace.measurable_measure_Ioc_div",
+      "short_name": "measurable_measure_Ioc_div",
+      "module": "HaarSmearing",
+      "kind": "theorem",
+      "signature": "theorem measurable_measure_Ioc_div (q : ℝ) (ρ : Measure ℝ) [SFinite ρ] :\n    Measurable fun v => ρ (Ioc (v / q) v)",
+      "doc": "`v ↦ ρ((v/q, v])` is measurable for s-finite `ρ`.",
+      "line": 42
+    },
+    {
+      "name": "ScaleSpace.map_haarPhase_prod_mul_apply",
+      "short_name": "map_haarPhase_prod_mul_apply",
+      "module": "HaarSmearing",
+      "kind": "theorem",
+      "signature": "theorem map_haarPhase_prod_mul_apply {q : ℝ} (hq0 : 0 < q) (ρ : Measure ℝ) [SFinite ρ]\n    (h0 : ρ (Iic 0) = 0) {A : Set ℝ} (hA : MeasurableSet A) :\n    ((haarPhase q).prod ρ).map (fun p => p.2 * p.1) A =\n      ∫⁻ v in A, ρ (Ioc (v / q) v) ∂(logHaar q)",
+      "doc": "**The Haar smearing of `ρ` has the density `ρ((v/q, v])` against `dv/(ℓv)`**: for `ρ`\ns-finite and null on `(-∞,0]`, the image of `η ⊗ ρ` under `(θ, r) ↦ rθ` gives a Borel set `A`\nthe mass `∫_A ρ((v/q, v]) dv/(ℓv)`.",
+      "line": 54
+    },
+    {
+      "name": "ScaleSpace.measure_Ioi_eq_tsum_Ioc",
+      "short_name": "measure_Ioi_eq_tsum_Ioc",
+      "module": "HaarSmearing",
+      "kind": "theorem",
+      "signature": "theorem measure_Ioi_eq_tsum_Ioc {q : ℝ} (hq : 1 < q) (ρ : Measure ℝ) {x : ℝ} (hx : 0 < x) :\n    ρ (Ioi x) = ∑' n : ℕ, ρ (Ioc (q ^ (n + 1) * x / q) (q ^ (n + 1) * x))",
+      "doc": "**The tail as a series of the octave masses**: for `x > 0`,\n`ρ((x,∞)) = ∑ₙ ρ((qⁿ⁺¹x/q, qⁿ⁺¹x])`.",
+      "line": 105
+    },
+    {
+      "name": "ScaleSpace.haar_smearing_injective",
+      "short_name": "haar_smearing_injective",
+      "module": "HaarSmearing",
+      "kind": "theorem",
+      "signature": "theorem haar_smearing_injective {q : ℝ} (hq : 1 < q) (ρ₁ ρ₂ : Measure ℝ) (h₁ : ρ₁ (Iic 0) = 0)\n    (h₂ : ρ₂ (Iic 0) = 0) (hf₁ : ∀ x : ℝ, 0 < x → ρ₁ (Ici x) ≠ ⊤)\n    (hf₂ : ∀ x : ℝ, 0 < x → ρ₂ (Ici x) ≠ ⊤)\n    (heq : ((haarPhase q).prod ρ₁).map (fun p => p.2 * p.1) =\n      ((haarPhase q).prod ρ₂).map (fun p => p.2 * p.1)) : ρ₁ = ρ₂",
+      "doc": "**`lem:haar-smearing-injective`.** For measures `ρ₁, ρ₂` on `(0,∞)` finite on every\n`[x,∞)`, `x > 0`: if the images of `η ⊗ ρ₁` and `η ⊗ ρ₂` under `(θ, r) ↦ rθ` coincide, then\n`ρ₁ = ρ₂`.",
+      "line": 141
+    },
+    {
+      "name": "ScaleSpace.continuous_cylWeight",
+      "short_name": "continuous_cylWeight",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem continuous_cylWeight : Continuous cylWeight",
+      "doc": null,
+      "line": 38
+    },
+    {
+      "name": "ScaleSpace.measurable_cylWeight",
+      "short_name": "measurable_cylWeight",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem measurable_cylWeight : Measurable cylWeight",
+      "doc": null,
+      "line": 42
+    },
+    {
+      "name": "ScaleSpace.cylWeight_mono",
+      "short_name": "cylWeight_mono",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem cylWeight_mono {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : cylWeight x ≤ cylWeight y",
+      "doc": "`w` is nondecreasing on `[0,∞)`.",
+      "line": 45
+    },
+    {
+      "name": "ScaleSpace.rWeight",
+      "short_name": "rWeight",
+      "module": "PhaseDisintegration",
+      "kind": "def",
+      "signature": "noncomputable def rWeight (r : ℝ) : ℝ≥0∞",
+      "doc": "The weight on the `r`-line, `g(r) := w(r)` in `[0,∞]`.",
+      "line": 49
+    },
+    {
+      "name": "ScaleSpace.measurable_rWeight",
+      "short_name": "measurable_rWeight",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem measurable_rWeight : Measurable rWeight",
+      "doc": null,
+      "line": 51
+    },
+    {
+      "name": "ScaleSpace.rWeight_ne_top",
+      "short_name": "rWeight_ne_top",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem rWeight_ne_top (r : ℝ) : rWeight r ≠ ⊤",
+      "doc": null,
+      "line": 54
+    },
+    {
+      "name": "ScaleSpace.rWeight_ne_zero",
+      "short_name": "rWeight_ne_zero",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem rWeight_ne_zero {r : ℝ} (hr : 0 < r) : rWeight r ≠ 0",
+      "doc": null,
+      "line": 56
+    },
+    {
+      "name": "ScaleSpace.ae_mem_cylinder",
+      "short_name": "ae_mem_cylinder",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem ae_mem_cylinder (hσ : σ (cylinder q)ᶜ = 0) : ∀ᵐ p ∂σ, p ∈ cylinder q",
+      "doc": null,
+      "line": 64
+    },
+    {
+      "name": "ScaleSpace.rMarginal_eq_map",
+      "short_name": "rMarginal_eq_map",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem rMarginal_eq_map (hσ : σ (cylinder q)ᶜ = 0) : rMarginal q σ = σ.map Prod.snd",
+      "doc": null,
+      "line": 68
+    },
+    {
+      "name": "ScaleSpace.rMarginal_Iic",
+      "short_name": "rMarginal_Iic",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem rMarginal_Iic (hσ : σ (cylinder q)ᶜ = 0) : rMarginal q σ (Iic 0) = 0",
+      "doc": null,
+      "line": 72
+    },
+    {
+      "name": "ScaleSpace.ae_rMarginal_pos",
+      "short_name": "ae_rMarginal_pos",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem ae_rMarginal_pos (hσ : σ (cylinder q)ᶜ = 0) : ∀ᵐ r ∂(rMarginal q σ), 0 < r",
+      "doc": null,
+      "line": 78
+    },
+    {
+      "name": "ScaleSpace.ae_rWeight_ne_zero",
+      "short_name": "ae_rWeight_ne_zero",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem ae_rWeight_ne_zero (hσ : σ (cylinder q)ᶜ = 0) :\n    ∀ᵐ r ∂(rMarginal q σ), rWeight r ≠ 0",
+      "doc": null,
+      "line": 84
+    },
+    {
+      "name": "ScaleSpace.lintegral_rWeight_ne_top",
+      "short_name": "lintegral_rWeight_ne_top",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem lintegral_rWeight_ne_top (hσ : σ (cylinder q)ᶜ = 0) (hint : IsCylIntegrable σ) :\n    ∫⁻ r, rWeight r ∂(rMarginal q σ) ≠ ⊤",
+      "doc": "**`∫ g dρ̃ < ∞`** from (A.e3): `w(r) ≤ w(rθ)` on the cylinder.",
+      "line": 89
+    },
+    {
+      "name": "ScaleSpace.isFiniteMeasure_withDensity_rWeight",
+      "short_name": "isFiniteMeasure_withDensity_rWeight",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem isFiniteMeasure_withDensity_rWeight (hσ : σ (cylinder q)ᶜ = 0)\n    (hint : IsCylIntegrable σ) : IsFiniteMeasure ((rMarginal q σ).withDensity rWeight)",
+      "doc": null,
+      "line": 98
+    },
+    {
+      "name": "ScaleSpace.sFinite_rMarginal",
+      "short_name": "sFinite_rMarginal",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem sFinite_rMarginal (hσ : σ (cylinder q)ᶜ = 0) (hint : IsCylIntegrable σ) :\n    SFinite (rMarginal q σ)",
+      "doc": "`ρ̃ = (gρ̃)/g`, so `ρ̃` is s-finite.",
+      "line": 103
+    },
+    {
+      "name": "ScaleSpace.rMarginal_Ici_ne_top",
+      "short_name": "rMarginal_Ici_ne_top",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem rMarginal_Ici_ne_top (hσ : σ (cylinder q)ᶜ = 0) (hint : IsCylIntegrable σ) {r₀ : ℝ}\n    (hr₀ : 0 < r₀) : rMarginal q σ (Ici r₀) ≠ ⊤",
+      "doc": "**`ρ̃([r₀,∞)) < ∞`** for `r₀ > 0`.",
+      "line": 111
+    },
+    {
+      "name": "ScaleSpace.withDensity_compProd_left",
+      "short_name": "withDensity_compProd_left",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem withDensity_compProd_left {μ : Measure ℝ} [SFinite μ] (κ : Kernel ℝ ℝ)\n    [IsSFiniteKernel κ] {g : ℝ → ℝ≥0∞} (hg : Measurable g) :\n    (μ.withDensity g) ⊗ₘ κ = (μ ⊗ₘ κ).withDensity fun p => g p.1",
+      "doc": "`(gμ) ⊗ κ = (μ ⊗ κ)·(g ∘ fst)`.",
+      "line": 127
+    },
+    {
+      "name": "ScaleSpace.fst_map_swap",
+      "short_name": "fst_map_swap",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem fst_map_swap {q : ℝ} {σ : Measure (ℝ × ℝ)} (hσ : σ (cylinder q)ᶜ = 0) :\n    (σ.map Prod.swap).fst = rMarginal q σ",
+      "doc": "The image `τ` of `σ` under `(θ, r) ↦ (r, θ)` has the first marginal `ρ̃`.",
+      "line": 145
+    },
+    {
+      "name": "ScaleSpace.fst_withDensity_fst",
+      "short_name": "fst_withDensity_fst",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem fst_withDensity_fst (τ : Measure (ℝ × ℝ)) {g : ℝ → ℝ≥0∞} (hg : Measurable g) :\n    (τ.withDensity fun p => g p.1).fst = τ.fst.withDensity g",
+      "doc": null,
+      "line": 150
+    },
+    {
+      "name": "ScaleSpace.map_swap_eq_compProd",
+      "short_name": "map_swap_eq_compProd",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem map_swap_eq_compProd {q : ℝ} {σ : Measure (ℝ × ℝ)} [SFinite (rMarginal q σ)]\n    (κ : Kernel ℝ ℝ) [IsSFiniteKernel κ]\n    (h : ∀ E : Set (ℝ × ℝ), MeasurableSet E →\n      σ E = ∫⁻ r, κ r ((fun θ => (θ, r)) ⁻¹' E) ∂(rMarginal q σ)) :\n    σ.map Prod.swap = rMarginal q σ ⊗ₘ κ",
+      "doc": "A disintegration in the sense of `IsPhaseDisintegration` is the statement `τ = ρ̃ ⊗ π`.",
+      "line": 157
+    },
+    {
+      "name": "ScaleSpace.exists_phaseDisintegration",
+      "short_name": "exists_phaseDisintegration",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem exists_phaseDisintegration (hq : 1 < q) (hσ : σ (cylinder q)ᶜ = 0)\n    (hint : IsCylIntegrable σ) : ∃ π : ℝ → Measure ℝ, IsPhaseDisintegration q σ π",
+      "doc": "**Existence**, for every measure on the cylinder with (A.e3).",
+      "line": 172
+    },
+    {
+      "name": "ScaleSpace.phaseDisintegration_ae_eq",
+      "short_name": "phaseDisintegration_ae_eq",
+      "module": "PhaseDisintegration",
+      "kind": "theorem",
+      "signature": "theorem phaseDisintegration_ae_eq (hσ : σ (cylinder q)ᶜ = 0) (hint : IsCylIntegrable σ)\n    {π π' : ℝ → Measure ℝ} (hπ : IsPhaseDisintegration q σ π)\n    (hπ' : IsPhaseDisintegration q σ π') : ∀ᵐ r ∂(rMarginal q σ), π r = π' r",
+      "doc": "**Uniqueness `ρ̃`-a.e.**, for every measure on the cylinder with (A.e3).",
+      "line": 241
+    },
+    {
+      "name": "ScaleSpace.circleIntegralCLM",
+      "short_name": "circleIntegralCLM",
+      "module": "CirclePhase",
+      "kind": "def",
+      "signature": "noncomputable def circleIntegralCLM {T : ℝ} [Fact (0 < T)] (m : Measure (AddCircle T))\n    [IsFiniteMeasure m] : C(AddCircle T, ℂ) →L[ℂ] ℂ",
+      "doc": "The integral against a finite measure on `ℝ/Tℤ`, as a continuous linear functional on\n`C(ℝ/Tℤ, ℂ)`.",
+      "line": 42
+    },
+    {
+      "name": "ScaleSpace.circleIntegralCLM_apply",
+      "short_name": "circleIntegralCLM_apply",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem circleIntegralCLM_apply {T : ℝ} [Fact (0 < T)] (m : Measure (AddCircle T))\n    [IsFiniteMeasure m] (f : C(AddCircle T, ℂ)) : circleIntegralCLM m f = ∫ x, f x ∂m",
+      "doc": null,
+      "line": 46
+    },
+    {
+      "name": "ScaleSpace.addCircle_measure_ext",
+      "short_name": "addCircle_measure_ext",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem addCircle_measure_ext {T : ℝ} [Fact (0 < T)] {μ ν : Measure (AddCircle T)}\n    [IsFiniteMeasure μ] [IsFiniteMeasure ν]\n    (h : ∀ n : ℤ, ∫ x, fourier n x ∂μ = ∫ x, fourier n x ∂ν) : μ = ν",
+      "doc": "**Fourier uniqueness**: two finite measures on `ℝ/Tℤ` with the same Fourier coefficients are\nequal.",
+      "line": 54
+    },
+    {
+      "name": "ScaleSpace.phaseChar",
+      "short_name": "phaseChar",
+      "module": "CirclePhase",
+      "kind": "def",
+      "signature": "noncomputable def phaseChar (q : ℝ) (j : ℤ) (θ : ℝ) : ℂ",
+      "doc": "**The character `θ ↦ e^{2πij log_q θ}`** of the circle `(0,∞)/q^ℤ`.",
+      "line": 79
+    },
+    {
+      "name": "ScaleSpace.phaseCoeff",
+      "short_name": "phaseCoeff",
+      "module": "CirclePhase",
+      "kind": "def",
+      "signature": "noncomputable def phaseCoeff (q : ℝ) (ν : Measure ℝ) (j : ℤ) : ℂ",
+      "doc": "**The Fourier coefficients** `∫ e^{2πij log_q θ} ν(dθ)` of a measure `ν` on `[1,q)`.",
+      "line": 83
+    },
+    {
+      "name": "ScaleSpace.phaseMap",
+      "short_name": "phaseMap",
+      "module": "CirclePhase",
+      "kind": "def",
+      "signature": "noncomputable def phaseMap (q θ : ℝ) : AddCircle (1 : ℝ)",
+      "doc": "**`θ ↦ log_q θ mod 1`**, from `[1,q)` onto `ℝ/ℤ`.",
+      "line": 86
+    },
+    {
+      "name": "ScaleSpace.measurable_phaseMap",
+      "short_name": "measurable_phaseMap",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem measurable_phaseMap (q : ℝ) : Measurable (phaseMap q)",
+      "doc": null,
+      "line": 88
+    },
+    {
+      "name": "ScaleSpace.measurable_phaseChar",
+      "short_name": "measurable_phaseChar",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem measurable_phaseChar (q : ℝ) (j : ℤ) :\n    Measurable (phaseChar q j)",
+      "doc": null,
+      "line": 91
+    },
+    {
+      "name": "ScaleSpace.norm_phaseChar",
+      "short_name": "norm_phaseChar",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem norm_phaseChar (q : ℝ) (j : ℤ) (θ : ℝ) : ‖phaseChar q j θ‖ = 1",
+      "doc": null,
+      "line": 97
+    },
+    {
+      "name": "ScaleSpace.phaseChar_zero",
+      "short_name": "phaseChar_zero",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem phaseChar_zero (q θ : ℝ) : phaseChar q 0 θ = 1",
+      "doc": null,
+      "line": 101
+    },
+    {
+      "name": "ScaleSpace.integral_fourier_map_phaseMap",
+      "short_name": "integral_fourier_map_phaseMap",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem integral_fourier_map_phaseMap (q : ℝ) (ν : Measure ℝ) (n : ℤ) :\n    ∫ x, fourier n x ∂(ν.map (phaseMap q)) = phaseCoeff q ν n",
+      "doc": "The Fourier coefficients of the image on `ℝ/ℤ` are those of the measure.",
+      "line": 105
+    },
+    {
+      "name": "ScaleSpace.logb_mem_Ico",
+      "short_name": "logb_mem_Ico",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem logb_mem_Ico {q : ℝ} (hq : 1 < q) {θ : ℝ} (hθ : θ ∈ Ico 1 q) :\n    Real.logb q θ ∈ Ico (0 : ℝ) (0 + 1)",
+      "doc": "`log_q θ ∈ [0,1)` for `θ ∈ [1,q)`.",
+      "line": 113
+    },
+    {
+      "name": "ScaleSpace.eq_of_map_phaseMap",
+      "short_name": "eq_of_map_phaseMap",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem eq_of_map_phaseMap {q : ℝ} (hq : 1 < q) {ν ν' : Measure ℝ} (hν : ν (Ico 1 q)ᶜ = 0)\n    (hν' : ν' (Ico 1 q)ᶜ = 0) (h : ν.map (phaseMap q) = ν'.map (phaseMap q)) : ν = ν'",
+      "doc": "**Two measures carried by `[1,q)` with the same image on `ℝ/ℤ` are equal**: `u ↦ q^u` on\n`[0,1)` inverts `θ ↦ log_q θ mod 1` there.",
+      "line": 123
+    },
+    {
+      "name": "ScaleSpace.measurable_qClass",
+      "short_name": "measurable_qClass",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem measurable_qClass (q : ℝ) : Measurable (qClass q)",
+      "doc": null,
+      "line": 147
+    },
+    {
+      "name": "ScaleSpace.measurable_qRot",
+      "short_name": "measurable_qRot",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem measurable_qRot (q lam : ℝ) : Measurable (qRot q lam)",
+      "doc": null,
+      "line": 153
+    },
+    {
+      "name": "ScaleSpace.logb_qClass",
+      "short_name": "logb_qClass",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem logb_qClass {q : ℝ} (hq : 1 < q) {y : ℝ} (hy : 0 < y) :\n    Real.logb q (qClass q y) = Real.logb q y - dgLevel q y",
+      "doc": "`log_q [y] = log_q y - ⌊log_q y⌋` for `y > 0`.",
+      "line": 157
+    },
+    {
+      "name": "ScaleSpace.phaseChar_qRot",
+      "short_name": "phaseChar_qRot",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem phaseChar_qRot {q : ℝ} (hq : 1 < q) (j : ℤ) {lam θ : ℝ} (hlam : 0 < lam) (hθ : 0 < θ) :\n    phaseChar q j (qRot q lam θ) = phaseChar q j lam * phaseChar q j θ",
+      "doc": "`e^{2πij log_q [λθ]} = e^{2πij log_q λ} e^{2πij log_q θ}` for `λ, θ > 0`.",
+      "line": 168
+    },
+    {
+      "name": "ScaleSpace.phaseCoeff_map_qRot",
+      "short_name": "phaseCoeff_map_qRot",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem phaseCoeff_map_qRot {q : ℝ} (hq : 1 < q) {ν : Measure ℝ} (hν : ν (Iic 0) = 0) (j : ℤ)\n    {lam : ℝ} (hlam : 0 < lam) :\n    phaseCoeff q (ν.map (qRot q lam)) j = phaseChar q j lam * phaseCoeff q ν j",
+      "doc": "**A rotation multiplies the coefficients by a character**: for `ν` carried by `(0,∞)`,\n`(ν ∘ [λ ·]⁻¹)^_j = e^{2πij log_q λ} ν̂_j`.",
+      "line": 184
+    },
+    {
+      "name": "ScaleSpace.phaseCoeff_eq_zero_of_invariant",
+      "short_name": "phaseCoeff_eq_zero_of_invariant",
+      "module": "CirclePhase",
+      "kind": "theorem",
+      "signature": "theorem phaseCoeff_eq_zero_of_invariant {q : ℝ} (hq : 1 < q) {ν : Measure ℝ}\n    (hν : ν (Iic 0) = 0) (hinv : ∀ lam : ℝ, 0 < lam → ν.map (qRot q lam) = ν) {j : ℤ}\n    (hj : j ≠ 0) : phaseCoeff q ν j = 0",
+      "doc": "**A measure invariant under every rotation has no coefficient `j ≠ 0`.**",
+      "line": 194
+    },
+    {
+      "name": "ScaleSpace.measurable_klDiv_kernel",
+      "short_name": "measurable_klDiv_kernel",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem measurable_klDiv_kernel {π : ℝ → Measure ℝ} (hπm : Measurable π)\n    (hπp : ∀ r : ℝ, IsProbabilityMeasure (π r)) (η : Measure ℝ) [IsFiniteMeasure η] :\n    Measurable fun r => klDiv (π r) η",
+      "doc": "`r ↦ KL(π_r ‖ η)` is measurable for a measurable family of probability measures on `ℝ`.",
+      "line": 45
+    },
+    {
+      "name": "ScaleSpace.phaseEntropy_nonpos",
+      "short_name": "phaseEntropy_nonpos",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem phaseEntropy_nonpos (q : ℝ) (σ : Measure (ℝ × ℝ)) (π : ℝ → Measure ℝ) :\n    phaseEntropy q σ π ≤ 0",
+      "doc": "`𝔈 ≤ 0`.",
+      "line": 77
+    },
+    {
+      "name": "ScaleSpace.phaseEntropy_eq_zero_iff",
+      "short_name": "phaseEntropy_eq_zero_iff",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem phaseEntropy_eq_zero_iff {q : ℝ} (hq : 1 < q) {σ : Measure (ℝ × ℝ)}\n    {π : ℝ → Measure ℝ} (hπ : IsPhaseDisintegration q σ π) :\n    phaseEntropy q σ π = 0 ↔ ∀ᵐ r ∂(rMarginal q σ), π r = haarPhase q",
+      "doc": "`𝔈 = 0` iff `π_r = η` for `ρ̃`-almost every `r`.",
+      "line": 82
+    },
+    {
+      "name": "ScaleSpace.phase_entropy_selection_2",
+      "short_name": "phase_entropy_selection_2",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem phase_entropy_selection_2 {q : ℝ} (hq : 1 < q) (Λ : Measure (ℝ × ℝ))\n    (π : ℝ → Measure ℝ) (hπ : IsPhaseDisintegration q (cylMeasure q Λ) π) :\n    phaseEntropy q (cylMeasure q Λ) π ≤ 0 ∧\n      (phaseEntropy q (cylMeasure q Λ) π = 0 ↔\n        ∀ᵐ r ∂(rMarginal q (cylMeasure q Λ)), π r = haarPhase q)",
+      "doc": "**`thm:phase-entropy-selection`(2)**, for every family (in particular every member):\n`𝔈 ≤ 0`, with equality iff `π_r = η` for `ρ̃`-almost every `r`. The family `μ`, its hypothesis\n`IsQFamily q μ`, the measure `ℬ` and the hypothesis `IsFamilyPair q μ Λ B` of the skeleton are not\nused and were dropped on 2026-11-14, a strengthening: the statement holds for the cylinder measure\nof every measure `Λ` and every disintegration of it.",
+      "line": 103
+    },
+    {
+      "name": "ScaleSpace.sFinite_haarPhase",
+      "short_name": "sFinite_haarPhase",
+      "module": "PhaseEntropy",
+      "kind": "instance",
+      "signature": "instance sFinite_haarPhase (q : ℝ) : SFinite (haarPhase q)",
+      "doc": null,
+      "line": 112
+    },
+    {
+      "name": "ScaleSpace.rMarginal_haarPhase_prod",
+      "short_name": "rMarginal_haarPhase_prod",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem rMarginal_haarPhase_prod {q : ℝ} (hq : 1 < q) (ρ : Measure ℝ) [SFinite ρ] :\n    rMarginal q ((haarPhase q).prod ρ) = ρ",
+      "doc": "The `r`-marginal of `η ⊗ ρ` is `ρ`.",
+      "line": 117
+    },
+    {
+      "name": "ScaleSpace.isPhaseDisintegration_haarPhase_prod",
+      "short_name": "isPhaseDisintegration_haarPhase_prod",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem isPhaseDisintegration_haarPhase_prod {q : ℝ} (hq : 1 < q) (ρ : Measure ℝ) [SFinite ρ] :\n    IsPhaseDisintegration q ((haarPhase q).prod ρ) (fun _ => haarPhase q) where",
+      "doc": "The constant family `η` disintegrates `η ⊗ ρ`.",
+      "line": 126
+    },
+    {
+      "name": "ScaleSpace.eq_prod_of_ae_haarPhase",
+      "short_name": "eq_prod_of_ae_haarPhase",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem eq_prod_of_ae_haarPhase {q : ℝ} {σ : Measure (ℝ × ℝ)} {π : ℝ → Measure ℝ}\n    (hπ : IsPhaseDisintegration q σ π) [SFinite (rMarginal q σ)]\n    (h : ∀ᵐ r ∂(rMarginal q σ), π r = haarPhase q) :\n    σ = (haarPhase q).prod (rMarginal q σ)",
+      "doc": "A disintegration with `π_r = η` almost everywhere makes `σ = η ⊗ ρ̃`.",
+      "line": 135
+    },
+    {
+      "name": "ScaleSpace.phaseEntropy_eq_zero_iff_prod",
+      "short_name": "phaseEntropy_eq_zero_iff_prod",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem phaseEntropy_eq_zero_iff_prod {q : ℝ} (hq : 1 < q) {σ : Measure (ℝ × ℝ)}\n    (hσ : σ (cylinder q)ᶜ = 0) (hint : IsCylIntegrable σ) {π : ℝ → Measure ℝ}\n    (hπ : IsPhaseDisintegration q σ π) :\n    phaseEntropy q σ π = 0 ↔\n      ∃ ρ : Measure ℝ, SFinite ρ ∧ ρ (Iic 0) = 0 ∧ σ = (haarPhase q).prod ρ",
+      "doc": "For a measure on the cylinder with (A.e3), `𝔈 = 0` iff `σ = η ⊗ ρ̃` for some `ρ̃`.",
+      "line": 144
+    },
+    {
+      "name": "ScaleSpace.slab_cov_iff",
+      "short_name": "slab_cov_iff",
+      "module": "PhaseEntropy",
+      "kind": "theorem",
+      "signature": "theorem slab_cov_iff (Λ : Measure (ℝ × ℝ)) :\n    (∀ lam t : ℝ, 0 < lam → 0 < t → slab Λ 0 (lam * t) = (slab Λ 0 t).map (fun v => lam * v)) ↔\n      ∀ t : ℝ, 0 < t → slab Λ 0 t = (slab Λ 0 1).map (fun v => t * v)",
+      "doc": "`ϖ_{λt} = T_λ ϖ_t` for all `λ, t > 0` iff `ϖ_t = T_t ϖ_1` for all `t > 0`.",
+      "line": 160
+    },
+    {
+      "name": "ScaleSpace.klDiv_map_measurableEquiv",
+      "short_name": "klDiv_map_measurableEquiv",
+      "module": "KLMixture",
+      "kind": "theorem",
+      "signature": "theorem klDiv_map_measurableEquiv {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]\n    (e : α ≃ᵐ β) (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMeasure ν] :\n    klDiv (μ.map e) (ν.map e) = klDiv μ ν",
+      "doc": "**The relative entropy is invariant under a measurable equivalence.**",
+      "line": 43
+    },
+    {
+      "name": "ScaleSpace.rnDeriv_compProd_right",
+      "short_name": "rnDeriv_compProd_right",
+      "module": "KLMixture",
+      "kind": "theorem",
+      "signature": "theorem rnDeriv_compProd_right (μ : Measure α) [IsFiniteMeasure μ] (κ η : Kernel α β)\n    [IsFiniteKernel κ] [IsFiniteKernel η] (h : ∀ᵐ a ∂μ, κ a ≪ η a) :\n    (μ ⊗ₘ κ).rnDeriv (μ ⊗ₘ η) =ᵐ[μ ⊗ₘ η] fun p => Kernel.rnDeriv κ η p.1 p.2",
+      "doc": "**The derivative of `μ ⊗ κ` against `μ ⊗ η`** is the kernel derivative, where `κ_a ≪ η_a` for\n`μ`-almost every `a`.",
+      "line": 66
+    },
+    {
+      "name": "ScaleSpace.klDiv_compProd_right",
+      "short_name": "klDiv_compProd_right",
+      "module": "KLMixture",
+      "kind": "theorem",
+      "signature": "theorem klDiv_compProd_right (μ : Measure α) [IsFiniteMeasure μ] (κ η : Kernel α β)\n    [IsMarkovKernel κ] [IsMarkovKernel η] :\n    klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η) = ∫⁻ a, klDiv (κ a) (η a) ∂μ",
+      "doc": "**The conditional relative entropy in integral form**:\n`KL(μ ⊗ κ ‖ μ ⊗ η) = ∫ KL(κ_a ‖ η_a) μ(da)`.",
+      "line": 79
+    },
+    {
+      "name": "ScaleSpace.lintegral_klDiv_eq_add",
+      "short_name": "lintegral_klDiv_eq_add",
+      "module": "KLMixture",
+      "kind": "theorem",
+      "signature": "theorem lintegral_klDiv_eq_add (ρ : Measure ℝ) [IsProbabilityMeasure ρ] (P : Kernel ℝ ℝ)\n    [IsMarkovKernel P] (η : Measure ℝ) [IsProbabilityMeasure η] :\n    ∫⁻ r, klDiv (P r) η ∂ρ = klDiv (P ∘ₘ ρ) η + ∫⁻ r, klDiv (P r) (P ∘ₘ ρ) ∂ρ",
+      "doc": "**The mixture identity**: for a probability `ρ`, a Markov kernel `P` and the mixture\n`M = P ∘ ρ`, `∫ KL(P_r ‖ η) ρ(dr) = KL(M ‖ η) + ∫ KL(P_r ‖ M) ρ(dr)`.",
+      "line": 114
     }
   ],
   "claims": {
