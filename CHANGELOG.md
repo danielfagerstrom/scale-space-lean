@@ -5,6 +5,8 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-11-30
+
 ### Added
 
 - **Paper VI's generic measure layer** (Q-0915; second demand: Paper II, `causal-classification`,
