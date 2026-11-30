@@ -67,6 +67,19 @@ import ScaleSpaceCore.LaplaceLaw
 import ScaleSpaceCore.ExpIntegral
 import ScaleSpaceCore.InverseGamma
 import ScaleSpaceCore.StudentTransform
+import ScaleSpaceCore.CylinderDefs
+import ScaleSpaceCore.OctaveLevel
+import ScaleSpaceCore.ClosedSubgroups
+import ScaleSpaceCore.SurfaceSlab
+import ScaleSpaceCore.DiracZeroOne
+import ScaleSpaceCore.SurfaceStieltjes
+import ScaleSpaceCore.LogHaar
+import ScaleSpaceCore.KnotOrbits
+import ScaleSpaceCore.HaarSmearing
+import ScaleSpaceCore.PhaseDisintegration
+import ScaleSpaceCore.CirclePhase
+import ScaleSpaceCore.PhaseEntropy
+import ScaleSpaceCore.KLMixture
 
 /-! # The shared scale-space core
 
