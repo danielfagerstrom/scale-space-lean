@@ -86,12 +86,15 @@ where there is one — `line`, `line/cone`, `line/selection`, `affine`, `affine/
 - **home** — a blueprint node states it (or, for shared infrastructure that reads directly on
   one node's proof without its own `\lean` tag, the author has confirmed it belongs there). One
   or more labels, comma-separated, when several nodes of the same article claim the module.
+  A node whose `\lean` tag still names the article's own, not-yet-deleted copy of a declaration
+  that moved here is its home all the same: the node is where the prose lives, and re-pointing
+  the article later changes the tag, not this line (the author, 2026-11-30, for the move of
+  Paper VI's generic layer; the `LaplaceLaw` precedent).
 - **none** — no blueprint node does: standard analysis in Mathlib's types with no programme
   vocabulary, a cited result of the literature (`ref:` names it), or vocabulary a module's own
   prose says outright is "not a blueprint node".
-- **owed** — a home is expected at a named article but nothing tags this declaration yet; what is
-  missing says why (the usual reason: the article's blueprint still tags its own, not-yet-deleted
-  duplicate of the declaration that moved here).
+- **owed** — a home is expected at a named article but no node there states it yet; what is
+  missing says why.
 
 `scripts/gen_library_reference.py` parses the line into each module's `data.json` entry
 (`--check-source` fails on one that is missing or malformed, in every repository that imports
@@ -146,6 +149,12 @@ move — not a follow-up, so the library is never without one.
 | `LaplaceLaw` | the Laplace kernel `laplaceDensity θ x = (2θ)⁻¹ e^{-(|x|/θ)}` and the law `laplaceLaw θ` it defines: nonnegative, continuous, measurable, integrable on each half-line and on the line, integral one (`integral_laplaceDensity`), a probability measure (`isProbabilityMeasure_laplaceLaw`); the mass is read from the one-sided exponential density `expoDensity` through `laplaceDensity_eq_half_add` |
 | `ExpIntegral` | `e^{-pu}` is integrable on `(0,∞)` (`integrableOn_exp_neg_Ioi_zero`) and `∫⁻ e^{-cu} du = c⁻¹` there (`lintegral_Ioi_exp_neg_mul`) |
 | `InverseGamma` | the inverse-gamma integral `∫₀^∞ t^{-1-b} e^{-c/t} dt = c^{-b} Γ(b)` with integrability (`inverse_gamma_integral`); the exponential change of variables `u = c e^v` in `ℝ≥0∞` form (`lintegral_Ioi_comp_exp`); the scaled inverse-gamma law of shape `a`, density `u^{-a-1}e^{-1/(2u)}/(2^aΓ(a))` on `(0,∞)` (`inverseGammaDensity`, `inverseGammaLaw`), with its mass (`lintegral_Ioi_inverseGammaKernel`), a probability law carried by the half-line (`isProbabilityMeasure_inverseGammaLaw`, `inverseGammaLaw_Iio_zero`) |
+| `CylinderDefs` | Paper VI's measure-layer vocabulary in Mathlib's types: `qPowers`, `IsClosedPosSubgroup`, `dgLevel`, `qClass`; the quadrant, `scaleDiag`, the slabs `slab Λ s t = Λ((s,t] × ·)`, `IsLevyIntegrableSurface`, `IsSurfaceGaussian`; the cylinder `[1,q) × (0,∞)` (`cylinder`, `cylinderChart`), its measure `cylMeasure`, the orbits `knotAtomOrbit` and their mixtures `orbitMixture`, `cylWeight`, `IsCylIntegrable`, `gaussSpread`; the Haar measure of the circle of phases `haarPhase` and `logHaar`; `rMarginal`, `IsPhaseDisintegration`, `phaseEntropy`, `foldMeasure`, `qRot`, `foldedStepNorm`, `rotatedFibre`; the step `knotStep q Ψ1 = Ψ1(q ·) - Ψ1` of a knot exponent |
+| `GaugeGroup`, `AnnulusPhase` | the gauge group `𝒢_q` (`IsInGaugeGroup`): `g ↦ log ∘ g ∘ exp` (`logConj`) is an isomorphism onto the lifts of circle homeomorphisms (`IsCircleLift`, `gauge_group_2`), and restriction to `[1,q]` is a bijection onto the continuous increasing `φ` with `φ(q) = qφ(1)` (`gauge_group_3`), through `IsInGaugeGroup.zpow` and continuity and monotonicity from the closed octaves; the converse of the octave phase's periodicity (`annulus_phase_1_converse`) |
+| `OctaveLevel`, `ClosedSubgroups` | octave arithmetic (`dgLevel_eq`, `dgLevel_spec`, `octave_mem`) and the ladder bracket `∑ₘ (r/q^{m+1})² ∧ 1` with its bounds; the closed subgroups of `((0,∞), ×)` are `{1}`, `q^ℤ` or everything (`isClosedPosSubgroup_cases`, `closed_subgroups_1`) |
+| `SurfaceSlab`, `SurfaceStieltjes`, `DiracZeroOne` | slabs of a measure on the quadrant, uniqueness on the quadrant, the integrability clause of a `J_q`-invariant measure (`surface_measure_integrable_iff`); a monotone family of measures is the slab family of one measure (`exists_slab_of_monotone`); a measure giving every set mass zero or full is a multiple of a point mass, on `ℝ` and on `ℝ²` (`eq_smul_dirac_of_zero_one`, `eq_smul_dirac_prod_of_zero_one`) |
+| `LogHaar`, `KnotOrbits`, `HaarSmearing` | dilations of `dy/(ℓy)` and the Haar probability `haarPhase`; the orbits of the diagonal dilation and the cylinder measure, the elementary clauses (1)–(2) of `thm:knot-atom-cascades`; the Haar smearing `(η ⊗ ρ) ∘ ((θ, r) ↦ rθ)⁻¹` has the density `ρ((v/q, v])` and is injective (`map_haarPhase_prod_mul_apply`, `measurable_measure_Ioc_div`, `haar_smearing_injective`) |
+| `PhaseDisintegration`, `CirclePhase`, `PhaseEntropy`, `KLMixture` | a cylinder measure with (A.e3) disintegrates along the phase, uniquely a.e. (`exists_phaseDisintegration`, `phaseDisintegration_ae_eq`); Fourier uniqueness on `ℝ/Tℤ` and the phase characters; the phase entropy is `≤ 0` and vanishes iff the cylinder measure is `η ⊗ ρ̃` (`measurable_klDiv_kernel`, `phase_entropy_selection_2`); three facts about Mathlib's `klDiv` (invariance, the conditional entropy in integral form, the mixture identity) |
 | `StudentTransform` | the Student-t law as a Gaussian variance mixture: `K_ν` by its integral representation (`besselK`, DLMF 10.32.9), the Student-t law with `2a` degrees of freedom (`studentDensity`, `studentLaw`), the Brownian mixture over the inverse-gamma law is the Student-t law at scale `1` (`bridge_families_bessel`), and its transform `2^{1-a}Γ(a)^{-1}\|ω\|^a K_a(\|ω\|)` for `ω ≠ 0` (`student_transform`). Imports nothing stated in `CausalAdmissible`, so a consumer of Paper V's bridge modules can import it beside them |
 
 Docstrings occasionally name a blueprint label (`def:lie-wedge`, `thm:receptive-field`,
@@ -229,6 +238,33 @@ the rest stay queued) and **the a.e.-tail / antitone-density
 toolkit** (`exists_antitone_density`, `tail_eq_of_ae_tail_eq`, `eqOn_of_ae_eq_of_antitoneOn`) stay
 queued; **variation diminution under convolution** and the test-function uniqueness of finite
 measures too. Each is article-independent and each has two consumers.
+
+**Moved (2026-11-30): Paper VI's generic measure layer** (Q-0915; `CylinderDefs`, `OctaveLevel`,
+`ClosedSubgroups`, `SurfaceSlab`, `SurfaceStieltjes`, `DiracZeroOne`, `LogHaar`, `KnotOrbits`,
+`HaarSmearing`, `PhaseDisintegration`, `CirclePhase`, `PhaseEntropy`, `KLMixture`): the cylinder,
+the Haar measure of the circle of phases, the phase disintegration and the phase entropy, the
+Haar smearing, the orbit lemmas of `thm:knot-atom-cascades`, `closed_subgroups_1`, and what their
+proofs read, from Paper VI (`spatial-hemigroup-pyramids`) at `pyramids-v0.1`
+(`137e1c9393a11ac3052378e57546b4d6cd5e346e`; the files are identical at development main
+`630437f`), statements and proofs verbatim up to the namespace — 210 public declarations, one
+renamed on a collision (`lintegral_comp_const_mul` is `lintegral_comp_const_mul_of_pos`, since
+`L1Operators` has its own). Second demand: Paper II (`causal-classification`), whose `adr/0003`
+moves the layer here rather than requiring `Pyramids`. Five declarations of the moved files stayed,
+each because its statement or proof reads a structure only Paper VI or the affine export uses:
+`phase_disintegration_exists` (`IsFamilyPair`, `SymLevyPair`), `phaseEntropy_eq_zero_iff_slab`
+(`IsSurfacePair`, `SymLevyPair`), `lineExponent_cov_iff` and `phase_entropy_selection_1` (the
+affine export's `LevyTriplet`, `IsGauge`), `closed_subgroups_2` (`CascadeCore` used spatially,
+`IsIncreasingBijection`). None of the moved declarations rests on a cited interface (A39–A43).
+A second pass (Q-0919) added four declarations Paper II cites whose statements read only Mathlib's
+types, found by checking the move set against Paper II's `\statedin`/`\restates{pyramids:…}`
+citations: `gauge_group_2` and `gauge_group_3` (`lem:gauge-group`) in a new `GaugeGroup` module
+with what their proofs read (`IsInGaugeGroup`, `logConj`, `IsCircleLift`, `IsInGaugeGroup.zpow`,
+`continuousOn_Ioi_of_octaves`, `strictMonoOn_Ioi_of_octaves`, and `dgLevel_eq` in `OctaveLevel`),
+`knotStep` (`def:modulation-orbit`) in `CylinderDefs`, and `annulus_phase_1_converse`
+(`thm:annulus-parametrization-phase`) in a new `AnnulusPhase` module — 11 public declarations,
+221 in all. `gauge_group_1` and `gauge_group_4` stayed: they read the affine export's `IsGauge`.
+Neither article is edited; re-pointing Paper VI is a later item, and Paper II requires the trunk
+tag after the author cuts it. No tag is cut here.
 
 **Moved (2026-10-08): the small Mathlib-typed twins of Paper V and Paper VII, and the Laplace law** (Q-0364; candidates A5 and A6 of `spatial-hemigroup-affine`'s `records/formalization/SECOND-DEMAND-candidates.md`) — `isSymmetric_dirac_zero` and `one_sub_cos_le` into `Transform`; `posSemidef_iff_sum` and `sum_mul_conj_nonneg_of_posSemidef` with `star_dotProduct_mulVec_eq_sum` and `sum_sum_mul` into `PosSemidefSum`; `lintegral_Ioi_exp_neg_mul` with `integrableOn_exp_neg_Ioi_zero` into `ExpIntegral`; `laplaceDensity`, `laplaceLaw`, their nonnegativity, measurability and integrability, and `isProbabilityMeasure_laplaceLaw` (with the one-sided `expoDensity` its proof reads) into `LaplaceLaw`. Paper V's statements, verbatim up to the namespace; three of Paper V's sources (`PolyaFrequency`, `PositiveDefinite`, `LagKernels`) are on its development main only, read at `387424ad8f9476af282b1fe9618aab2e9334bbd7`. Second demand: Paper VII's own copies (`isSymmetric_dirac_zero`, `one_sub_cos_mul_le`, `complex_kernel_nonneg`, `lintegral_exp_neg_mul_Ioi`, `laplaceDensity` with its lemmas). Neither article is edited; re-pointing is a later item. No tag is cut here.
 
