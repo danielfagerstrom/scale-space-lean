@@ -27,7 +27,7 @@ research.danielfagerstrom.com/library/, rendered from this data by research-site
 scripts/build-library.mjs. One datum, one rendering.
 
 Usage:
-    python3 scripts/gen_library_reference.py [--check | --check-source]
+    python3 scripts/gen_library_reference.py [--check | --check-source] [--allow-missing]
 
 Both regenerate in memory, diff against the committed data.json and write nothing; they
 differ in how much they compare, because the three sources this script reads are not
@@ -65,7 +65,7 @@ own invention -- it already excludes structure-field projections, which are not 
 separately citable here either.
 
 Blueprint claims: scanned from the released exports under $DEV_DIR (else ~/dev), the same
-EXPORT_REPOS list research-site/scripts/build-bibliography.mjs uses, read-only, AND from
+released exports the hub's constellation.json names (EXPORT_REPOS), read-only, AND from
 each article's own development checkout (DEV_REPOS) -- its live `blueprint/src`, where a
 tag found there and not in a release is unreleased: only its slug and label go into
 data.json, no statement text and no title (Q-0391 task 3). A module's title and release,
@@ -86,14 +86,78 @@ CORE_DIR = REPO_ROOT / "ScaleSpaceCore"
 AXIOM_CHECK = REPO_ROOT / "AxiomCheck.lean"
 OUT_DIR = REPO_ROOT / "site" / "library"
 
-# The export repo that holds each public site slug's released blueprint -- the same table
-# research-site/scripts/build-bibliography.mjs keys EXPORT_REPOS by.
-EXPORT_REPOS = {
-    "hemigroup-time-causal-kernels": "hemigroup-causal-scale-space-kernels",
-    "hemigroup-spatial-kernels-line": "spatial-hemigroup-scale-space-kernels",
-    "hemigroup-spatial-admissible-cone": "spatial-hemigroup-scale-space-cone",
-    "hemigroup-spatial-gaussian-selection": "spatial-hemigroup-scale-space-selection",
-}
+# The repository tables come from the hub's constellation.json, not from a copy here (Q-1096; the
+# derivation research-site made in Q-0697). EXPORT_REPOS: public site slug -> the export
+# repository that holds that slug's released blueprint -- a module's `public_export`, else the
+# member's, else (a released member that exports from its own repository) the member's own `dir`.
+# DEV_REPOS: constellation slug -> the member's development checkout (`dir`), whose live
+# `blueprint/src` holds the unreleased tags. A development checkout holds every module's chapters
+# in ONE `blueprint/src`, not yet split by module the way a release's separate export repo is, so a
+# tag found only there is attributed to the member as a whole -- never guessed into a submodule from
+# its chapter number, because the trunk's own chapter numbering need not match a past release's.
+#
+# This file is public and the manifest is not, so a member reaches DEV_REPOS (and so data.json) only
+# once it is public: it, or one of its modules, is released, or it is parked (the foundations
+# monograph, listed before the manifest was read). An active, unreleased article is left out.
+EXPORT_REPOS = {}
+DEV_REPOS = {}
+ALLOW_MISSING = "--allow-missing" in sys.argv
+
+
+def _repo_name(url):
+    return url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
+
+
+def derive_repo_tables(members):
+    """(EXPORT_REPOS, DEV_REPOS) from the manifest's `members`; see the comment above."""
+    exports, dev = {}, {}
+    for member in members:
+        sites = member.get("site")
+        sites = [sites] if isinstance(sites, dict) else (sites or [])
+        modules = {m.get("slug"): m for m in member.get("modules", [])}
+        member_released = member.get("status") == "released"
+        public = member_released or member.get("status") == "parked" or any(
+            m.get("status") == "released" for m in modules.values()
+        )
+        if (member.get("linkage_slug") or sites) and member.get("slug") != "hub" and public:
+            dev[member["slug"]] = member["dir"]
+        for site in sites:
+            site_slug = site.get("slug")
+            if not site_slug:
+                continue
+            if site.get("module"):
+                mod = modules.get(site["module"], {})
+                url = mod.get("public_export")
+                released = mod.get("status") == "released"
+                repo = _repo_name(url) if url else None
+            else:
+                url = member.get("public_export")
+                released = member_released
+                repo = _repo_name(url) if url else (member["dir"] if released else None)
+            if repo and released:
+                exports[site_slug] = repo
+    return exports, dev
+
+
+def load_repo_tables():
+    """Fill EXPORT_REPOS and DEV_REPOS from the hub's constellation.json."""
+    path = hub_dir() / "constellation.json"
+    if not path.exists():
+        print(f"error: constellation.json not found at {path}; the repository tables cannot be derived", file=sys.stderr)
+        sys.exit(1)
+    exports, dev = derive_repo_tables(json.loads(path.read_text(encoding="utf-8")).get("members", []))
+    EXPORT_REPOS.update(exports)
+    DEV_REPOS.update(dev)
+
+
+def report_missing(kind, repo_dir, what):
+    """A checkout the manifest names that is not on this machine is an error naming it, not a
+    silent hole in data.json (Q-0915); --allow-missing downgrades it to a warning."""
+    if ALLOW_MISSING:
+        print(f"warning: {kind} not found locally: {repo_dir} ({what})", file=sys.stderr)
+        return
+    print(f"error: {kind} not found locally: {repo_dir} ({what}); pass --allow-missing to skip it", file=sys.stderr)
+    sys.exit(1)
 
 
 def dev_dir() -> Path:
@@ -614,19 +678,6 @@ def scan_blueprint_tags(repo_dir: Path):
     return found
 
 
-# The constellation member whose own dev checkout holds the live, unreleased blueprint for each
-# article -- as opposed to EXPORT_REPOS, which names the frozen snapshot a *release* publishes.
-# A development checkout holds every module's chapters in ONE `blueprint/src`, not yet split by
-# module the way a release's separate export repo is, so a tag found only there is attributed to
-# the member as a whole -- never guessed into a submodule from its chapter number, because the
-# trunk's own chapter numbering need not match a past release's (chapters get renumbered).
-DEV_REPOS = {
-    "line": "spatial-hemigroup-scale-space",
-    "affine": "spatial-hemigroup-affine",
-    "ssf": "scale-space-foundations",
-    "causal-kernels": "hemigroup-causal-scale-space-kernels",
-}
-
 
 def load_constellation_members():
     path = hub_dir() / "constellation.json"
@@ -723,7 +774,7 @@ def build_blueprint_index():
     for site_slug, export_repo in EXPORT_REPOS.items():
         repo_dir = dev_dir() / export_repo
         if not repo_dir.exists():
-            print(f"warning: export repo not found locally: {repo_dir} (site slug {site_slug})", file=sys.stderr)
+            report_missing("export repo", repo_dir, f"site slug {site_slug}")
             continue
         meta = constellation.get(export_repo, {})
         tag = None
@@ -765,7 +816,7 @@ def build_blueprint_index():
     for member_slug, repo_name in DEV_REPOS.items():
         repo_dir = dev_dir() / repo_name
         if not repo_dir.exists():
-            print(f"warning: dev repo not found locally: {repo_dir} (article {member_slug})", file=sys.stderr)
+            report_missing("dev repo", repo_dir, f"article {member_slug}")
             continue
         for tagged in scan_blueprint_tags(repo_dir):
             key = (tagged["name"], tagged["label"], member_slug)
@@ -790,6 +841,8 @@ LOCAL_KEYS = ("repo", "source_dir", "modules", "declarations", "unresolved_in_ax
 
 def main():
     check_source = "--check-source" in sys.argv
+    if not check_source:
+        load_repo_tables()
     check = check_source or "--check" in sys.argv
     entries, missing = build_declarations()
     # Not merely ignored afterwards: skipped, so a run in CI does not emit four warnings
