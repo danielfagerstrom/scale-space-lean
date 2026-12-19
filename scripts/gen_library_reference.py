@@ -650,7 +650,13 @@ def scan_blueprint_tags(repo_dir: Path):
         current_label = None
         current_env = None
         current_chapter = None
-        for lineno, line in enumerate(tex.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
+        text = tex.read_text(encoding="utf-8", errors="replace")
+        # A tag's name list can wrap over several lines; match on the whole text, keyed by the
+        # line the `\lean{` opens on.
+        tags_at = {}
+        for m in LEAN_TAG_RE.finditer(text):
+            tags_at.setdefault(text.count("\n", 0, m.start()) + 1, []).append(m.group(1))
+        for lineno, line in enumerate(text.splitlines(), start=1):
             m = CHAPTER_RE.search(line)
             if m:
                 current_chapter = m.group(1).strip()
@@ -661,8 +667,8 @@ def scan_blueprint_tags(repo_dir: Path):
             m = LABEL_RE.search(line)
             if m:
                 current_label = m.group(1)
-            for m in LEAN_TAG_RE.finditer(line):
-                for raw_name in m.group(1).split(","):
+            for tag in tags_at.get(lineno, []):
+                for raw_name in tag.split(","):
                     name = raw_name.strip()
                     if name.startswith("ScaleSpace."):
                         found.append(
@@ -676,7 +682,6 @@ def scan_blueprint_tags(repo_dir: Path):
                             }
                         )
     return found
-
 
 
 def load_constellation_members():
