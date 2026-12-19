@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-30",
-  "commit": "9ed3591c776e656299e65e1320702f91a351da26",
+  "generated": "2026-12-19",
+  "commit": "f7d8b5db5e20e3a5a872b8f1cec301dc4d8bc3c7",
   "repo": "https://github.com/danielfagerstrom/scale-space-lean",
   "source_dir": "ScaleSpaceCore",
   "modules": {
@@ -11204,6 +11204,532 @@
     }
   ],
   "claims": {
+    "ScaleSpace.knotStep": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:levels",
+        "env": "definition",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L64"
+      },
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:level-exponent",
+        "env": "definition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L85"
+      }
+    ],
+    "ScaleSpace.gauge_group_2": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:gauge-group",
+        "env": "lemma",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L84"
+      }
+    ],
+    "ScaleSpace.gauge_group_3": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:gauge-group",
+        "env": "lemma",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L84"
+      }
+    ],
+    "ScaleSpace.IsInGaugeGroup": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:gauge-group",
+        "env": "lemma",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L84"
+      }
+    ],
+    "ScaleSpace.annulus_phase_1_converse": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "prop:phase",
+        "env": "proposition",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L304"
+      }
+    ],
+    "ScaleSpace.eq_smul_dirac_of_zero_one": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:point-mass",
+        "env": "lemma",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L396"
+      }
+    ],
+    "ScaleSpace.eq_smul_dirac_prod_of_zero_one": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:point-mass",
+        "env": "lemma",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L396"
+      }
+    ],
+    "ScaleSpace.slab": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:surface-measure",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L684"
+      }
+    ],
+    "ScaleSpace.scaleDiag": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:surface-measure",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L684"
+      }
+    ],
+    "ScaleSpace.quadrant": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:surface-measure",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L684"
+      }
+    ],
+    "ScaleSpace.qClass": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:cylinder",
+        "env": "definition",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L867"
+      }
+    ],
+    "ScaleSpace.cylinder": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:cylinder",
+        "env": "definition",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L867"
+      },
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:elementary-cascades",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L892"
+      }
+    ],
+    "ScaleSpace.haarPhase": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:cylinder",
+        "env": "definition",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L867"
+      },
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "prop:strata-cylinder",
+        "env": "proposition",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L1050"
+      }
+    ],
+    "ScaleSpace.knot_atom_cascades_1_action": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:elementary-cascades",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L892"
+      }
+    ],
+    "ScaleSpace.knot_atom_cascades_1_orbits": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:elementary-cascades",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L892"
+      }
+    ],
+    "ScaleSpace.knot_atom_cascades_2_bij": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:elementary-cascades",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L892"
+      }
+    ],
+    "ScaleSpace.cylMeasure": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:elementary-cascades",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L892"
+      }
+    ],
+    "ScaleSpace.knotAtomOrbit": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:elementary-cascades",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L892"
+      }
+    ],
+    "ScaleSpace.orbitMixture": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:elementary-cascades",
+        "env": "theorem",
+        "chapter": "The discrete stratum: gauge, structure theorem, and marginal geometry",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/04-discrete-stratum.tex#L892"
+      }
+    ],
+    "ScaleSpace.measurable_klDiv_kernel": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:kl-measurable",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L205"
+      }
+    ],
+    "ScaleSpace.exists_phaseDisintegration": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:phase-disintegration",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L240"
+      }
+    ],
+    "ScaleSpace.phaseDisintegration_ae_eq": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:phase-disintegration",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L240"
+      }
+    ],
+    "ScaleSpace.rMarginal_Ici_ne_top": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:phase-disintegration",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L240"
+      }
+    ],
+    "ScaleSpace.phaseEntropy": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:phase-entropy",
+        "env": "definition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L306"
+      }
+    ],
+    "ScaleSpace.IsPhaseDisintegration": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:phase-entropy",
+        "env": "definition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L306"
+      }
+    ],
+    "ScaleSpace.rMarginal": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "def:phase-entropy",
+        "env": "definition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L306"
+      }
+    ],
+    "ScaleSpace.phase_entropy_selection_2": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "thm:phase-entropy-selection",
+        "env": "theorem",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L408"
+      }
+    ],
+    "ScaleSpace.map_haarPhase_prod_mul_apply": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:haar-smearing-density",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L590"
+      }
+    ],
+    "ScaleSpace.measurable_measure_Ioc_div": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:haar-smearing-density",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L590"
+      }
+    ],
+    "ScaleSpace.haar_smearing_injective": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:haar-smearing-injective",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L621"
+      }
+    ],
+    "ScaleSpace.lintegral_klDiv_eq_add": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "lem:mixture-entropy",
+        "env": "lemma",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L654"
+      }
+    ],
+    "ScaleSpace.foldMeasure": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "prop:step-bound",
+        "env": "proposition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L719"
+      }
+    ],
+    "ScaleSpace.foldedStepNorm": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "prop:step-bound",
+        "env": "proposition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L719"
+      }
+    ],
+    "ScaleSpace.qRot": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "prop:step-bound",
+        "env": "proposition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L719"
+      }
+    ],
+    "ScaleSpace.rotatedFibre": [
+      {
+        "site_slug": "hemigroup-time-causal-classification",
+        "export_repo": "hemigroup-time-causal-classification",
+        "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.24965529",
+        "released": true,
+        "label": "prop:step-bound",
+        "env": "proposition",
+        "chapter": "Canonical selection: the phase entropy and the appearance entropy",
+        "source_url": "https://github.com/danielfagerstrom/hemigroup-time-causal-classification/blob/v0.1/blueprint/src/parts/05-selection.tex#L719"
+      }
+    ],
     "ScaleSpace.CausalAdmissible": [
       {
         "site_slug": "hemigroup-spatial-admissible-cone",
@@ -11230,6 +11756,161 @@
         "env": "definition",
         "chapter": "The subordination bridge",
         "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-cone/blob/v0.1/blueprint/src/parts/09-bridge.tex#L72"
+      }
+    ],
+    "ScaleSpace.CascadeFamily": [
+      {
+        "site_slug": "hemigroup-image-pyramids",
+        "export_repo": "spatial-hemigroup-pyramids-theory",
+        "title": "Spatial scale space from hemigroup axioms: the theory of image pyramids",
+        "version": "v0.2",
+        "doi": "10.5281/zenodo.24691629",
+        "released": true,
+        "label": "def:cascade-measurement-family",
+        "env": "definition",
+        "chapter": "What is cited, the axioms and the line",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-pyramids-theory/blob/v0.2/blueprint/src/parts/02-cited-facts.tex#L97"
+      },
+      {
+        "site_slug": "hemigroup-isotropic-dimension-d",
+        "export_repo": "spatial-hemigroup-scale-space-isotropic",
+        "title": "Spatial scale space from hemigroup axioms: rotation-invariant self-decomposable kernels in dimension d",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23357468",
+        "released": true,
+        "label": "lem:isotropic-marginal-family",
+        "env": "lemma",
+        "chapter": "The isotropic theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-isotropic/blob/v0.1/blueprint/src/parts/03-isotropic.tex#L6043"
+      },
+      {
+        "site_slug": "line",
+        "label": "def:cascade-family",
+        "released": false
+      }
+    ],
+    "ScaleSpace.IsSelfDecomposable": [
+      {
+        "site_slug": "hemigroup-image-pyramids",
+        "export_repo": "spatial-hemigroup-pyramids-theory",
+        "title": "Spatial scale space from hemigroup axioms: the theory of image pyramids",
+        "version": "v0.2",
+        "doi": "10.5281/zenodo.24691629",
+        "released": true,
+        "label": "def:self-decomposable",
+        "env": "definition",
+        "chapter": "What is cited, the axioms and the line",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-pyramids-theory/blob/v0.2/blueprint/src/parts/02-cited-facts.tex#L300"
+      },
+      {
+        "site_slug": "hemigroup-isotropic-dimension-d",
+        "export_repo": "spatial-hemigroup-scale-space-isotropic",
+        "title": "Spatial scale space from hemigroup axioms: rotation-invariant self-decomposable kernels in dimension d",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23357468",
+        "released": true,
+        "label": "def:isotropic-kernel-family",
+        "env": "definition",
+        "chapter": "The isotropic theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-isotropic/blob/v0.1/blueprint/src/parts/03-isotropic.tex#L5900"
+      }
+    ],
+    "ScaleSpace.transL1E": [
+      {
+        "site_slug": "hemigroup-affine-covariance",
+        "export_repo": "spatial-hemigroup-scale-space-affine",
+        "title": "Spatial scale space from hemigroup axioms: affine covariance and shape adaptation",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23963515",
+        "released": true,
+        "label": "def:gw-cascade-family",
+        "env": "definition",
+        "chapter": "The axiom scheme and the classical affine theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-affine/blob/v0.1/blueprint/src/parts/04-classical.tex#L145"
+      }
+    ],
+    "ScaleSpace.dilL1E": [
+      {
+        "site_slug": "hemigroup-affine-covariance",
+        "export_repo": "spatial-hemigroup-scale-space-affine",
+        "title": "Spatial scale space from hemigroup axioms: affine covariance and shape adaptation",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23963515",
+        "released": true,
+        "label": "def:gw-cascade-family",
+        "env": "definition",
+        "chapter": "The axiom scheme and the classical affine theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-affine/blob/v0.1/blueprint/src/parts/04-classical.tex#L145"
+      }
+    ],
+    "ScaleSpace.matEquiv": [
+      {
+        "site_slug": "hemigroup-affine-covariance",
+        "export_repo": "spatial-hemigroup-scale-space-affine",
+        "title": "Spatial scale space from hemigroup axioms: affine covariance and shape adaptation",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23963515",
+        "released": true,
+        "label": "def:gw-cascade-family",
+        "env": "definition",
+        "chapter": "The axiom scheme and the classical affine theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-affine/blob/v0.1/blueprint/src/parts/04-classical.tex#L145"
+      }
+    ],
+    "ScaleSpace.dilL1E_matEquiv_comp": [
+      {
+        "site_slug": "hemigroup-affine-covariance",
+        "export_repo": "spatial-hemigroup-scale-space-affine",
+        "title": "Spatial scale space from hemigroup axioms: affine covariance and shape adaptation",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23963515",
+        "released": true,
+        "label": "def:gw-cascade-family",
+        "env": "definition",
+        "chapter": "The axiom scheme and the classical affine theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-affine/blob/v0.1/blueprint/src/parts/04-classical.tex#L145"
+      }
+    ],
+    "ScaleSpace.exists_profile_of_dilate_le": [
+      {
+        "site_slug": "hemigroup-isotropic-dimension-d",
+        "export_repo": "spatial-hemigroup-scale-space-isotropic",
+        "title": "Spatial scale space from hemigroup axioms: rotation-invariant self-decomposable kernels in dimension d",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23357468",
+        "released": true,
+        "label": "lem:dilation-decreasing-profile",
+        "env": "lemma",
+        "chapter": "The isotropic theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-isotropic/blob/v0.1/blueprint/src/parts/03-isotropic.tex#L3861"
+      }
+    ],
+    "ScaleSpace.isSelfDecomposable_iff_charFun": [
+      {
+        "site_slug": "hemigroup-isotropic-dimension-d",
+        "export_repo": "spatial-hemigroup-scale-space-isotropic",
+        "title": "Spatial scale space from hemigroup axioms: rotation-invariant self-decomposable kernels in dimension d",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23357468",
+        "released": true,
+        "label": "def:isotropic-kernel-family",
+        "env": "definition",
+        "chapter": "The isotropic theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-isotropic/blob/v0.1/blueprint/src/parts/03-isotropic.tex#L5900"
+      }
+    ],
+    "ScaleSpace.CascadeData": [
+      {
+        "site_slug": "hemigroup-isotropic-dimension-d",
+        "export_repo": "spatial-hemigroup-scale-space-isotropic",
+        "title": "Spatial scale space from hemigroup axioms: rotation-invariant self-decomposable kernels in dimension d",
+        "version": "v0.1",
+        "doi": "10.5281/zenodo.23357468",
+        "released": true,
+        "label": "lem:isotropic-marginal-family",
+        "env": "lemma",
+        "chapter": "The isotropic theory",
+        "source_url": "https://github.com/danielfagerstrom/spatial-hemigroup-scale-space-isotropic/blob/v0.1/blueprint/src/parts/03-isotropic.tex#L6043"
       }
     ],
     "ScaleSpace.IsPositiveDefinite": [
@@ -11267,6 +11948,13 @@
         "released": false
       }
     ],
+    "ScaleSpace.SymLevyPair.quadratic_growth": [
+      {
+        "site_slug": "line",
+        "label": "lem:quadratic-growth",
+        "released": false
+      }
+    ],
     "ScaleSpace.profile_integrability": [
       {
         "site_slug": "line",
@@ -11274,10 +11962,59 @@
         "released": false
       }
     ],
+    "ScaleSpace.PreCascadeCore": [
+      {
+        "site_slug": "line",
+        "label": "def:cascade-family",
+        "released": false
+      }
+    ],
+    "ScaleSpace.IsPositive": [
+      {
+        "site_slug": "line",
+        "label": "def:cascade-family",
+        "released": false
+      }
+    ],
+    "ScaleSpace.IsNondegenerate": [
+      {
+        "site_slug": "line",
+        "label": "def:cascade-family",
+        "released": false
+      }
+    ],
+    "ScaleSpace.CascadeCore": [
+      {
+        "site_slug": "line",
+        "label": "def:cascade-family",
+        "released": false
+      }
+    ],
+    "ScaleSpace.IsScaleCovariant": [
+      {
+        "site_slug": "line",
+        "label": "def:cascade-family",
+        "released": false
+      }
+    ],
+    "ScaleSpace.representation_existsUnique": [
+      {
+        "site_slug": "line",
+        "label": "lem:convolution-representation",
+        "released": false
+      }
+    ],
     "ScaleSpace.nonvanishing": [
       {
         "site_slug": "line",
         "label": "lem:nonvanishing",
+        "released": false
+      }
+    ],
+    "ScaleSpace.increments_levy": [
+      {
+        "site_slug": "line",
+        "label": "thm:increments-levy",
         "released": false
       }
     ],
@@ -11302,6 +12039,34 @@
         "released": false
       }
     ],
+    "ScaleSpace.action_rigidity_injective": [
+      {
+        "site_slug": "line",
+        "label": "lem:action-rigidity",
+        "released": false
+      }
+    ],
+    "ScaleSpace.action_rigidity_group": [
+      {
+        "site_slug": "line",
+        "label": "lem:action-rigidity",
+        "released": false
+      }
+    ],
+    "ScaleSpace.action_rigidity_continuous": [
+      {
+        "site_slug": "line",
+        "label": "lem:action-rigidity",
+        "released": false
+      }
+    ],
+    "ScaleSpace.action_rigidity_no_fixed_point": [
+      {
+        "site_slug": "line",
+        "label": "lem:action-rigidity",
+        "released": false
+      }
+    ],
     "ScaleSpace.dilation_atom": [
       {
         "site_slug": "line",
@@ -11323,6 +12088,13 @@
         "released": false
       }
     ],
+    "ScaleSpace.main_uniqueness": [
+      {
+        "site_slug": "line",
+        "label": "thm:main-characterization",
+        "released": false
+      }
+    ],
     "ScaleSpace.admissible_cone": [
       {
         "site_slug": "line",
@@ -11330,17 +12102,38 @@
         "released": false
       }
     ],
+    "ScaleSpace.cin_ray": [
+      {
+        "site_slug": "line",
+        "label": "lem:cin-rays",
+        "released": false
+      }
+    ],
+    "ScaleSpace.cin_elementary": [
+      {
+        "site_slug": "line",
+        "label": "lem:cin-rays",
+        "released": false
+      }
+    ],
+    "ScaleSpace.cin_expansion_zero": [
+      {
+        "site_slug": "line",
+        "label": "lem:cin-rays",
+        "released": false
+      }
+    ],
+    "ScaleSpace.cin_expansion_top": [
+      {
+        "site_slug": "line",
+        "label": "lem:cin-rays",
+        "released": false
+      }
+    ],
     "ScaleSpace.bridge_exponents": [
       {
         "site_slug": "line",
         "label": "lem:bridge-exponents",
-        "released": false
-      }
-    ],
-    "ScaleSpace.exists_profile_of_dilate_le": [
-      {
-        "site_slug": "affine",
-        "label": "lem:dilation-decreasing-profile",
         "released": false
       }
     ],
@@ -11380,6 +12173,12 @@
       "version": "v1.1.0",
       "doi": "10.5281/zenodo.22992450"
     },
+    "causal-classification": {
+      "title": "Time-causal scale space from hemigroup axioms: the extreme kernels and discrete scale covariance",
+      "released": true,
+      "version": "v0.1",
+      "doi": "10.5281/zenodo.24965529"
+    },
     "line": {
       "title": "Spatial scale space from hemigroup axioms: characterization of the kernels on the line",
       "released": true,
@@ -11397,6 +12196,24 @@
       "released": true,
       "version": "v0.1",
       "doi": "10.5281/zenodo.23047056"
+    },
+    "pyramids": {
+      "title": null,
+      "released": false,
+      "version": null,
+      "doi": null
+    },
+    "pyramids/pyramids": {
+      "title": "Spatial scale space from hemigroup axioms: the theory of image pyramids",
+      "released": true,
+      "version": "v0.2",
+      "doi": "10.5281/zenodo.24691629"
+    },
+    "pyramids/computation": {
+      "title": "Spatial scale space from hemigroup axioms: computing image pyramids in the plane",
+      "released": true,
+      "version": "v0.1",
+      "doi": "10.5281/zenodo.24646749"
     },
     "affine": {
       "title": null,
